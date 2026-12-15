@@ -9,3 +9,5 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 - Sample profile in `examples/profile.example.json`.
 - Registry of 26 contact-data companies and their privacy contacts, listed with
   `python3 -m whm brokers`.
+- Request tracker in `private/requests.sqlite`: `whm status` shows every request with
+  its one-month deadline and flags overdue ones; `whm mark` records each new status.
