@@ -39,6 +39,9 @@ Requirements: macOS or Linux, `git`, Python 3.9 or newer (no other packages).
    e-mails, the phone number you are being called on, LinkedIn URL, employers.
    Set `"share": false` on anything that must not be sent to companies.
 
+4. Optional: connect Gmail, so the agent can send requests and read replies itself
+   (see [Gmail connection](#gmail-connection)).
+
 ## Usage
 
 **[BROKERS.md](BROKERS.md)** lists every company, how to reach its privacy team, how to
@@ -80,6 +83,29 @@ python3 -m whm mark lusha id_requested --note "asks for a passport copy"
 
 Companies must answer within one month of receiving a request (Art. 12(3) GDPR), or
 within three months if they tell you they need longer (`extended`).
+
+## Gmail connection
+
+Once per Gmail account, about 10 minutes, in the [Google Cloud console](https://console.cloud.google.com):
+
+1. Create a project (e.g. `whohasmydata`) and enable the **Gmail API**.
+2. **Google Auth Platform → Get started**: app name, your e-mail as support and developer
+   contact, audience **External**. Leave the logo and app domain empty: a logo makes Google
+   require a review.
+3. **Audience → Test users**: add the Gmail address you will connect. While the app is in
+   "Testing", only listed test users can approve it, and Google asks you to approve again
+   every 7 days.
+4. **Clients → Create client → Desktop app**, download the JSON and save it as
+   `private/gmail_client.json`.
+5. Connect, approve in the browser ("Google hasn't verified this app" → Advanced → continue,
+   it is your own app):
+   ```sh
+   python3 -m whm gmail connect
+   python3 -m whm gmail check     # shows the account and the addresses it can send from
+   ```
+
+The agent asks only to **send** and **read** e-mail. The token is stored in
+`private/gmail_token.json`.
 
 ## Your personal data
 

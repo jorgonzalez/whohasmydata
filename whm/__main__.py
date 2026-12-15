@@ -85,6 +85,17 @@ def cmd_draft(args) -> int:
     return 0
 
 
+def cmd_gmail(args) -> int:
+    from . import gmail
+    if args.action == "connect":
+        gmail.connect()
+        print("Connected. Token saved in private/gmail_token.json.")
+    info = gmail.check()
+    print(f"Gmail account: {info['account']}")
+    print("Can send as: " + ", ".join(a for a in info["send_as"] if a))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="whm", description="Who has my data: GDPR requests to contact-data companies.")
     parser.add_argument("--version", action="version", version=__version__)
@@ -113,14 +124,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--kind", choices=["access"], default="access")
     p.add_argument("--date", help="date of the letter, YYYY-MM-DD (default today)")
     p.set_defaults(func=cmd_draft)
+
+    p = sub.add_parser("gmail", help="connect to Gmail (once) or check the connection")
+    p.add_argument("action", choices=["connect", "check"])
+    p.set_defaults(func=cmd_gmail)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+    from .gmail import GmailError
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except (KeyError, ValueError, profile.ProfileError) as e:
+    except (KeyError, ValueError, profile.ProfileError, GmailError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
 
