@@ -14,3 +14,5 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 - `whm draft <company>` writes an Art. 15 access request (English or German) from your
   profile into `private/outbox/`: it asks for a copy of the data, its source and who
   received it, and asks the company not to delete anything before answering.
+- `whm draft` refuses a profile with invalid JSON or with sample values left in any
+  field that would go into a letter, and says which fields.
