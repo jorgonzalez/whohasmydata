@@ -41,16 +41,18 @@ Requirements: macOS or Linux, `git`, Python 3.9 or newer (no other packages).
 
 ## Usage
 
-List the companies and how to reach their privacy teams (priority 1 = known to hold
-your data, 2 = large databases and original sources, 3 = smaller contact finders,
-4 = caller-ID apps):
+**[BROKERS.md](BROKERS.md)** lists every company, how to reach its privacy team, how to
+proceed and what happened when requests were sent. The same list on the command line
+(priority 1 = confirmed to hold and sell private contact data, 2 = large databases and
+original sources, 3 = smaller contact finders, 4 = caller-ID apps):
 
 ```sh
 python3 -m whm brokers
 python3 -m whm brokers --priority 2
 ```
 
-The list is in `brokers/registry.json`. Each entry says where its contact details come
+The list is in `brokers/registry.json`; BROKERS.md is generated from it
+(`python3 -m whm brokers --markdown > BROKERS.md`, a test fails if it is out of date). Each entry says where its contact details come
 from (`contact_confidence`); check the company's live privacy page before sending.
 Contacts marked "datarequests.org" come from the open
 [Datenanfragen.de company database](https://github.com/datenanfragen/data) (CC0).

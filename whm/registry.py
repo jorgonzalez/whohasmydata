@@ -25,6 +25,8 @@ class Broker:
     contact_confidence: str = "not found yet"
     parent: str | None = None
     notes: str = ""
+    how_to: str = ""
+    experience: list[str] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
 
     @property
