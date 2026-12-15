@@ -1,0 +1,342 @@
+{
+  "_about": "Companies that trade in B2B contact data and how to reach their privacy teams. priority: 1 = known to hold your data, 2 = large databases and original sources, 3 = smaller contact finders, 4 = caller-ID apps. contact_confidence says where the contact comes from: always check the company's live privacy page before sending.",
+  "_checked": "2026-12-15",
+  "brokers": [
+    {
+      "id": "lusha",
+      "name": "Lusha",
+      "priority": 1,
+      "legal_entity": "Lusha Systems Inc.",
+      "country": "US",
+      "address": "1177 Avenue of the Americas, 5th Floor, New York NY 10036, USA",
+      "privacy_email": "privacy@lusha.com",
+      "request_language": "en",
+      "contact_confidence": "datarequests.org (verified)",
+      "notes": "Known to hold your data. Its 'community' plugin collects users' address books and e-mail signatures, a common source of private mobile numbers. Has an automated Removal Form (URL not recorded yet) as an alternative to e-mail.",
+      "sources": [
+        "https://docs.lusha.com/user-guide/privacy-and-compliance/what-are-my-rights-as-a-data-subject",
+        "https://www.datarequests.org/company/lusha/"
+      ]
+    },
+    {
+      "id": "pipecorn",
+      "name": "Pipecorn",
+      "priority": 1,
+      "web_form": "https://forms.gle/1SygJvUpHmL8LRu17",
+      "request_language": "en",
+      "contact_confidence": "company page",
+      "notes": "Known to hold your data. No e-mail address, legal entity or imprint published; the privacy policy sends every rights request to this Google Form. Says it crawls public web pages and buys from '100+ providers' (shows Wiza, Datagma, Hunter, Clearbit, ContactOut). Trust Center: https://compliance.pipecorn.com/",
+      "sources": [
+        "https://pipecorn.com/privacy-policy"
+      ]
+    },
+    {
+      "id": "zoominfo",
+      "name": "ZoomInfo",
+      "priority": 2,
+      "legal_entity": "Zoom Information, Inc.",
+      "country": "US",
+      "address": "330 W Columbia Way, Floor 8, Vancouver WA 98660, USA",
+      "privacy_email": "privacy@zoominfo.com",
+      "web_form": "https://www.zoominfo.com/trust-center/your-privacy",
+      "request_language": "en",
+      "contact_confidence": "datarequests.org (verified)",
+      "notes": "Also owns Datanyze: ask them to cover Datanyze in the same answer.",
+      "sources": [
+        "https://www.datarequests.org/company/zoominfo/"
+      ]
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo.io",
+      "priority": 2,
+      "legal_entity": "Apollo.io",
+      "country": "US",
+      "address": "440 N Barranca Ave #4750, Covina CA 91723-1722, USA",
+      "privacy_email": "privacy@apollo.io",
+      "web_form": "https://www.apollo.io/privacy-center",
+      "request_language": "en",
+      "contact_confidence": "datarequests.org (verified)",
+      "notes": "Keeps deleted profiles on a suppression list.",
+      "sources": [
+        "https://www.apollo.io/privacy-policy",
+        "https://www.datarequests.org/company/apollo-io/"
+      ]
+    },
+    {
+      "id": "cognism",
+      "name": "Cognism",
+      "priority": 2,
+      "legal_entity": "Cognism Ltd",
+      "country": "GB",
+      "privacy_email": "privacy@cognism.com",
+      "request_language": "en",
+      "contact_confidence": "company page",
+      "notes": "Has a Privacy Centre with e-mail verification. Owns Kaspr.",
+      "sources": [
+        "https://www.cognism.com/privacy-policy"
+      ]
+    },
+    {
+      "id": "kaspr",
+      "name": "Kaspr",
+      "priority": 2,
+      "legal_entity": "KASPR SAS",
+      "country": "FR",
+      "address": "38 Rue Dunois, 75013 Paris, France",
+      "privacy_email": "privacy@kaspr.io",
+      "request_language": "en",
+      "contact_confidence": "datarequests.org (tested)",
+      "parent": "cognism",
+      "sources": [
+        "https://www.datarequests.org/company/kaspr/"
+      ]
+    },
+    {
+      "id": "rocketreach",
+      "name": "RocketReach",
+      "priority": 2,
+      "legal_entity": "RocketReach",
+      "country": "US",
+      "address": "144 N 7th St, PO #421, Brooklyn NY 11211, USA",
+      "privacy_email": "article27@verasafe.com",
+      "request_language": "en",
+      "contact_confidence": "datarequests.org (verified)",
+      "notes": "E-mail is its GDPR Art. 27 EU representative (VeraSafe).",
+      "sources": [
+        "https://www.datarequests.org/company/rocketreach/"
+      ]
+    },
+    {
+      "id": "seamless",
+      "name": "Seamless.AI",
+      "priority": 2,
+      "legal_entity": "Seamless.AI",
+      "country": "US",
+      "address": "c/o IT Governance Europe, The Mill Enterprise Hub, Sagreenan, Drogheda, Co. Louth, A92 CD3D, Ireland",
+      "privacy_email": "eurep@itgovernance.eu",
+      "request_language": "en",
+      "contact_confidence": "datarequests.org (verified)",
+      "notes": "E-mail is its EU representative (IT Governance Europe).",
+      "sources": [
+        "https://www.datarequests.org/company/seamless/"
+      ]
+    },
+    {
+      "id": "peopledatalabs",
+      "name": "People Data Labs",
+      "priority": 2,
+      "country": "US",
+      "privacy_email": "privacy@peopledatalabs.com",
+      "web_form": "https://privacy.peopledatalabs.com",
+      "request_language": "en",
+      "contact_confidence": "California data broker registry",
+      "notes": "Sells data in bulk to other tools, so often the original source.",
+      "sources": [
+        "https://www.peopledatalabs.com/pdf/privacy-policy-and-notice.pdf"
+      ]
+    },
+    {
+      "id": "contactout",
+      "name": "ContactOut",
+      "priority": 3,
+      "legal_entity": "Contactout Limited",
+      "country": "HK",
+      "address": "23 Pokefield Road, Unit B, 31F Tower 1, University Heights, Kennedy Town, Hong Kong",
+      "privacy_email": "support@contactout.com",
+      "request_language": "en",
+      "contact_confidence": "datarequests.org (verified)",
+      "notes": "Supplier to Pipecorn.",
+      "sources": [
+        "https://www.datarequests.org/company/contactout/"
+      ]
+    },
+    {
+      "id": "signalhire",
+      "name": "SignalHire",
+      "priority": 3,
+      "privacy_email": "support@signalhire.com",
+      "web_form": "https://www.signalhire.com/opt-out",
+      "request_language": "en",
+      "contact_confidence": "third-party guide only",
+      "notes": "privacy@signalhire.com also mentioned by guides.",
+      "sources": [
+        "https://www.optery.com/data-brokers/signalhire/"
+      ]
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter.io",
+      "priority": 3,
+      "privacy_email": "privacy@hunter.io",
+      "web_form": "https://hunter.io/claim",
+      "request_language": "en",
+      "contact_confidence": "company page",
+      "notes": "Supplier to Pipecorn.",
+      "sources": [
+        "https://hunter.io/transparency/our-data",
+        "https://www.hunter.io/privacy-policy"
+      ]
+    },
+    {
+      "id": "snov",
+      "name": "Snov.io",
+      "priority": 3,
+      "privacy_email": "snovio_dpo@snov.io",
+      "request_language": "en",
+      "contact_confidence": "company page",
+      "notes": "Also help@snov.io.",
+      "sources": [
+        "https://snov.io/gdpr"
+      ]
+    },
+    {
+      "id": "skrapp",
+      "name": "Skrapp.io",
+      "priority": 3,
+      "legal_entity": "Skrapp PTE. LTD.",
+      "country": "SG",
+      "privacy_email": "support@skrapp.io",
+      "request_language": "en",
+      "contact_confidence": "third-party guide only",
+      "notes": "Only an old (2016) policy and the support centre found; check skrapp.io/privacy first.",
+      "sources": [
+        "https://support.skrapp.io/hc/en-us/articles/4904396053905-Is-the-Email-Finder-GDPR-aligned-"
+      ]
+    },
+    {
+      "id": "wiza",
+      "name": "Wiza",
+      "priority": 3,
+      "privacy_email": "privacy@wiza.co",
+      "request_language": "en",
+      "contact_confidence": "third-party guide only",
+      "notes": "Supplier to Pipecorn. Check wiza.co/privacy for the address first.",
+      "sources": [
+        "https://www.wiza.co/privacy"
+      ]
+    },
+    {
+      "id": "leadiq",
+      "name": "LeadIQ",
+      "priority": 3,
+      "privacy_email": "privacy@leadiq.com",
+      "request_language": "en",
+      "contact_confidence": "company page",
+      "notes": "GDPR FAQ also names support@leadiq.com and a Privacy Center.",
+      "sources": [
+        "https://leadiq.com/privacy-resource/your-rights-as-an-individual-under-gdpr"
+      ]
+    },
+    {
+      "id": "swordfish",
+      "name": "Swordfish AI",
+      "priority": 3,
+      "privacy_email": "contact@swordfish.ai",
+      "web_form": "https://swordfish.ai/Optout",
+      "request_language": "en",
+      "contact_confidence": "California data broker registry",
+      "sources": [
+        "https://oag.ca.gov/data-broker/registration/188482"
+      ]
+    },
+    {
+      "id": "uplead",
+      "name": "UpLead",
+      "priority": 3,
+      "privacy_email": "privacy@uplead.com",
+      "request_language": "en",
+      "contact_confidence": "third-party guide only",
+      "notes": "Official help article points to a web form; check it first.",
+      "sources": [
+        "https://support.uplead.com/en/articles/10836637-data-removal-requests-handled-correctly"
+      ]
+    },
+    {
+      "id": "lead411",
+      "name": "Lead411",
+      "priority": 3,
+      "request_language": "en",
+      "contact_confidence": "not found yet",
+      "notes": "No privacy contact found yet."
+    },
+    {
+      "id": "adapt",
+      "name": "Adapt.io",
+      "priority": 3,
+      "request_language": "en",
+      "contact_confidence": "not found yet",
+      "notes": "No privacy contact found yet (adapt.com is a different company)."
+    },
+    {
+      "id": "datagma",
+      "name": "Datagma",
+      "priority": 3,
+      "country": "FR",
+      "privacy_email": "gdpr@datagma.com",
+      "request_language": "en",
+      "contact_confidence": "third-party guide only",
+      "notes": "Supplier to Pipecorn. Says it is not a contact database and does not store data commercially; ask anyway where Pipecorn's copy came from.",
+      "sources": [
+        "https://datagma.vercel.app/en/privacy-policy"
+      ]
+    },
+    {
+      "id": "dropcontact",
+      "name": "Dropcontact",
+      "priority": 3,
+      "country": "FR",
+      "privacy_email": "data@dropcontact.io",
+      "request_language": "en",
+      "contact_confidence": "company page",
+      "notes": "Says it enriches on the fly and keeps no contact database; low priority.",
+      "sources": [
+        "https://support.dropcontact.com/article/315-dropcontact-data-privacy-security-overview"
+      ]
+    },
+    {
+      "id": "dealfront",
+      "name": "Dealfront (Leadfeeder, Echobot)",
+      "priority": 2,
+      "legal_entity": "Dealfront Group GmbH",
+      "country": "DE",
+      "address": "Durlacher Allee 73, 76131 Karlsruhe, Germany",
+      "privacy_email": "privacy@dealfront.com",
+      "request_language": "de",
+      "contact_confidence": "datarequests.org (verified)",
+      "sources": [
+        "https://www.datarequests.org/company/dealfront-group-gmbh/"
+      ]
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot (Clearbit / Breeze Intelligence)",
+      "priority": 2,
+      "privacy_email": "privacy@hubspot.com",
+      "request_language": "en",
+      "contact_confidence": "third-party guide only",
+      "notes": "Clearbit's database is now HubSpot's enrichment product. Supplier to Pipecorn. Check legal.hubspot.com/privacy-policy for the address first.",
+      "sources": [
+        "https://www.hubspot.com/gdpr"
+      ]
+    },
+    {
+      "id": "truecaller",
+      "name": "Truecaller",
+      "priority": 4,
+      "country": "SE",
+      "request_language": "en",
+      "contact_confidence": "not found yet",
+      "notes": "Caller-ID app built from users' address books: a likely source of a private mobile number. Has a Global DPO; contact not found yet. Has an unlisting page."
+    },
+    {
+      "id": "syncme",
+      "name": "Sync.ME",
+      "priority": 4,
+      "web_form": "https://sync.me/unsubscribe",
+      "request_language": "en",
+      "contact_confidence": "third-party guide only",
+      "notes": "Caller-ID app built from users' address books."
+    }
+  ]
+}
