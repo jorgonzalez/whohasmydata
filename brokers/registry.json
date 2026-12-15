@@ -1,5 +1,5 @@
 {
-  "_about": "Companies that trade in B2B contact data and how to reach their privacy teams. priority: 1 = known to hold your data, 2 = large databases and original sources, 3 = smaller contact finders, 4 = caller-ID apps. contact_confidence says where the contact comes from: always check the company's live privacy page before sending.",
+  "_about": "Companies that trade in B2B contact data and how to reach their privacy teams. priority: 1 = confirmed to hold and sell private contact data, 2 = large databases and original sources, 3 = smaller contact finders, 4 = caller-ID apps. contact_confidence says where the contact comes from: always check the company's live privacy page before sending. how_to says how to proceed with a company; experience records what happened when requests were sent (no personal data).",
   "_checked": "2026-12-15",
   "brokers": [
     {
@@ -12,7 +12,12 @@
       "privacy_email": "privacy@lusha.com",
       "request_language": "en",
       "contact_confidence": "datarequests.org (verified)",
-      "notes": "Known to hold your data. Its 'community' plugin collects users' address books and e-mail signatures, a common source of private mobile numbers. Has an automated Removal Form (URL not recorded yet) as an alternative to e-mail.",
+      "notes": "Its 'community' plugin collects users' address books and e-mail signatures, a common source of private mobile numbers. Has an automated Removal Form (URL not recorded yet) as an alternative to e-mail.",
+      "how_to": "Email privacy@lusha.com. Deletion requests are confirmed in about three weeks, with a final confirmation a few days later from noreply@m.onetrust.com. After a deletion, ask for the list of customers who had your data (Art. 19 GDPR): Lusha says it notifies them.",
+      "experience": [
+        "2026-11: erasure request by e-mail answered after 21 days (deletion started, identifiers kept on a suppression list, customers to be notified); deletion confirmed 5 days later.",
+        "2026-12: follow-up asking for the recipients (Art. 19), the source and the suppression list sent; waiting."
+      ],
       "sources": [
         "https://docs.lusha.com/user-guide/privacy-and-compliance/what-are-my-rights-as-a-data-subject",
         "https://www.datarequests.org/company/lusha/"
@@ -25,7 +30,11 @@
       "web_form": "https://forms.gle/1SygJvUpHmL8LRu17",
       "request_language": "en",
       "contact_confidence": "company page",
-      "notes": "Known to hold your data. No e-mail address, legal entity or imprint published; the privacy policy sends every rights request to this Google Form. Says it crawls public web pages and buys from '100+ providers' (shows Wiza, Datagma, Hunter, Clearbit, ContactOut). Trust Center: https://compliance.pipecorn.com/",
+      "notes": "No e-mail address, legal entity or imprint published; the privacy policy sends every rights request to this Google Form. Says it crawls public web pages and buys from '100+ providers' (shows Wiza, Datagma, Hunter, Clearbit, ContactOut). Trust Center: https://compliance.pipecorn.com/",
+      "how_to": "Only a Google Form (no e-mail, no imprint). Paste the access letter into the free-text field and take a screenshot of what you submit: the form leaves you no copy.",
+      "experience": [
+        "2026-12: access request sent through the Google Form; waiting."
+      ],
       "sources": [
         "https://pipecorn.com/privacy-policy"
       ]
@@ -42,6 +51,7 @@
       "request_language": "en",
       "contact_confidence": "datarequests.org (verified)",
       "notes": "Also owns Datanyze: ask them to cover Datanyze in the same answer.",
+      "how_to": "Email privacy@zoominfo.com, or use the Privacy Center (ZoomInfo calls it the fastest route). Ask it to cover Datanyze too.",
       "sources": [
         "https://www.datarequests.org/company/zoominfo/"
       ]
@@ -58,6 +68,7 @@
       "request_language": "en",
       "contact_confidence": "datarequests.org (verified)",
       "notes": "Keeps deleted profiles on a suppression list.",
+      "how_to": "Email privacy@apollo.io or use the Privacy Center. Deleted profiles stay on a suppression list.",
       "sources": [
         "https://www.apollo.io/privacy-policy",
         "https://www.datarequests.org/company/apollo-io/"
@@ -73,6 +84,10 @@
       "request_language": "en",
       "contact_confidence": "company page",
       "notes": "Has a Privacy Centre with e-mail verification. Owns Kaspr.",
+      "how_to": "Email privacy@cognism.com. Its Privacy Centre is an alternative; it verifies your e-mail address first.",
+      "experience": [
+        "2026-12: access request sent by e-mail; waiting."
+      ],
       "sources": [
         "https://www.cognism.com/privacy-policy"
       ]
@@ -103,6 +118,7 @@
       "request_language": "en",
       "contact_confidence": "datarequests.org (verified)",
       "notes": "E-mail is its GDPR Art. 27 EU representative (VeraSafe).",
+      "how_to": "The address is its EU representative (VeraSafe), which forwards the request.",
       "sources": [
         "https://www.datarequests.org/company/rocketreach/"
       ]
@@ -118,6 +134,7 @@
       "request_language": "en",
       "contact_confidence": "datarequests.org (verified)",
       "notes": "E-mail is its EU representative (IT Governance Europe).",
+      "how_to": "The address is its EU representative (IT Governance Europe), which forwards the request.",
       "sources": [
         "https://www.datarequests.org/company/seamless/"
       ]
@@ -304,6 +321,7 @@
       "privacy_email": "privacy@dealfront.com",
       "request_language": "de",
       "contact_confidence": "datarequests.org (verified)",
+      "how_to": "German company: write in German (whm draft does this).",
       "sources": [
         "https://www.datarequests.org/company/dealfront-group-gmbh/"
       ]
