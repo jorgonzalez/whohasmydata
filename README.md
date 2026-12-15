@@ -34,7 +34,8 @@ Requirements: macOS or Linux, `git`, Python 3.9 or newer (no other packages).
    mkdir -p private && chmod 700 private
    cp examples/profile.example.json private/profile.json
    ```
-   Edit `private/profile.json`: your name, the e-mail you send from, old work
+   Edit `private/profile.json`: your name (and optionally a title such as Mr or Ms), the
+   e-mail you send from, old work
    e-mails, the phone number you are being called on, LinkedIn URL, employers.
    Set `"share": false` on anything that must not be sent to companies.
 
