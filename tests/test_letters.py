@@ -32,9 +32,16 @@ class IdentifierTest(unittest.TestCase):
         self.assertIn("Erika Mustermann (also written: E. Mustermann)", text)
         self.assertIn("erika.m@oldjob.example (former work address, no longer in use)", text)
         self.assertIn("+49 151 0000 0000 (private mobile)", text)
-        self.assertIn("Employer (former employer): Old Job GmbH, Engineer", text)
+        self.assertIn("- Former employer: Old Job GmbH, Engineer", text)
         self.assertNotIn("secret@example.org", text)
         self.assertNotIn("123", text)
+
+
+class VariantsTest(unittest.TestCase):
+    def test_drops_repeats_of_full_name(self):
+        p = dict(PROFILE, name_variants=["Erika Mustermann", "Érika Mustermann", "Érika Mustermann", ""])
+        self.assertEqual(profile.identifier_lines(p)[0],
+                         "- Name: Erika Mustermann (also written: Érika Mustermann)")
 
 
 class LoadProfileTest(unittest.TestCase):
@@ -52,6 +59,24 @@ class LoadProfileTest(unittest.TestCase):
                 profile.load(p, ex)
             p.write_text(json.dumps(PROFILE))
             self.assertEqual(profile.load(p, ex)["full_name"], "Erika Mustermann")
+            p.write_text("{\"full_name\": \"Erika\",}")
+            with self.assertRaisesRegex(profile.ProfileError, "not valid JSON"):
+                profile.load(p, ex)
+
+    def test_rejects_sample_values_that_would_go_into_letters(self):
+        example = {"full_name": "First Last", "name_variants": ["F. Last"],
+                   "employers": [{"company": "Former Employer GmbH", "job_title": "Your title there"}]}
+        data = dict(PROFILE, name_variants=["F. Last"],
+                    employers=[{"company": "Old Job GmbH", "job_title": "Your title there"}])
+        self.assertEqual(profile.leftover_samples(data, example),
+                         ["name_variants[0]", "employers[0].job_title"])
+        self.assertEqual(profile.leftover_samples(PROFILE, example), [])
+
+    def test_shipped_example_is_all_samples(self):
+        # every letter field of the example counts as a sample, so an unedited copy is refused
+        example = json.loads(profile.EXAMPLE.read_text())
+        self.assertIn("employers[0].job_title", profile.leftover_samples(example, example))
+        self.assertIn("name_variants[1]", profile.leftover_samples(example, example))
 
 
 class RenderTest(unittest.TestCase):
