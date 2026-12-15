@@ -1,0 +1,48 @@
+Subject: Auskunftsersuchen nach Art. 15 DSGVO - $full_name
+
+Sehr geehrte Damen und Herren,
+
+hiermit mache ich mein Auskunftsrecht nach Art. 15 der Datenschutz-Grundverordnung
+(DSGVO) geltend.$scope_line
+
+Bitte durchsuchen Sie alle Ihre Systeme nach personenbezogenen Daten zu meiner Person,
+einschließlich Ihrer Kontaktdatenbank, an Kunden gelieferter oder angereicherter
+Daten, Daten aus Browser-Erweiterungen, Sicherungskopien und Sperrlisten. Ich bin über
+folgende Merkmale zu finden:
+
+$identifiers
+
+Bitte teilen Sie mir mit:
+
+1. ob Sie personenbezogene Daten zu mir verarbeiten, und falls ja, stellen Sie mir
+   eine Kopie aller Daten (Art. 15 Abs. 1 und 3 DSGVO) in einem gängigen
+   elektronischen Format zur Verfügung, einschließlich aller E-Mail-Adressen,
+   Telefonnummern, Berufsbezeichnungen und Arbeitgeber;
+2. die Herkunft jeder Angabe (Art. 15 Abs. 1 lit. g DSGVO): von wem und wann Sie sie
+   erhalten haben, unter Nennung des Datenlieferanten, Kunden oder Nutzers, der
+   Browser-Erweiterung, des Adressbuchs bzw. der Website. "Öffentlich zugängliche
+   Quellen" genügt als Antwort nicht;
+3. die Zwecke der Verarbeitung und deren Rechtsgrundlage; bei berechtigten Interessen,
+   welche Interessen und welche Abwägung Sie vorgenommen haben;
+4. die Empfänger, denen meine Daten offengelegt wurden (Art. 15 Abs. 1 lit. c DSGVO),
+   insbesondere welche Ihrer Kunden meine Kontaktdaten angesehen, exportiert oder
+   gekauft haben, und wann;
+5. die geplante Speicherdauer bzw. die Kriterien für ihre Festlegung;
+6. ob eine automatisierte Entscheidungsfindung einschließlich Profiling stattfindet,
+   und falls ja, aussagekräftige Informationen über die involvierte Logik.
+
+Dies ist ausschließlich ein Auskunftsersuchen. Bitte löschen oder verändern Sie meine
+Daten nicht, bevor Sie es beantwortet haben: Über weitere Schritte (Widerspruch,
+Löschung) entscheide ich nach Ihrer Antwort.
+
+Die obigen Merkmale teile ich Ihnen nur zur Beantwortung dieses Ersuchens mit. Bitte
+nehmen Sie sie nicht in Ihre Datenbank auf und verwenden Sie sie für keinen anderen
+Zweck. Ich schreibe von $send_from, der E-Mail-Adresse in meinem oben genannten
+LinkedIn-Profil. Bitte verlangen Sie keinen weitergehenden Identitätsnachweis als
+nötig, um meine Daten zu finden (Art. 12 Abs. 6 und Art. 5 Abs. 1 lit. c DSGVO).
+
+Bitte antworten Sie innerhalb eines Monats nach Eingang dieses Schreibens
+(Art. 12 Abs. 3 DSGVO) per Antwort an diese E-Mail-Adresse.
+
+Mit freundlichen Grüßen
+$full_name
