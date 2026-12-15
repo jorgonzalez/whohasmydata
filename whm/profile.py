@@ -24,6 +24,24 @@ WORDS = {
 }
 
 
+# German form of address for the English titles; titles not listed are used as written.
+TITLE_DE = {"mr": "Herr", "mr.": "Herr", "ms": "Frau", "ms.": "Frau", "mrs": "Frau", "mrs.": "Frau",
+            "miss": "Frau", "mx": "", "mx.": ""}
+
+
+def title(profile: dict, lang: str = "en") -> str:
+    """The form of address (Mr, Ms, Dr...) in the letter's language, or ''."""
+    t = (profile.get("title") or "").strip()
+    if lang == "de":
+        return TITLE_DE.get(t.lower(), t)
+    return t
+
+
+def display_name(profile: dict, lang: str = "en") -> str:
+    t = title(profile, lang)
+    return f"{t} {profile['full_name']}" if t else profile["full_name"]
+
+
 class ProfileError(Exception):
     pass
 
@@ -81,7 +99,7 @@ def send_from(profile: dict) -> str | None:
 def identifier_lines(profile: dict, lang: str = "en") -> list[str]:
     """The identifiers a company may use to find you; only those with share != false."""
     labels, w = KIND_LABELS.get(lang, KIND_LABELS["en"]), WORDS.get(lang, WORDS["en"])
-    lines = [f"- {w['name']}: {profile['full_name']}"]
+    lines = [f"- {w['name']}: {display_name(profile, lang)}"]
     variants = []
     for v in profile.get("name_variants", []):
         if v and v != profile["full_name"] and v not in variants:
