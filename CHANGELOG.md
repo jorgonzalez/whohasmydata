@@ -23,3 +23,5 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 - Access letters also ask when each item was first obtained and when it was updated.
 - BROKERS.md: readable list of all companies with contacts, how to proceed with each and
   what happened when requests were sent, generated from the registry.
+- `whm gmail connect` / `whm gmail check`: connect to Gmail through the Gmail API (send and
+  read only), standard library only; the token is kept in `private/`.
