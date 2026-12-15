@@ -27,16 +27,22 @@
       "id": "pipecorn",
       "name": "Pipecorn",
       "priority": 1,
+      "legal_entity": "Pronto SAS (SIRET 93994877400012)",
+      "country": "FR",
+      "address": "60 rue François 1er, 75008 Paris, France",
+      "privacy_email": "contact@pipecorn.com",
       "web_form": "https://forms.gle/1SygJvUpHmL8LRu17",
       "request_language": "en",
       "contact_confidence": "company page",
-      "notes": "No e-mail address, legal entity or imprint published; the privacy policy sends every rights request to this Google Form. Says it crawls public web pages and buys from '100+ providers' (shows Wiza, Datagma, Hunter, Clearbit, ContactOut). Trust Center: https://compliance.pipecorn.com/",
-      "how_to": "Only a Google Form (no e-mail, no imprint). Paste the access letter into the free-text field and take a screenshot of what you submit: the form leaves you no copy.",
+      "notes": "French company (Pronto SAS, previously ProntoHQ); also an office in San Francisco. No imprint, no DPO, no privacy@ address: the privacy policy sends every rights request to a Google Form; contact@pipecorn.com is its only published e-mail (general contact). Says it crawls public web pages and buys from '100+ providers' (shows Wiza, Datagma, Hunter, Clearbit, ContactOut).",
+      "how_to": "Use the Google Form (the route its privacy policy names) and take a screenshot: the form leaves you no copy. If there is no answer within a month, write to contact@pipecorn.com, the only published e-mail, quoting the date of the form request.",
       "experience": [
         "2026-12: access request sent through the Google Form; waiting."
       ],
       "sources": [
-        "https://pipecorn.com/privacy-policy"
+        "https://pipecorn.com/privacy-policy",
+        "https://pipecorn.com/terms-of-service",
+        "https://pipecorn.com/about"
       ]
     },
     {
@@ -172,13 +178,16 @@
       "id": "signalhire",
       "name": "SignalHire",
       "priority": 3,
+      "legal_entity": "SignalHire Sp. z o. o.",
+      "country": "PL",
       "privacy_email": "support@signalhire.com",
       "web_form": "https://www.signalhire.com/opt-out",
       "request_language": "en",
-      "contact_confidence": "third-party guide only",
-      "notes": "privacy@signalhire.com also mentioned by guides.",
+      "contact_confidence": "company page",
+      "notes": "Polish company, so the GDPR applies directly. Its privacy policy uses support@signalhire.com for opt-out and for access, correction and deletion requests; privacy@signalhire.com is not published.",
       "sources": [
-        "https://www.optery.com/data-brokers/signalhire/"
+        "https://www.signalhire.com/privacy",
+        "https://www.signalhire.com/opt-out"
       ]
     },
     {
@@ -213,24 +222,29 @@
       "priority": 3,
       "legal_entity": "Skrapp PTE. LTD.",
       "country": "SG",
+      "address": "160 Robinson Road, #14-04 Singapore Business Federation Centre, Singapore 068914",
       "privacy_email": "support@skrapp.io",
       "request_language": "en",
-      "contact_confidence": "third-party guide only",
-      "notes": "Only an old (2016) policy and the support centre found; check skrapp.io/privacy first.",
+      "contact_confidence": "company page",
+      "notes": "support@skrapp.io is the only contact its data policy gives; no DPO.",
       "sources": [
-        "https://support.skrapp.io/hc/en-us/articles/4904396053905-Is-the-Email-Finder-GDPR-aligned-"
+        "https://skrapp.io/privacy"
       ]
     },
     {
       "id": "wiza",
       "name": "Wiza",
       "priority": 3,
-      "privacy_email": "privacy@wiza.co",
+      "legal_entity": "Wiza, Inc.",
+      "country": "US",
+      "address": "Data Protection Officer, 450 SW Gemini Dr., PMB 28126, Beaverton, OR 97008-7105, USA",
+      "privacy_email": "optout@wiza.com",
+      "web_form": "https://wiza.co/optout-contact-info",
       "request_language": "en",
-      "contact_confidence": "third-party guide only",
-      "notes": "Supplier to Pipecorn. Check wiza.co/privacy for the address first.",
+      "contact_confidence": "company page",
+      "notes": "Supplier to Pipecorn. Its privacy policy names optout@wiza.com as the Data Protection Officer's e-mail (not privacy@wiza.co, as some guides say).",
       "sources": [
-        "https://www.wiza.co/privacy"
+        "https://wiza.co/privacy"
       ]
     },
     {
@@ -261,41 +275,61 @@
       "id": "uplead",
       "name": "UpLead",
       "priority": 3,
+      "legal_entity": "UpLead, LLC",
+      "country": "US",
+      "address": "440 N Barranca Ave #1022, Covina, CA 91723, USA",
       "privacy_email": "privacy@uplead.com",
+      "web_form": "https://www.uplead.com/delete-my-information/",
       "request_language": "en",
-      "contact_confidence": "third-party guide only",
-      "notes": "Official help article points to a web form; check it first.",
+      "contact_confidence": "company page (policy from 2021)",
+      "notes": "Its privacy policy names privacy@uplead.com for people whose data is in a Business Profile, and EDPO as EU/UK representative.",
       "sources": [
-        "https://support.uplead.com/en/articles/10836637-data-removal-requests-handled-correctly"
+        "https://www.uplead.com/privacy-policy/"
       ]
     },
     {
       "id": "lead411",
       "name": "Lead411",
       "priority": 3,
+      "legal_entity": "Lead411 Corporation",
+      "country": "US",
+      "address": "Attn: Privacy Agent, 1730 Evergreen Avenue, Boulder, CO 80304, USA",
+      "privacy_email": "support@lead411.io",
+      "web_form": "https://www.lead411.com/your-privacy-choices/",
       "request_language": "en",
-      "contact_confidence": "not found yet",
-      "notes": "No privacy contact found yet."
+      "contact_confidence": "company page",
+      "notes": "Registered data broker (Texas). No DPO or EU representative. Its policy gives a second address for the controller (1300 Walnut Street, Suite 20, Boulder, CO 80302).",
+      "sources": [
+        "https://www.lead411.com/privacy-policy/"
+      ]
     },
     {
       "id": "adapt",
       "name": "Adapt.io",
       "priority": 3,
+      "legal_entity": "SLI Technologies Inc.",
+      "privacy_email": "support@adapt.io",
+      "web_form": "https://www.adapt.io/check-my-email",
       "request_language": "en",
-      "contact_confidence": "not found yet",
-      "notes": "No privacy contact found yet (adapt.com is a different company)."
+      "contact_confidence": "company page (policy from 2019)",
+      "notes": "Brand of SLI Technologies Inc.; no address, country, DPO or EU representative published. adapt.com is a different company. The web form only checks whether your e-mail is in the directory.",
+      "sources": [
+        "https://www.adapt.io/privacy.htm"
+      ]
     },
     {
       "id": "datagma",
       "name": "Datagma",
       "priority": 3,
       "country": "FR",
+      "address": "3 bd de Sébastopol, 75001 Paris, France",
       "privacy_email": "gdpr@datagma.com",
+      "web_form": "https://tally.so/r/2EZ84A",
       "request_language": "en",
-      "contact_confidence": "third-party guide only",
+      "contact_confidence": "company page",
       "notes": "Supplier to Pipecorn. Says it is not a contact database and does not store data commercially; ask anyway where Pipecorn's copy came from.",
       "sources": [
-        "https://datagma.vercel.app/en/privacy-policy"
+        "https://datagma.com/privacy-policy"
       ]
     },
     {
@@ -330,31 +364,49 @@
       "id": "hubspot",
       "name": "HubSpot (Clearbit / Breeze Intelligence)",
       "priority": 2,
+      "legal_entity": "HubSpot Ireland Limited (controller for the EEA and UK)",
+      "country": "IE",
       "privacy_email": "privacy@hubspot.com",
+      "web_form": "https://preferences.hubspot.com/privacy",
       "request_language": "en",
-      "contact_confidence": "third-party guide only",
-      "notes": "Clearbit's database is now HubSpot's enrichment product. Supplier to Pipecorn. Check legal.hubspot.com/privacy-policy for the address first.",
+      "contact_confidence": "company page",
+      "notes": "Clearbit's database is now HubSpot's enrichment product (Breeze Intelligence); supplier to Pipecorn. Its privacy policy names privacy@hubspot.com; the Data Protection Officer is reached through the web form, by post at HubSpot, Inc., Two Canal Park, Cambridge, MA 02141, USA.",
       "sources": [
-        "https://www.hubspot.com/gdpr"
+        "https://legal.hubspot.com/privacy-policy"
       ]
     },
     {
       "id": "truecaller",
       "name": "Truecaller",
       "priority": 4,
+      "legal_entity": "True Software Scandinavia AB (Reg. No. 556784-0912)",
       "country": "SE",
+      "address": "Data Protection Officer, Mäster Samuelsgatan 56, 111 21 Stockholm, Sweden",
+      "privacy_email": "dpo.eu@truecaller.com",
+      "web_form": "https://www.truecaller.com/unlisting",
       "request_language": "en",
-      "contact_confidence": "not found yet",
-      "notes": "Caller-ID app built from users' address books: a likely source of a private mobile number. Has a Global DPO; contact not found yet. Has an unlisting page."
+      "contact_confidence": "company page",
+      "notes": "Caller-ID app built from users' address books: a likely source of private mobile numbers. The EU privacy policy names a Data Protection Officer; support.eu@truecaller.com is the general support address. Its supplemental statement covers people who have no Truecaller account.",
+      "how_to": "Email the DPO (dpo.eu@truecaller.com). The unlisting page only removes a number from search results; it does not answer an access request.",
+      "sources": [
+        "https://www.truecaller.com/privacy-policy-eu"
+      ]
     },
     {
       "id": "syncme",
       "name": "Sync.ME",
       "priority": 4,
+      "legal_entity": "Sync.Me Solutions Inc",
+      "privacy_email": "privacy@sync.me",
       "web_form": "https://sync.me/unsubscribe",
       "request_language": "en",
-      "contact_confidence": "third-party guide only",
-      "notes": "Caller-ID app built from users' address books."
+      "contact_confidence": "company page",
+      "notes": "Caller-ID app built from users' address books. Terms are governed by Israeli law; no address, DPO or EU representative published. Its privacy policy offers the list of current recipients of your data on request.",
+      "how_to": "Email privacy@sync.me and ask for the recipients list too. The unsubscribe form only removes your entry (within 24 hours, it says).",
+      "sources": [
+        "https://sync.me/privacy",
+        "https://sync.me/terms"
+      ]
     }
   ]
 }

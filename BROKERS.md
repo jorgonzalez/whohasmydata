@@ -9,31 +9,31 @@ live privacy page before sending**: the *Contact from* column says where each ad
 | Priority | Company | Privacy contact | Contact from |
 |---|---|---|---|
 | 1 | [Lusha](#lusha) | privacy@lusha.com | datarequests.org (verified) |
-| 1 | [Pipecorn](#pipecorn) | [web form](https://forms.gle/1SygJvUpHmL8LRu17) | company page |
+| 1 | [Pipecorn](#pipecorn) | contact@pipecorn.com · [web form](https://forms.gle/1SygJvUpHmL8LRu17) | company page |
 | 2 | [Apollo.io](#apollo) | privacy@apollo.io · [web form](https://www.apollo.io/privacy-center) | datarequests.org (verified) |
 | 2 | [Cognism](#cognism) | privacy@cognism.com | company page |
 | 2 | [Dealfront (Leadfeeder, Echobot)](#dealfront) | privacy@dealfront.com | datarequests.org (verified) |
-| 2 | [HubSpot (Clearbit / Breeze Intelligence)](#hubspot) | privacy@hubspot.com | third-party guide only |
+| 2 | [HubSpot (Clearbit / Breeze Intelligence)](#hubspot) | privacy@hubspot.com · [web form](https://preferences.hubspot.com/privacy) | company page |
 | 2 | [Kaspr](#kaspr) | privacy@kaspr.io | datarequests.org (tested) |
 | 2 | [People Data Labs](#peopledatalabs) | privacy@peopledatalabs.com · [web form](https://privacy.peopledatalabs.com) | California data broker registry |
 | 2 | [RocketReach](#rocketreach) | article27@verasafe.com | datarequests.org (verified) |
 | 2 | [Seamless.AI](#seamless) | eurep@itgovernance.eu | datarequests.org (verified) |
 | 2 | [ZoomInfo](#zoominfo) | privacy@zoominfo.com · [web form](https://www.zoominfo.com/trust-center/your-privacy) | datarequests.org (verified) |
-| 3 | [Adapt.io](#adapt) | not found yet | not found yet |
+| 3 | [Adapt.io](#adapt) | support@adapt.io · [web form](https://www.adapt.io/check-my-email) | company page (policy from 2019) |
 | 3 | [ContactOut](#contactout) | support@contactout.com | datarequests.org (verified) |
-| 3 | [Datagma](#datagma) | gdpr@datagma.com | third-party guide only |
+| 3 | [Datagma](#datagma) | gdpr@datagma.com · [web form](https://tally.so/r/2EZ84A) | company page |
 | 3 | [Dropcontact](#dropcontact) | data@dropcontact.io | company page |
 | 3 | [Hunter.io](#hunter) | privacy@hunter.io · [web form](https://hunter.io/claim) | company page |
-| 3 | [Lead411](#lead411) | not found yet | not found yet |
+| 3 | [Lead411](#lead411) | support@lead411.io · [web form](https://www.lead411.com/your-privacy-choices/) | company page |
 | 3 | [LeadIQ](#leadiq) | privacy@leadiq.com | company page |
-| 3 | [SignalHire](#signalhire) | support@signalhire.com · [web form](https://www.signalhire.com/opt-out) | third-party guide only |
-| 3 | [Skrapp.io](#skrapp) | support@skrapp.io | third-party guide only |
+| 3 | [SignalHire](#signalhire) | support@signalhire.com · [web form](https://www.signalhire.com/opt-out) | company page |
+| 3 | [Skrapp.io](#skrapp) | support@skrapp.io | company page |
 | 3 | [Snov.io](#snov) | snovio_dpo@snov.io | company page |
 | 3 | [Swordfish AI](#swordfish) | contact@swordfish.ai · [web form](https://swordfish.ai/Optout) | California data broker registry |
-| 3 | [UpLead](#uplead) | privacy@uplead.com | third-party guide only |
-| 3 | [Wiza](#wiza) | privacy@wiza.co | third-party guide only |
-| 4 | [Sync.ME](#syncme) | [web form](https://sync.me/unsubscribe) | third-party guide only |
-| 4 | [Truecaller](#truecaller) | not found yet | not found yet |
+| 3 | [UpLead](#uplead) | privacy@uplead.com · [web form](https://www.uplead.com/delete-my-information/) | company page (policy from 2021) |
+| 3 | [Wiza](#wiza) | optout@wiza.com · [web form](https://wiza.co/optout-contact-info) | company page |
+| 4 | [Sync.ME](#syncme) | privacy@sync.me · [web form](https://sync.me/unsubscribe) | company page |
+| 4 | [Truecaller](#truecaller) | dpo.eu@truecaller.com · [web form](https://www.truecaller.com/unlisting) | company page |
 
 Priority: 1 = confirmed to hold and sell private contact data; 2 = large databases and original sources; 3 = smaller contact finders; 4 = caller-ID apps.
 
@@ -60,18 +60,22 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="pipecorn"></a>
 ## Pipecorn
 
+- **Legal entity:** Pronto SAS (SIRET 93994877400012)
+- **Country:** FR
+- **Address:** 60 rue François 1er, 75008 Paris, France
+- **Privacy e-mail:** contact@pipecorn.com
 - **Web form:** https://forms.gle/1SygJvUpHmL8LRu17
 - **Letter language:** English
 
-**How to proceed:** Only a Google Form (no e-mail, no imprint). Paste the access letter into the free-text field and take a screenshot of what you submit: the form leaves you no copy.
+**How to proceed:** Use the Google Form (the route its privacy policy names) and take a screenshot: the form leaves you no copy. If there is no answer within a month, write to contact@pipecorn.com, the only published e-mail, quoting the date of the form request.
 
-**Notes:** No e-mail address, legal entity or imprint published; the privacy policy sends every rights request to this Google Form. Says it crawls public web pages and buys from '100+ providers' (shows Wiza, Datagma, Hunter, Clearbit, ContactOut). Trust Center: https://compliance.pipecorn.com/
+**Notes:** French company (Pronto SAS, previously ProntoHQ); also an office in San Francisco. No imprint, no DPO, no privacy@ address: the privacy policy sends every rights request to a Google Form; contact@pipecorn.com is its only published e-mail (general contact). Says it crawls public web pages and buys from '100+ providers' (shows Wiza, Datagma, Hunter, Clearbit, ContactOut).
 
 **Experience:**
 
 - 2026-12: access request sent through the Google Form; waiting.
 
-**Sources:** <https://pipecorn.com/privacy-policy>
+**Sources:** <https://pipecorn.com/privacy-policy>, <https://pipecorn.com/terms-of-service>, <https://pipecorn.com/about>
 
 <a id="apollo"></a>
 ## Apollo.io
@@ -123,14 +127,17 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="hubspot"></a>
 ## HubSpot (Clearbit / Breeze Intelligence)
 
+- **Legal entity:** HubSpot Ireland Limited (controller for the EEA and UK)
+- **Country:** IE
 - **Privacy e-mail:** privacy@hubspot.com
+- **Web form:** https://preferences.hubspot.com/privacy
 - **Letter language:** English
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whm draft hubspot`), from the address the company is likely to know you by.
 
-**Notes:** Clearbit's database is now HubSpot's enrichment product. Supplier to Pipecorn. Check legal.hubspot.com/privacy-policy for the address first.
+**Notes:** Clearbit's database is now HubSpot's enrichment product (Breeze Intelligence); supplier to Pipecorn. Its privacy policy names privacy@hubspot.com; the Data Protection Officer is reached through the web form, by post at HubSpot, Inc., Two Canal Park, Cambridge, MA 02141, USA.
 
-**Sources:** <https://www.hubspot.com/gdpr>
+**Sources:** <https://legal.hubspot.com/privacy-policy>
 
 <a id="kaspr"></a>
 ## Kaspr
@@ -209,11 +216,16 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="adapt"></a>
 ## Adapt.io
 
+- **Legal entity:** SLI Technologies Inc.
+- **Privacy e-mail:** support@adapt.io
+- **Web form:** https://www.adapt.io/check-my-email
 - **Letter language:** English
 
-**How to proceed:** No privacy contact found yet.
+**How to proceed:** Send the access request by e-mail (`python3 -m whm draft adapt`), from the address the company is likely to know you by.
 
-**Notes:** No privacy contact found yet (adapt.com is a different company).
+**Notes:** Brand of SLI Technologies Inc.; no address, country, DPO or EU representative published. adapt.com is a different company. The web form only checks whether your e-mail is in the directory.
+
+**Sources:** <https://www.adapt.io/privacy.htm>
 
 <a id="contactout"></a>
 ## ContactOut
@@ -234,14 +246,16 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 ## Datagma
 
 - **Country:** FR
+- **Address:** 3 bd de Sébastopol, 75001 Paris, France
 - **Privacy e-mail:** gdpr@datagma.com
+- **Web form:** https://tally.so/r/2EZ84A
 - **Letter language:** English
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whm draft datagma`), from the address the company is likely to know you by.
 
 **Notes:** Supplier to Pipecorn. Says it is not a contact database and does not store data commercially; ask anyway where Pipecorn's copy came from.
 
-**Sources:** <https://datagma.vercel.app/en/privacy-policy>
+**Sources:** <https://datagma.com/privacy-policy>
 
 <a id="dropcontact"></a>
 ## Dropcontact
@@ -272,11 +286,18 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="lead411"></a>
 ## Lead411
 
+- **Legal entity:** Lead411 Corporation
+- **Country:** US
+- **Address:** Attn: Privacy Agent, 1730 Evergreen Avenue, Boulder, CO 80304, USA
+- **Privacy e-mail:** support@lead411.io
+- **Web form:** https://www.lead411.com/your-privacy-choices/
 - **Letter language:** English
 
-**How to proceed:** No privacy contact found yet.
+**How to proceed:** Send the access request by e-mail (`python3 -m whm draft lead411`), from the address the company is likely to know you by.
 
-**Notes:** No privacy contact found yet.
+**Notes:** Registered data broker (Texas). No DPO or EU representative. Its policy gives a second address for the controller (1300 Walnut Street, Suite 20, Boulder, CO 80302).
+
+**Sources:** <https://www.lead411.com/privacy-policy/>
 
 <a id="leadiq"></a>
 ## LeadIQ
@@ -293,29 +314,32 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="signalhire"></a>
 ## SignalHire
 
+- **Legal entity:** SignalHire Sp. z o. o.
+- **Country:** PL
 - **Privacy e-mail:** support@signalhire.com
 - **Web form:** https://www.signalhire.com/opt-out
 - **Letter language:** English
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whm draft signalhire`), from the address the company is likely to know you by.
 
-**Notes:** privacy@signalhire.com also mentioned by guides.
+**Notes:** Polish company, so the GDPR applies directly. Its privacy policy uses support@signalhire.com for opt-out and for access, correction and deletion requests; privacy@signalhire.com is not published.
 
-**Sources:** <https://www.optery.com/data-brokers/signalhire/>
+**Sources:** <https://www.signalhire.com/privacy>, <https://www.signalhire.com/opt-out>
 
 <a id="skrapp"></a>
 ## Skrapp.io
 
 - **Legal entity:** Skrapp PTE. LTD.
 - **Country:** SG
+- **Address:** 160 Robinson Road, #14-04 Singapore Business Federation Centre, Singapore 068914
 - **Privacy e-mail:** support@skrapp.io
 - **Letter language:** English
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whm draft skrapp`), from the address the company is likely to know you by.
 
-**Notes:** Only an old (2016) policy and the support centre found; check skrapp.io/privacy first.
+**Notes:** support@skrapp.io is the only contact its data policy gives; no DPO.
 
-**Sources:** <https://support.skrapp.io/hc/en-us/articles/4904396053905-Is-the-Email-Finder-GDPR-aligned->
+**Sources:** <https://skrapp.io/privacy>
 
 <a id="snov"></a>
 ## Snov.io
@@ -343,43 +367,61 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="uplead"></a>
 ## UpLead
 
+- **Legal entity:** UpLead, LLC
+- **Country:** US
+- **Address:** 440 N Barranca Ave #1022, Covina, CA 91723, USA
 - **Privacy e-mail:** privacy@uplead.com
+- **Web form:** https://www.uplead.com/delete-my-information/
 - **Letter language:** English
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whm draft uplead`), from the address the company is likely to know you by.
 
-**Notes:** Official help article points to a web form; check it first.
+**Notes:** Its privacy policy names privacy@uplead.com for people whose data is in a Business Profile, and EDPO as EU/UK representative.
 
-**Sources:** <https://support.uplead.com/en/articles/10836637-data-removal-requests-handled-correctly>
+**Sources:** <https://www.uplead.com/privacy-policy/>
 
 <a id="wiza"></a>
 ## Wiza
 
-- **Privacy e-mail:** privacy@wiza.co
+- **Legal entity:** Wiza, Inc.
+- **Country:** US
+- **Address:** Data Protection Officer, 450 SW Gemini Dr., PMB 28126, Beaverton, OR 97008-7105, USA
+- **Privacy e-mail:** optout@wiza.com
+- **Web form:** https://wiza.co/optout-contact-info
 - **Letter language:** English
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whm draft wiza`), from the address the company is likely to know you by.
 
-**Notes:** Supplier to Pipecorn. Check wiza.co/privacy for the address first.
+**Notes:** Supplier to Pipecorn. Its privacy policy names optout@wiza.com as the Data Protection Officer's e-mail (not privacy@wiza.co, as some guides say).
 
-**Sources:** <https://www.wiza.co/privacy>
+**Sources:** <https://wiza.co/privacy>
 
 <a id="syncme"></a>
 ## Sync.ME
 
+- **Legal entity:** Sync.Me Solutions Inc
+- **Privacy e-mail:** privacy@sync.me
 - **Web form:** https://sync.me/unsubscribe
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft syncme`), from the address the company is likely to know you by.
+**How to proceed:** Email privacy@sync.me and ask for the recipients list too. The unsubscribe form only removes your entry (within 24 hours, it says).
 
-**Notes:** Caller-ID app built from users' address books.
+**Notes:** Caller-ID app built from users' address books. Terms are governed by Israeli law; no address, DPO or EU representative published. Its privacy policy offers the list of current recipients of your data on request.
+
+**Sources:** <https://sync.me/privacy>, <https://sync.me/terms>
 
 <a id="truecaller"></a>
 ## Truecaller
 
+- **Legal entity:** True Software Scandinavia AB (Reg. No. 556784-0912)
 - **Country:** SE
+- **Address:** Data Protection Officer, Mäster Samuelsgatan 56, 111 21 Stockholm, Sweden
+- **Privacy e-mail:** dpo.eu@truecaller.com
+- **Web form:** https://www.truecaller.com/unlisting
 - **Letter language:** English
 
-**How to proceed:** No privacy contact found yet.
+**How to proceed:** Email the DPO (dpo.eu@truecaller.com). The unlisting page only removes a number from search results; it does not answer an access request.
 
-**Notes:** Caller-ID app built from users' address books: a likely source of a private mobile number. Has a Global DPO; contact not found yet. Has an unlisting page.
+**Notes:** Caller-ID app built from users' address books: a likely source of private mobile numbers. The EU privacy policy names a Data Protection Officer; support.eu@truecaller.com is the general support address. Its supplemental statement covers people who have no Truecaller account.
+
+**Sources:** <https://www.truecaller.com/privacy-policy-eu>
