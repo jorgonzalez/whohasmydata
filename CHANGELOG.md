@@ -11,3 +11,6 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
   `python3 -m whm brokers`.
 - Request tracker in `private/requests.sqlite`: `whm status` shows every request with
   its one-month deadline and flags overdue ones; `whm mark` records each new status.
+- `whm draft <company>` writes an Art. 15 access request (English or German) from your
+  profile into `private/outbox/`: it asks for a copy of the data, its source and who
+  received it, and asks the company not to delete anything before answering.
