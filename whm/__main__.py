@@ -9,6 +9,10 @@ from . import __version__, letters, profile, registry, tracker
 
 
 def cmd_brokers(args) -> int:
+    if args.markdown:
+        from . import brokers_page
+        sys.stdout.write(brokers_page.render())
+        return 0
     for b in registry.load():
         if args.priority and b.priority > args.priority:
             continue
@@ -88,6 +92,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("brokers", help="list the companies and how to contact them")
     p.add_argument("--priority", type=int, help="only show priority 1..N")
+    p.add_argument("--markdown", action="store_true", help="print the BROKERS.md page")
     p.set_defaults(func=cmd_brokers)
 
     p = sub.add_parser("status", help="show every request, its deadline and whether it is overdue")
