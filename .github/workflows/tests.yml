@@ -13,12 +13,16 @@ permissions:
 jobs:
   unittest:
     runs-on: ubuntu-latest
+    # Python 3.9 is the system Python on macOS and the oldest version we support;
+    # setup-python no longer ships it for current Ubuntu runners, so use the official image.
+    container: python:3.9-slim
     timeout-minutes: 10
     steps:
+      - name: Install git (the guard lists tracked files)
+        run: apt-get update -qq && apt-get install -y -qq git > /dev/null
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.9"
+      - name: Trust the workspace (container runs as another user)
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: No personal data tracked
         run: python3 scripts/check_no_private_data.py
       - name: Unit tests
