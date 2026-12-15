@@ -97,6 +97,7 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(subject, "Data subject access request under Art. 15 GDPR - Erika Mustermann")
         self.assertIn("Art. 3(2) GDPR", body)
         self.assertIn("Art. 15(1)(g)", body)
+        self.assertIn("date on which you first obtained each item", body)
         self.assertIn("I am writing from erika@example.org", body)
         self.assertNotIn("$", body)
 
@@ -105,6 +106,7 @@ class RenderTest(unittest.TestCase):
         self.assertTrue(subject.startswith("Auskunftsersuchen nach Art. 15 DSGVO"))
         self.assertNotIn("Art. 3 Abs. 2", body)  # a German company is under the GDPR anyway
         self.assertIn("frühere berufliche Adresse", body)
+        self.assertIn("erstmals erhalten", body)
 
     def test_draft_file_has_channel_on_top(self):
         with tempfile.TemporaryDirectory() as d:
