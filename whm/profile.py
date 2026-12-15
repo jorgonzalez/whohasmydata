@@ -18,9 +18,9 @@ KIND_LABELS = {
 }
 WORDS = {
     "en": {"name": "Name", "also": "also written", "email": "E-mail", "phone": "Phone",
-           "linkedin": "LinkedIn", "employer": "Employer", "former": "former employer", "now": "today"},
+           "linkedin": "LinkedIn", "former": "Former employer", "now": "Current employer"},
     "de": {"name": "Name", "also": "auch geschrieben", "email": "E-Mail", "phone": "Telefon",
-           "linkedin": "LinkedIn", "employer": "Arbeitgeber", "former": "früherer Arbeitgeber", "now": "aktuell"},
+           "linkedin": "LinkedIn", "former": "Früherer Arbeitgeber", "now": "Aktueller Arbeitgeber"},
 }
 
 
@@ -82,7 +82,10 @@ def identifier_lines(profile: dict, lang: str = "en") -> list[str]:
     """The identifiers a company may use to find you; only those with share != false."""
     labels, w = KIND_LABELS.get(lang, KIND_LABELS["en"]), WORDS.get(lang, WORDS["en"])
     lines = [f"- {w['name']}: {profile['full_name']}"]
-    variants = [v for v in profile.get("name_variants", []) if v]
+    variants = []
+    for v in profile.get("name_variants", []):
+        if v and v != profile["full_name"] and v not in variants:
+            variants.append(v)
     if variants:
         lines[0] += f" ({w['also']}: {', '.join(variants)})"
     for e in profile.get("emails", []):
@@ -98,7 +101,7 @@ def identifier_lines(profile: dict, lang: str = "en") -> list[str]:
             continue
         when = w["now"] if not job.get("to") else w["former"]
         title = f", {job['job_title']}" if job.get("job_title") else ""
-        lines.append(f"- {w['employer']} ({when}): {job['company']}{title}")
+        lines.append(f"- {when}: {job['company']}{title}")
     for x in profile.get("extra_identifiers", []):
         if x.get("value") and x.get("share", False):
             lines.append(f"- {x['label']}: {x['value']}")

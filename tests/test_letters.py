@@ -32,9 +32,16 @@ class IdentifierTest(unittest.TestCase):
         self.assertIn("Erika Mustermann (also written: E. Mustermann)", text)
         self.assertIn("erika.m@oldjob.example (former work address, no longer in use)", text)
         self.assertIn("+49 151 0000 0000 (private mobile)", text)
-        self.assertIn("Employer (former employer): Old Job GmbH, Engineer", text)
+        self.assertIn("- Former employer: Old Job GmbH, Engineer", text)
         self.assertNotIn("secret@example.org", text)
         self.assertNotIn("123", text)
+
+
+class VariantsTest(unittest.TestCase):
+    def test_drops_repeats_of_full_name(self):
+        p = dict(PROFILE, name_variants=["Erika Mustermann", "Érika Mustermann", "Érika Mustermann", ""])
+        self.assertEqual(profile.identifier_lines(p)[0],
+                         "- Name: Erika Mustermann (also written: Érika Mustermann)")
 
 
 class LoadProfileTest(unittest.TestCase):
