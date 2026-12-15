@@ -20,6 +20,8 @@ Please provide:
 2. The source of each item (Art. 15(1)(g) GDPR): from whom and when you obtained it,
    naming the data supplier, the customer or user, the browser extension, address book
    or the website concerned. "Publicly available sources" is not a sufficient answer.
+   Please include the date on which you first obtained each item and the dates of any
+   later updates.
 3. The purposes of the processing and its legal basis; if you rely on legitimate
    interests, which interests and the balancing test you carried out.
 4. The recipients to whom my data has been disclosed (Art. 15(1)(c) GDPR), in
