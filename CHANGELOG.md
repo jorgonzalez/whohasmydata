@@ -21,3 +21,5 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 - Optional `title` in the profile (Mr, Ms, Dr…), shown before your name in letters;
   German letters use Herr/Frau.
 - Access letters also ask when each item was first obtained and when it was updated.
+- BROKERS.md: readable list of all companies with contacts, how to proceed with each and
+  what happened when requests were sent, generated from the registry.
