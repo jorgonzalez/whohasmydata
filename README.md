@@ -54,6 +54,18 @@ from (`contact_confidence`); check the company's live privacy page before sendin
 Contacts marked "datarequests.org" come from the open
 [Datenanfragen.de company database](https://github.com/datenanfragen/data) (CC0).
 
+Track requests (stored in `private/requests.sqlite`):
+
+```sh
+python3 -m whm status              # every request, its deadline, OVERDUE flags
+python3 -m whm status --history    # plus each status change
+python3 -m whm mark lusha sent     # record a new status (see `python3 -m whm mark -h`)
+python3 -m whm mark lusha id_requested --note "asks for a passport copy"
+```
+
+Companies must answer within one month of receiving a request (Art. 12(3) GDPR), or
+within three months if they tell you they need longer (`extended`).
+
 ## Your personal data
 
 - Everything personal lives in `private/`: your profile, the request tracker, the
