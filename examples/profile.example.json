@@ -1,6 +1,8 @@
 {
   "_help": "Copy this file to private/profile.json and fill it in. private/ is git-ignored. Fields starting with _ are notes and are ignored. Set \"share\": false on any identifier that must NOT be sent to companies (e.g. a phone number you only want to check, not disclose).",
 
+  "title": "",
+  "_title_note": "Optional form of address: Mr, Ms, Mrs, Mx, Dr... German letters use Herr/Frau for Mr/Ms/Mrs/Miss; leave empty for none.",
   "full_name": "First Last",
   "name_variants": ["First Middle Last", "F. Last"],
 
