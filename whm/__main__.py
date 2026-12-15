@@ -3,8 +3,9 @@ from __future__ import annotations
 
 import argparse
 import sys
+from datetime import date
 
-from . import __version__, registry
+from . import __version__, registry, tracker
 
 
 def cmd_brokers(args) -> int:
@@ -12,6 +13,43 @@ def cmd_brokers(args) -> int:
         if args.priority and b.priority > args.priority:
             continue
         print(f"{b.priority}  {b.id:<15} {b.name:<40} {b.channel}  [{b.contact_confidence}]")
+    return 0
+
+
+def _day(text: str | None) -> date:
+    return date.fromisoformat(text) if text else date.today()
+
+
+def cmd_status(args) -> int:
+    today = _day(args.today)
+    t = tracker.Tracker()
+    try:
+        rows = t.all()
+        if not rows:
+            print("No requests yet.")
+            return 0
+        for r in rows:
+            flag = "  OVERDUE" if r.overdue(today) else ""
+            sent = r.sent_on.isoformat() if r.sent_on else "-"
+            due = r.due_on.isoformat() if r.due_on else "-"
+            print(f"{r.broker_id:<15} {r.kind:<9} {r.status:<15} sent {sent:<10}  due {due:<10}{flag}")
+            if args.history:
+                for on, status, note in t.events(r.id):
+                    print(f"    {on}  {status}{'  - ' + note if note else ''}")
+    finally:
+        t.close()
+    return 0
+
+
+def cmd_mark(args) -> int:
+    registry.get(args.broker)  # fail early on a typo
+    t = tracker.Tracker()
+    try:
+        r = t.mark(args.broker, args.status, _day(args.date), kind=args.kind, note=args.note)
+    finally:
+        t.close()
+    due = f", due {r.due_on}" if r.due_on else ""
+    print(f"{r.broker_id} {r.kind}: {r.status}{due}")
     return 0
 
 
@@ -23,6 +61,19 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("brokers", help="list the companies and how to contact them")
     p.add_argument("--priority", type=int, help="only show priority 1..N")
     p.set_defaults(func=cmd_brokers)
+
+    p = sub.add_parser("status", help="show every request, its deadline and whether it is overdue")
+    p.add_argument("--history", action="store_true", help="also show each status change")
+    p.add_argument("--today", help="pretend today is YYYY-MM-DD")
+    p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser("mark", help="record a new status for a company's latest request")
+    p.add_argument("broker", help="company id, see `whm brokers`")
+    p.add_argument("status", choices=list(tracker.STATUSES))
+    p.add_argument("--kind", choices=tracker.KINDS, default="access")
+    p.add_argument("--date", help="when it happened, YYYY-MM-DD (default today)")
+    p.add_argument("--note", default="", help="short note, e.g. what the company said")
+    p.set_defaults(func=cmd_mark)
     return parser
 
 
