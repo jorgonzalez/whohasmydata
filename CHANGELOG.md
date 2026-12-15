@@ -1,0 +1,9 @@
+# Changelog
+
+Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
+
+## Unreleased
+
+- Personal data guard: `private/` and secret files are git-ignored, and a pre-commit
+  hook plus a CI check block any commit that contains them or a value from your profile.
+- Sample profile in `examples/profile.example.json`.

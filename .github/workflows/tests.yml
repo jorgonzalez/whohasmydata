@@ -1,0 +1,25 @@
+# Runs the personal-data check and the unit tests on every pull request and on every push to main.
+# The result shows as a check (✅/❌) on the pull request before merging.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: No personal data tracked
+        run: python3 scripts/check_no_private_data.py
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v

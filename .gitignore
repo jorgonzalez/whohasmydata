@@ -1,0 +1,22 @@
+# Personal data: your profile, request tracker, letters and the companies' replies.
+# Never commit anything from here. scripts/check_no_private_data.py enforces this.
+private/
+
+# Local secrets (e.g. a Gmail OAuth token, if one is ever added)
+*.env
+.env*
+*token*.json
+*credentials*.json
+
+# Temporary files
+.tmp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
