@@ -4,6 +4,9 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 
 ## Unreleased
 
+- Registry: privacy contacts for Truecaller (DPO), Pipecorn (company behind it and its only
+  e-mail), Sync.ME, Lead411 and Adapt.io; contacts that only third-party guides gave are now
+  checked on the companies' own pages (Wiza's DPO address differs from what guides say).
 - Personal data guard: `private/` and secret files are git-ignored, and a pre-commit
   hook plus a CI check block any commit that contains them or a value from your profile.
 - Sample profile in `examples/profile.example.json`.
