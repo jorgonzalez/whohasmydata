@@ -62,13 +62,19 @@ def cmd_draft(args) -> int:
     t = tracker.Tracker()
     try:
         latest = t.latest(broker.id, args.kind)
-        if latest and latest.status not in tracker.FINISHED:
+        redraft = latest is not None and latest.status == "drafted"
+        if latest and not redraft and latest.status not in tracker.FINISHED:
             raise ValueError(f"{broker.id} already has an open {args.kind} request (status {latest.status})")
+        if redraft and latest.letter_path:
+            (letters.ROOT / latest.letter_path).unlink(missing_ok=True)
         path = letters.write_draft(args.kind, broker, me, today)
-        t.create(broker.id, args.kind, broker.channel, str(path.relative_to(letters.ROOT)), today)
+        if redraft:
+            t.set_letter(latest.id, str(path.relative_to(letters.ROOT)))
+        else:
+            t.create(broker.id, args.kind, broker.channel, str(path.relative_to(letters.ROOT)), today)
     finally:
         t.close()
-    print(f"Drafted {path.relative_to(letters.ROOT)} ({broker.channel}, contact from {broker.contact_confidence})")
+    print(f"{'Redrafted' if redraft else 'Drafted'} {path.relative_to(letters.ROOT)} ({broker.channel}, contact from {broker.contact_confidence})")
     if broker.notes:
         print(f"Note: {broker.notes}")
     print(f"Check it, send it, then run: python3 -m whm mark {broker.id} sent")

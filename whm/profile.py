@@ -18,9 +18,9 @@ KIND_LABELS = {
 }
 WORDS = {
     "en": {"name": "Name", "also": "also written", "email": "E-mail", "phone": "Phone",
-           "linkedin": "LinkedIn", "employer": "Employer", "former": "former employer", "now": "today"},
+           "linkedin": "LinkedIn", "former": "Former employer", "now": "Current employer"},
     "de": {"name": "Name", "also": "auch geschrieben", "email": "E-Mail", "phone": "Telefon",
-           "linkedin": "LinkedIn", "employer": "Arbeitgeber", "former": "früherer Arbeitgeber", "now": "aktuell"},
+           "linkedin": "LinkedIn", "former": "Früherer Arbeitgeber", "now": "Aktueller Arbeitgeber"},
 }
 
 
@@ -28,12 +28,42 @@ class ProfileError(Exception):
     pass
 
 
+def leftover_samples(data: dict, example: dict) -> list[str]:
+    """Fields that go into letters but still hold a value copied from the example profile."""
+    found = []
+
+    def check(where: str, value, sample_values: set) -> None:
+        if isinstance(value, str) and value and value in sample_values:
+            found.append(where)
+
+    for key in ("full_name", "linkedin_url"):
+        check(key, data.get(key), {example.get(key)})
+    samples = set(example.get("name_variants", []))
+    for i, v in enumerate(data.get("name_variants", [])):
+        check(f"name_variants[{i}]", v, samples)
+    for group, fields in (("emails", ("address",)), ("phones", ("number",)),
+                          ("employers", ("company", "job_title")), ("extra_identifiers", ("value",))):
+        for field in fields:
+            samples = {item.get(field) for item in example.get(group, [])}
+            for i, item in enumerate(data.get(group, [])):
+                check(f"{group}[{i}].{field}", item.get(field), samples)
+    return found
+
+
 def load(path: Path = PROFILE, example: Path = EXAMPLE) -> dict:
     if not path.exists():
         raise ProfileError(f"{path} not found: copy {example.name} there and fill it in")
-    data = json.loads(path.read_text())
-    if example.exists() and data.get("full_name") == json.loads(example.read_text()).get("full_name"):
-        raise ProfileError(f"{path.name} still has the sample name: fill in your own details first")
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError as e:
+        raise ProfileError(f"{path.name} is not valid JSON (line {e.lineno}, column {e.colno}): {e.msg}")
+    if example.exists():
+        if data.get("full_name") == json.loads(example.read_text()).get("full_name"):
+            raise ProfileError(f"{path.name} still has the sample name: fill in your own details first")
+        leftovers = leftover_samples(data, json.loads(example.read_text()))
+        if leftovers:
+            raise ProfileError(f"{path.name} still has sample values in: {', '.join(leftovers)}. "
+                               "Replace them, or empty them (\"\" or []) if they don't apply")
     if not data.get("full_name"):
         raise ProfileError("full_name is empty")
     if not send_from(data):
@@ -52,7 +82,10 @@ def identifier_lines(profile: dict, lang: str = "en") -> list[str]:
     """The identifiers a company may use to find you; only those with share != false."""
     labels, w = KIND_LABELS.get(lang, KIND_LABELS["en"]), WORDS.get(lang, WORDS["en"])
     lines = [f"- {w['name']}: {profile['full_name']}"]
-    variants = [v for v in profile.get("name_variants", []) if v]
+    variants = []
+    for v in profile.get("name_variants", []):
+        if v and v != profile["full_name"] and v not in variants:
+            variants.append(v)
     if variants:
         lines[0] += f" ({w['also']}: {', '.join(variants)})"
     for e in profile.get("emails", []):
@@ -68,7 +101,7 @@ def identifier_lines(profile: dict, lang: str = "en") -> list[str]:
             continue
         when = w["now"] if not job.get("to") else w["former"]
         title = f", {job['job_title']}" if job.get("job_title") else ""
-        lines.append(f"- {w['employer']} ({when}): {job['company']}{title}")
+        lines.append(f"- {when}: {job['company']}{title}")
     for x in profile.get("extra_identifiers", []):
         if x.get("value") and x.get("share", False):
             lines.append(f"- {x['label']}: {x['value']}")

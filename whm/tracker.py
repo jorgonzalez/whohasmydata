@@ -132,6 +132,12 @@ class Tracker:
         self.db.commit()
         return self.latest(broker_id, kind)
 
+    def set_letter(self, request_id: int, letter_path: str) -> None:
+        """Point a request at a rewritten letter (only while it is still a draft)."""
+        self.db.execute("UPDATE requests SET letter_path = ? WHERE id = ? AND status = 'drafted'",
+                        (letter_path, request_id))
+        self.db.commit()
+
     def mark(self, broker_id: str, status: str, on: date, kind: str = "access", note: str = "") -> Request:
         if status not in STATUSES:
             raise ValueError(f"status must be one of {', '.join(STATUSES)}")
