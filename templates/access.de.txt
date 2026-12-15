@@ -21,7 +21,8 @@ Bitte teilen Sie mir mit:
 2. die Herkunft jeder Angabe (Art. 15 Abs. 1 lit. g DSGVO): von wem und wann Sie sie
    erhalten haben, unter Nennung des Datenlieferanten, Kunden oder Nutzers, der
    Browser-Erweiterung, des Adressbuchs bzw. der Website. "Öffentlich zugängliche
-   Quellen" genügt als Antwort nicht;
+   Quellen" genügt als Antwort nicht. Bitte nennen Sie auch das Datum, an dem Sie jede
+   Angabe erstmals erhalten haben, sowie die Daten späterer Aktualisierungen;
 3. die Zwecke der Verarbeitung und deren Rechtsgrundlage; bei berechtigten Interessen,
    welche Interessen und welche Abwägung Sie vorgenommen haben;
 4. die Empfänger, denen meine Daten offengelegt wurden (Art. 15 Abs. 1 lit. c DSGVO),
