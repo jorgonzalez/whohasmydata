@@ -16,3 +16,5 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
   received it, and asks the company not to delete anything before answering.
 - `whm draft` refuses a profile with invalid JSON or with sample values left in any
   field that would go into a letter, and says which fields.
+- `whm draft` can be run again while a letter is still unsent, to rewrite it after
+  editing the profile. Letters skip name variants that repeat your full name.
