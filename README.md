@@ -1,1 +1,57 @@
 # whohasmydata
+
+Find out which B2B contact-data companies (Lusha, ZoomInfo, Apollo, Cognism…) hold
+your personal data, how they got it, and have it deleted.
+
+whohasmydata is a small toolkit that an AI agent (Claude Code) runs for you. It:
+
+1. keeps a list of the companies that trade in contact data and how to reach their
+   privacy teams;
+2. writes GDPR requests to them: first an **access request** (Art. 15: what data do
+   you hold, where did you get it, who did you give it to), later, if you choose,
+   an **erasure request** (Art. 17);
+3. tracks every request: when it was sent, when the one-month deadline runs out,
+   what came back;
+4. keeps all your personal data in a local `private/` folder that never reaches git.
+
+Nothing is sent to a company without your approval.
+
+## Install
+
+Requirements: macOS or Linux, `git`, Python 3.9 or newer (no other packages).
+
+1. Clone the repository:
+   ```sh
+   git clone https://github.com/jorgonzalez/whohasmydata.git
+   cd whohasmydata
+   ```
+2. Turn on the hook that stops personal data from being committed:
+   ```sh
+   git config core.hooksPath hooks
+   ```
+3. Create your private profile and fill it in:
+   ```sh
+   mkdir -p private && chmod 700 private
+   cp examples/profile.example.json private/profile.json
+   ```
+   Edit `private/profile.json`: your name, the e-mail you send from, old work
+   e-mails, the phone number you are being called on, LinkedIn URL, employers.
+   Set `"share": false` on anything that must not be sent to companies.
+
+## Your personal data
+
+- Everything personal lives in `private/`: your profile, the request tracker, the
+  letters and the companies' replies. `private/` is in `.gitignore`.
+- `scripts/check_no_private_data.py` fails if a tracked file is private, and (in the
+  pre-commit hook) if any staged file contains a value from your profile. CI runs it too.
+
+## Development
+
+- Run the tests: `python3 -m unittest discover -s tests -v`
+- Run the personal data check: `python3 scripts/check_no_private_data.py`
+- CI (`.github/workflows/tests.yml`) runs both on every pull request; the `unittest`
+  check must pass before merging into `main`.
+
+## License
+
+GPL-3.0, see [LICENSE](LICENSE).

@@ -1,0 +1,44 @@
+{
+  "_help": "Copy this file to private/profile.json and fill it in. private/ is git-ignored. Fields starting with _ are notes and are ignored. Set \"share\": false on any identifier that must NOT be sent to companies (e.g. a phone number you only want to check, not disclose).",
+
+  "full_name": "First Last",
+  "name_variants": ["First Middle Last", "F. Last"],
+
+  "emails": [
+    {"address": "you@example.com", "kind": "personal", "send_from": true, "share": true,
+     "_note": "The address requests are sent from and replies arrive at. Ideally the one on LinkedIn."},
+    {"address": "first.last@former-employer.example", "kind": "former_work", "send_from": false, "share": true,
+     "_note": "Old work address the companies probably hold. You can no longer read it."}
+  ],
+
+  "phones": [
+    {"number": "+49 151 00000000", "kind": "private_mobile", "share": true,
+     "_note": "The number the sales calls come to."}
+  ],
+
+  "linkedin_url": "https://www.linkedin.com/in/your-handle/",
+
+  "employers": [
+    {"company": "Former Employer GmbH", "job_title": "Your title there", "from": "2019-01", "to": "2023-06"},
+    {"company": "Current Employer", "job_title": "Your current title", "from": "2023-07", "to": null}
+  ],
+
+  "location": {"city": "Berlin", "country": "Germany"},
+
+  "postal_address": {
+    "_note": "Optional. Only used for postal letters or a complaint to the authority; never put in e-mails unless you decide to.",
+    "street": "",
+    "postcode": "",
+    "city": "",
+    "country": "Germany"
+  },
+
+  "bundesland": "Berlin",
+  "_bundesland_note": "Your German federal state: decides which data protection authority handles a complaint.",
+
+  "language": "en",
+
+  "extra_identifiers": [
+    {"label": "e.g. a reference number a company gave you", "value": "", "share": false}
+  ]
+}
