@@ -20,3 +20,4 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
   editing the profile. Letters skip name variants that repeat your full name.
 - Optional `title` in the profile (Mr, Ms, Dr…), shown before your name in letters;
   German letters use Herr/Frau.
+- Access letters also ask when each item was first obtained and when it was updated.
