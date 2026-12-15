@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks commits that contain private files or values from private/profile.json.
+# Install once with: git config core.hooksPath hooks
+exec python3 "$(git rev-parse --show-toplevel)/scripts/check_no_private_data.py" --staged
