@@ -38,6 +38,22 @@ Requirements: macOS or Linux, `git`, Python 3.9 or newer (no other packages).
    e-mails, the phone number you are being called on, LinkedIn URL, employers.
    Set `"share": false` on anything that must not be sent to companies.
 
+## Usage
+
+List the companies and how to reach their privacy teams (priority 1 = known to hold
+your data, 2 = large databases and original sources, 3 = smaller contact finders,
+4 = caller-ID apps):
+
+```sh
+python3 -m whm brokers
+python3 -m whm brokers --priority 2
+```
+
+The list is in `brokers/registry.json`. Each entry says where its contact details come
+from (`contact_confidence`); check the company's live privacy page before sending.
+Contacts marked "datarequests.org" come from the open
+[Datenanfragen.de company database](https://github.com/datenanfragen/data) (CC0).
+
 ## Your personal data
 
 - Everything personal lives in `private/`: your profile, the request tracker, the
