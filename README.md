@@ -54,6 +54,18 @@ from (`contact_confidence`); check the company's live privacy page before sendin
 Contacts marked "datarequests.org" come from the open
 [Datenanfragen.de company database](https://github.com/datenanfragen/data) (CC0).
 
+Write an access request (Art. 15 GDPR): what data the company holds about you, where
+it got each item, and which customers received it. The letter goes to
+`private/outbox/`, in German for German companies and in English otherwise, with the
+address or web form to send it through on top:
+
+```sh
+python3 -m whm draft lusha
+```
+
+Read it, send it from the e-mail address in your profile (or paste it into the
+company's web form), then record that it was sent.
+
 Track requests (stored in `private/requests.sqlite`):
 
 ```sh

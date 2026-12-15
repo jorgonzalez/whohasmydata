@@ -5,7 +5,7 @@ import argparse
 import sys
 from datetime import date
 
-from . import __version__, registry, tracker
+from . import __version__, letters, profile, registry, tracker
 
 
 def cmd_brokers(args) -> int:
@@ -53,6 +53,28 @@ def cmd_mark(args) -> int:
     return 0
 
 
+def cmd_draft(args) -> int:
+    broker = registry.get(args.broker)
+    if not broker.contactable:
+        raise ValueError(f"{broker.name} has no privacy contact in the registry yet")
+    me = profile.load()
+    today = _day(args.date)
+    t = tracker.Tracker()
+    try:
+        latest = t.latest(broker.id, args.kind)
+        if latest and latest.status not in tracker.FINISHED:
+            raise ValueError(f"{broker.id} already has an open {args.kind} request (status {latest.status})")
+        path = letters.write_draft(args.kind, broker, me, today)
+        t.create(broker.id, args.kind, broker.channel, str(path.relative_to(letters.ROOT)), today)
+    finally:
+        t.close()
+    print(f"Drafted {path.relative_to(letters.ROOT)} ({broker.channel}, contact from {broker.contact_confidence})")
+    if broker.notes:
+        print(f"Note: {broker.notes}")
+    print(f"Check it, send it, then run: python3 -m whm mark {broker.id} sent")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="whm", description="Who has my data: GDPR requests to contact-data companies.")
     parser.add_argument("--version", action="version", version=__version__)
@@ -74,6 +96,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--date", help="when it happened, YYYY-MM-DD (default today)")
     p.add_argument("--note", default="", help="short note, e.g. what the company said")
     p.set_defaults(func=cmd_mark)
+
+    p = sub.add_parser("draft", help="write a request letter to private/outbox/ and track it")
+    p.add_argument("broker", help="company id, see `whm brokers`")
+    p.add_argument("--kind", choices=["access"], default="access")
+    p.add_argument("--date", help="date of the letter, YYYY-MM-DD (default today)")
+    p.set_defaults(func=cmd_draft)
     return parser
 
 
@@ -81,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except (KeyError, ValueError) as e:
+    except (KeyError, ValueError, profile.ProfileError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
 
