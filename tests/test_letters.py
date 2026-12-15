@@ -37,6 +37,18 @@ class IdentifierTest(unittest.TestCase):
         self.assertNotIn("123", text)
 
 
+class TitleTest(unittest.TestCase):
+    def test_title_in_name_line(self):
+        p = dict(PROFILE, title="Ms")
+        self.assertTrue(profile.identifier_lines(p)[0].startswith("- Name: Ms Erika Mustermann"))
+        self.assertTrue(profile.identifier_lines(p, "de")[0].startswith("- Name: Frau Erika Mustermann"))
+
+    def test_other_and_missing_titles(self):
+        self.assertEqual(profile.display_name(dict(PROFILE, title="Dr"), "de"), "Dr Erika Mustermann")
+        self.assertEqual(profile.display_name(dict(PROFILE, title="Mx"), "de"), "Erika Mustermann")
+        self.assertEqual(profile.display_name(PROFILE), "Erika Mustermann")
+
+
 class VariantsTest(unittest.TestCase):
     def test_drops_repeats_of_full_name(self):
         p = dict(PROFILE, name_variants=["Erika Mustermann", "Érika Mustermann", "Érika Mustermann", ""])
