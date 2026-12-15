@@ -1,0 +1,46 @@
+Subject: Data subject access request under Art. 15 GDPR - $full_name
+
+Dear Sir or Madam,
+
+I am writing to exercise my right of access under Article 15 of the General Data
+Protection Regulation (GDPR).$scope_line
+
+Please search all your systems for personal data relating to me, including your
+contact database, data enriched or supplied to your customers, browser extension or
+"community" data, backups and suppression lists. These identifiers can be used to
+find me:
+
+$identifiers
+
+Please provide:
+
+1. Confirmation of whether you process personal data about me and, if so, a copy of
+   all of it (Art. 15(1) and 15(3) GDPR) in a commonly used electronic format,
+   including every e-mail address, phone number, job title and employer you hold.
+2. The source of each item (Art. 15(1)(g) GDPR): from whom and when you obtained it,
+   naming the data supplier, the customer or user, the browser extension, address book
+   or the website concerned. "Publicly available sources" is not a sufficient answer.
+3. The purposes of the processing and its legal basis; if you rely on legitimate
+   interests, which interests and the balancing test you carried out.
+4. The recipients to whom my data has been disclosed (Art. 15(1)(c) GDPR), in
+   particular which of your customers viewed, exported or bought my contact details,
+   and when.
+5. How long you will store my data, or the criteria used to decide this.
+6. Whether you carry out automated decision-making, including profiling, and if so,
+   meaningful information about the logic involved.
+
+This is a request for access only. Please do not delete or alter my data before you
+have answered it: I will decide on further steps (objection, erasure) once I have
+your answer.
+
+The identifiers above are given to you only so that you can answer this request.
+Please do not add them to your database or use them for any other purpose.
+I am writing from $send_from, the e-mail address on my LinkedIn profile, which is
+listed above. Please do not ask for more proof of identity than you need to locate
+my data (Art. 12(6) and Art. 5(1)(c) GDPR).
+
+Please answer within one month of receiving this request (Art. 12(3) GDPR) by
+replying to this e-mail address.
+
+Kind regards,
+$full_name
