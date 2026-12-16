@@ -76,7 +76,8 @@
       "how_to": "Email privacy@apollo.io or use the Privacy Center. Deleted profiles stay on a suppression list.",
       "sources": [
         "https://www.apollo.io/privacy-policy"
-      ]
+      ],
+      "experience": "2026-12: an access request e-mailed to privacy@apollo.io got an automatic reply within minutes from support@apollo.io, pointing to a Removal form and an 'Information Claim' form and promising an answer within the legal deadline (one month under the GDPR). The e-mail request stands; the forms are optional. Do not use the Removal form if you only want access: it deletes the profile."
     },
     {
       "id": "cognism",
@@ -109,7 +110,8 @@
       "parent": "cognism",
       "sources": [
         "https://www.kaspr.io/privacy-policy"
-      ]
+      ],
+      "experience": "2026-12: an access request e-mailed to privacy@kaspr.io got an automatic acknowledgement within minutes saying the request is being initiated; it suggests the Privacy Centre but says there is no need to resubmit there."
     },
     {
       "id": "rocketreach",
