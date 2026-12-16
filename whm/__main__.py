@@ -138,6 +138,7 @@ def cmd_inbox(args) -> int:
         print("No new replies.")
     for r in replies:
         files = f", attachments: {', '.join(r.attachments)}" if r.attachments else ""
+        files += f", their reference: {r.ref}" if r.ref else ""
         action = f"marked {r.marked}" if r.marked else (
             f"request already {r.current}" if r.category == r.current else
             "nothing to do" if r.category == "other" else f"looks like '{r.category}': read it, then `whm mark {r.broker_id} {r.category}`"
