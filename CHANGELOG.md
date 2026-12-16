@@ -4,6 +4,9 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 
 ## Unreleased
 
+- `whm inbox` sorts replies on the company's own words: quoted text and lines from our letter
+  are ignored, "no need to use our form" is not a demand, "use our form" counts only when
+  e-mail is refused, and the company's ticket number is shown.
 - `whm inbox` collects the companies' replies (with attachments) into private/responses/:
   only the threads `whm send` started and mail from each company's own domains. It marks
   acknowledgements and extensions itself and suggests every other status. Registry entries
