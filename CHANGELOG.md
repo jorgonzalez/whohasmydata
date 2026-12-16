@@ -4,6 +4,7 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 
 ## Unreleased
 
+- Registry: first replies from Apollo and Kaspr (automatic acknowledgements; their forms are optional).
 - `whm send <companies> --confirm` sends drafted letters through Gmail, records them as
   sent and keeps each e-mail's thread for finding replies; without `--confirm` it only
   shows what it would send.
