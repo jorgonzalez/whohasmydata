@@ -56,7 +56,7 @@
       "request_language": "en",
       "contact_confidence": "company page (web form only since Dec 2026)",
       "notes": "Also owns Datanyze: ask them to cover Datanyze in the same answer. The EEA/UK/CH privacy policy effective 1 December 2026 sends all rights requests, and contact with its Data Protection Officer, to the privacy web form; it no longer names privacy@zoominfo.com (older notices did).",
-      "how_to": "Use the privacy web form (the only route the current EEA policy names), paste the access letter, keep a screenshot. privacy@zoominfo.com may still be read but is no longer published.",
+      "how_to": "Use the privacy web form: choose 'exercise my privacy rights', give country and the e-mail address only (LinkedIn optional), paste the access letter into 'Description', no attachments; keep a screenshot. privacy@zoominfo.com is no longer published.",
       "sources": [
         "https://www.zoominfo.com/legal/privacy-policy"
       ]
@@ -74,10 +74,10 @@
       "contact_confidence": "company page",
       "notes": "Keeps deleted profiles on a suppression list. EEA representative: Lionheart Squared (apollo@lionheartsquared.eu). Data Protection Officer for the EEA and UK: HelloDPO (dpo@apollo.io).",
       "how_to": "Email privacy@apollo.io or use the Privacy Center. Deleted profiles stay on a suppression list.",
+      "experience": "2026-12: an access request e-mailed to privacy@apollo.io got an automatic reply within minutes from support@apollo.io, pointing to a Removal form and an 'Information Claim' form and promising an answer within the legal deadline (one month under the GDPR). The e-mail request stands; the forms are optional. Do not use the Removal form if you only want access: it deletes the profile.",
       "sources": [
         "https://www.apollo.io/privacy-policy"
-      ],
-      "experience": "2026-12: an access request e-mailed to privacy@apollo.io got an automatic reply within minutes from support@apollo.io, pointing to a Removal form and an 'Information Claim' form and promising an answer within the legal deadline (one month under the GDPR). The e-mail request stands; the forms are optional. Do not use the Removal form if you only want access: it deletes the profile."
+      ]
     },
     {
       "id": "cognism",
@@ -108,10 +108,10 @@
       "request_language": "en",
       "contact_confidence": "company page",
       "parent": "cognism",
+      "experience": "2026-12: an access request e-mailed to privacy@kaspr.io got an automatic acknowledgement within minutes saying the request is being initiated; it suggests the Privacy Centre but says there is no need to resubmit there.",
       "sources": [
         "https://www.kaspr.io/privacy-policy"
-      ],
-      "experience": "2026-12: an access request e-mailed to privacy@kaspr.io got an automatic acknowledgement within minutes saying the request is being initiated; it suggests the Privacy Centre but says there is no need to resubmit there."
+      ]
     },
     {
       "id": "rocketreach",
@@ -120,58 +120,66 @@
       "legal_entity": "RocketReach",
       "country": "US",
       "address": "144 N 7th St, PO #421, Brooklyn NY 11211, USA",
-      "privacy_email": "article27@verasafe.com",
+      "privacy_email": "privacy@rocketreach.co",
+      "web_form": "https://rocketreach.co/remove-profile/",
       "request_language": "en",
-      "contact_confidence": "datarequests.org (verified)",
-      "notes": "E-mail is its GDPR Art. 27 EU representative (VeraSafe).",
-      "how_to": "The address is its EU representative (VeraSafe), which forwards the request.",
+      "contact_confidence": "company page",
+      "notes": "Its privacy policy (Dec 2026) gives privacy@rocketreach.co for privacy requests and its data protection officer. EU representative: VeraSafe Ireland Ltd. (contact form only; article27@verasafe.com is no longer listed). The 'Remove Your Profile' form is for deletion only.",
+      "how_to": "E-mail privacy@rocketreach.co.",
       "sources": [
-        "https://www.datarequests.org/company/rocketreach/"
+        "https://rocketreach.co/privacy"
       ]
     },
     {
       "id": "seamless",
       "name": "Seamless.AI",
       "priority": 2,
-      "legal_entity": "Seamless.AI",
+      "legal_entity": "Seamless Contacts, Inc.",
       "country": "US",
-      "address": "c/o IT Governance Europe, The Mill Enterprise Hub, Sagreenan, Drogheda, Co. Louth, A92 CD3D, Ireland",
-      "privacy_email": "eurep@itgovernance.eu",
+      "address": "7652 Sawmill Road, Suite 341, Dublin, OH 43016, USA",
+      "privacy_email": "privacy@seamlessleads.com",
+      "web_form": "https://preferences.seamless.ai/",
       "request_language": "en",
-      "contact_confidence": "datarequests.org (verified)",
-      "notes": "E-mail is its EU representative (IT Governance Europe).",
-      "how_to": "The address is its EU representative (IT Governance Europe), which forwards the request.",
+      "contact_confidence": "company page",
+      "reply_domains": [
+        "seamlessleads.com",
+        "seamless.ai",
+        "itgovernance.eu"
+      ],
+      "notes": "Its privacy policy (Nov 2026) gives privacy@seamlessleads.com (Attention: Privacy Officer) and an optional Privacy Request Center. EU representative: IT Governance Europe Limited (eurep@itgovernance.eu; mention 'Seamless' in the message).",
+      "how_to": "E-mail privacy@seamlessleads.com, the controller's own address; the Privacy Request Center is optional.",
       "sources": [
-        "https://www.datarequests.org/company/seamless/"
+        "https://www.seamless.ai/privacy-policy"
       ]
     },
     {
       "id": "peopledatalabs",
       "name": "People Data Labs",
       "priority": 2,
+      "legal_entity": "People Data Labs, Inc.",
       "country": "US",
-      "privacy_email": "privacy@peopledatalabs.com",
+      "privacy_email": "dpo@peopledatalabs.com",
       "web_form": "https://privacy.peopledatalabs.com",
       "request_language": "en",
-      "contact_confidence": "California data broker registry",
-      "notes": "Sells data in bulk to other tools, so often the original source.",
+      "contact_confidence": "company page",
+      "notes": "Sells data in bulk to other tools, so often the original source. Its privacy policy (Nov 2026) names a Data Protection Officer for the exercise of EU/UK rights (dpo@peopledatalabs.com); privacy@peopledatalabs.com is its general privacy address. EU representative: Bird & Bird GDPR Representative Services SRL, Brussels (EUrepresentative.peopledatalabs@twobirds.com).",
       "sources": [
-        "https://www.peopledatalabs.com/pdf/privacy-policy-and-notice.pdf"
+        "https://privacy.peopledatalabs.com/policies?name=privacy-policy"
       ]
     },
     {
       "id": "contactout",
       "name": "ContactOut",
       "priority": 3,
-      "legal_entity": "Contactout Limited",
+      "legal_entity": "ContactOut Limited",
       "country": "HK",
       "address": "23 Pokefield Road, Unit B, 31F Tower 1, University Heights, Kennedy Town, Hong Kong",
       "privacy_email": "support@contactout.com",
       "request_language": "en",
-      "contact_confidence": "datarequests.org (verified)",
-      "notes": "Supplier to Pipecorn.",
+      "contact_confidence": "company page (policy from 2024)",
+      "notes": "Supplier to Pipecorn. Its policy for people in its database gives support@contactout.com for all rights requests and promises an answer within one month; no DPO or EU representative.",
       "sources": [
-        "https://www.datarequests.org/company/contactout/"
+        "https://contactout.com/privacy_data_subjects"
       ]
     },
     {
@@ -347,17 +355,22 @@
     },
     {
       "id": "dealfront",
-      "name": "Dealfront (Leadfeeder, Echobot)",
+      "name": "Dealfront (now Leadfeeder; formerly Echobot)",
       "priority": 2,
       "legal_entity": "Dealfront Group GmbH",
       "country": "DE",
       "address": "Durlacher Allee 73, 76131 Karlsruhe, Germany",
-      "privacy_email": "privacy@dealfront.com",
+      "privacy_email": "privacy@leadfeeder.com",
       "request_language": "de",
-      "contact_confidence": "datarequests.org (verified)",
+      "contact_confidence": "company page",
+      "reply_domains": [
+        "leadfeeder.com",
+        "dealfront.com"
+      ],
+      "notes": "Dealfront renamed itself Leadfeeder in 2026 (dealfront.com redirects there); the company is still Dealfront Group GmbH. Its Privacy Center sends data subject requests to privacy@leadfeeder.com; Data Protection Officer: dpo@leadfeeder.com. Supervised by the Baden-Württemberg data protection authority.",
       "how_to": "German company: write in German (whm draft does this).",
       "sources": [
-        "https://www.datarequests.org/company/dealfront-group-gmbh/"
+        "https://www.leadfeeder.com/privacy/privacy-center/"
       ]
     },
     {
