@@ -111,3 +111,51 @@ class CollectTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+LETTER = """Subject: Data subject access request
+
+Dear Sir or Madam,
+
+The identifiers above are given to you only so that you can answer this request. Please do not
+ask for more proof of identity than you need to locate my data (Art. 12(6) GDPR).
+Please answer within one month of receiving this request (Art. 12(3) GDPR).
+"""
+
+
+class TheirWordsTest(unittest.TestCase):
+    def test_quoted_letter_is_not_read_as_theirs(self):
+        c = inbox.classify
+        reply = "Thanks, we will look into it.\n\nOn Wed, 16 Dec 2026, Erika <e@example.org> wrote:\n> " + \
+                LETTER.replace("\n", "\n> ")
+        self.assertEqual(c(reply, False, LETTER), "other")
+        # quoted without ">" (some ticket systems paste the letter back in)
+        self.assertEqual(c("We have received your request.\n\n" + LETTER, False, LETTER), "acknowledged")
+        # the bare letter, with nothing of theirs
+        self.assertEqual(c(LETTER, False, LETTER), "other")
+        # German and Outlook-style quote headers
+        self.assertEqual(c("Danke.\n\nAm 16.12.2026 um 09:00 schrieb Erika <e@example.org>:\n" + LETTER, False), "other")
+        self.assertEqual(c("Noted.\n\nFrom: Erika\nSent: Wednesday\n" + LETTER, False), "other")
+
+    def test_not_a_demand(self):
+        c = inbox.classify
+        self.assertEqual(c("We have received your request. There is no need to resubmit your request nor a "
+                           "requirement to use our Privacy Centre form.", False), "acknowledged")
+        self.assertEqual(c("We have received your email. The fastest way: submit the Removal form.", False),
+                         "acknowledged")
+        self.assertEqual(c("If we need to verify your identity, we will contact you. We have received your request.",
+                           False), "acknowledged")
+        self.assertEqual(c("We do not accept requests by email. Please use our privacy portal.", False), "use_form")
+        self.assertEqual(c("You must submit the form at our privacy portal.", False), "use_form")
+        self.assertEqual(c("Please submit the request form linked below.", False), "use_form")
+        self.assertEqual(c("Wir haben Ihre Anfrage erhalten.", False), "acknowledged")
+        self.assertEqual(c("Wir haben keine Daten zu Ihrer Person gespeichert.", False), "no_data")
+
+    def test_their_ref(self):
+        r = inbox.their_ref
+        self.assertEqual(r("Your ticket number is: 48213"), "48213")
+        self.assertEqual(r("Re: [#DSR-20931] Your privacy request"), "DSR-20931")
+        self.assertEqual(r("Case #00123456 has been opened"), "00123456")
+        self.assertIsNone(r("Please reference: the request above"))
+        self.assertIsNone(r("Art. 12(3) GDPR"))
+        self.assertIsNone(r("color &#1234; entity"))

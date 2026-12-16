@@ -90,7 +90,9 @@ class Tracker:
         have = {row[1] for row in self.db.execute("PRAGMA table_info(requests)")}
         self.db.execute("""CREATE TABLE IF NOT EXISTS messages (
             gmail_id TEXT PRIMARY KEY, request_id INTEGER REFERENCES requests(id), received TEXT,
-            sender TEXT, subject TEXT, category TEXT, saved_in TEXT)""")
+            sender TEXT, subject TEXT, category TEXT, saved_in TEXT, their_ref TEXT)""")
+        if "their_ref" not in {row[1] for row in self.db.execute("PRAGMA table_info(messages)")}:
+            self.db.execute("ALTER TABLE messages ADD COLUMN their_ref TEXT")
         for column in ("gmail_thread_id", "gmail_message_id"):
             if column not in have:
                 self.db.execute(f"ALTER TABLE requests ADD COLUMN {column} TEXT")
@@ -156,9 +158,10 @@ class Tracker:
         return self.db.execute("SELECT 1 FROM messages WHERE gmail_id = ?", (gmail_id,)).fetchone() is not None
 
     def add_message(self, gmail_id: str, request_id: int, received: date, sender: str, subject: str,
-                    category: str, saved_in: str) -> None:
-        self.db.execute("INSERT INTO messages VALUES (?, ?, ?, ?, ?, ?, ?)",
-                        (gmail_id, request_id, received.isoformat(), sender, subject, category, saved_in))
+                    category: str, saved_in: str, their_ref: str | None = None) -> None:
+        self.db.execute("INSERT INTO messages (gmail_id, request_id, received, sender, subject, category, saved_in, "
+                        "their_ref) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                        (gmail_id, request_id, received.isoformat(), sender, subject, category, saved_in, their_ref))
         self.db.commit()
 
     def request_of_message(self, gmail_id: str) -> str:
