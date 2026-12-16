@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -28,6 +29,14 @@ class Broker:
     how_to: str = ""
     experience: list[str] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
+    reply_domains: list[str] = field(default_factory=list)
+
+    @property
+    def domains(self) -> list[str]:
+        """Domains this company's replies come from: reply_domains, else its privacy e-mail's domain."""
+        if self.reply_domains:
+            return list(self.reply_domains)
+        return [self.privacy_email.rsplit("@", 1)[1].lower()] if self.privacy_email else []
 
     @property
     def contactable(self) -> bool:
@@ -61,6 +70,9 @@ def validate(data: dict) -> list[str]:
                 problems.append(f"{where}: unknown field {key}")
         if b.get("priority") not in (1, 2, 3, 4):
             problems.append(f"{where}: priority must be 1-4")
+        for domain in b.get("reply_domains", []):
+            if not re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", domain):
+                problems.append(f"{where}: bad reply domain {domain}")
         email = b.get("privacy_email")
         if email and ("@" not in email or " " in email):
             problems.append(f"{where}: bad e-mail {email}")

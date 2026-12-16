@@ -88,6 +88,9 @@ class Tracker:
         self.db.executescript(SCHEMA)
         # columns added after the first release: add them to existing databases
         have = {row[1] for row in self.db.execute("PRAGMA table_info(requests)")}
+        self.db.execute("""CREATE TABLE IF NOT EXISTS messages (
+            gmail_id TEXT PRIMARY KEY, request_id INTEGER REFERENCES requests(id), received TEXT,
+            sender TEXT, subject TEXT, category TEXT, saved_in TEXT)""")
         for column in ("gmail_thread_id", "gmail_message_id"):
             if column not in have:
                 self.db.execute(f"ALTER TABLE requests ADD COLUMN {column} TEXT")
@@ -148,6 +151,21 @@ class Tracker:
         row = self.db.execute("SELECT gmail_thread_id, gmail_message_id FROM requests WHERE id = ?",
                               (request_id,)).fetchone()
         return (row[0], row[1]) if row else (None, None)
+
+    def seen_message(self, gmail_id: str) -> bool:
+        return self.db.execute("SELECT 1 FROM messages WHERE gmail_id = ?", (gmail_id,)).fetchone() is not None
+
+    def add_message(self, gmail_id: str, request_id: int, received: date, sender: str, subject: str,
+                    category: str, saved_in: str) -> None:
+        self.db.execute("INSERT INTO messages VALUES (?, ?, ?, ?, ?, ?, ?)",
+                        (gmail_id, request_id, received.isoformat(), sender, subject, category, saved_in))
+        self.db.commit()
+
+    def request_of_message(self, gmail_id: str) -> str:
+        """The kind (access, erasure...) of the request a saved message belongs to."""
+        row = self.db.execute("SELECT r.kind FROM messages m JOIN requests r ON r.id = m.request_id "
+                              "WHERE m.gmail_id = ?", (gmail_id,)).fetchone()
+        return row[0] if row else "access"
 
     def set_letter(self, request_id: int, letter_path: str) -> None:
         """Point a request at a rewritten letter (only while it is still a draft)."""

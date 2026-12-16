@@ -179,9 +179,10 @@ def api_get(path: str, token: str, params: dict | None = None) -> dict:
         raise GmailError(f"Gmail API error {e.code} on {path}: {e.read().decode(errors='ignore')[:300]}")
 
 
-def check() -> dict:
+def check(token: str | None = None, api_get=None) -> dict:
     """Account address and the addresses it may send from."""
-    token = access_token()
+    token = token or access_token()
+    api_get = api_get or globals()["api_get"]
     profile = api_get("profile", token)
     send_as = api_get("settings/sendAs", token).get("sendAs", [])
     return {"account": profile.get("emailAddress"),
