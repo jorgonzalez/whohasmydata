@@ -128,7 +128,8 @@
       "how_to": "E-mail privacy@rocketreach.co.",
       "sources": [
         "https://rocketreach.co/privacy"
-      ]
+      ],
+      "experience": "2026-12: an access request to privacy@rocketreach.co got an automatic reply within a minute: privacy requests are forwarded to the responsible team, answer within 30 days."
     },
     {
       "id": "seamless",
@@ -147,10 +148,11 @@
         "itgovernance.eu"
       ],
       "notes": "Its privacy policy (Nov 2026) gives privacy@seamlessleads.com (Attention: Privacy Officer) and an optional Privacy Request Center. EU representative: IT Governance Europe Limited (eurep@itgovernance.eu; mention 'Seamless' in the message).",
-      "how_to": "E-mail privacy@seamlessleads.com, the controller's own address; the Privacy Request Center is optional.",
+      "how_to": "E-mail privacy@seamlessleads.com, the controller's own address. Its auto-reply asks for name, country/state, city, e-mail and phone (or its Privacy Request Center): reply in the same thread with what is missing from the letter, and state that the deadline runs from the first e-mail.",
       "sources": [
         "https://www.seamless.ai/privacy-policy"
-      ]
+      ],
+      "experience": "2026-12: an access request to privacy@seamlessleads.com got an automatic reply saying Seamless does not answer access requests at that address and wants its Privacy Request Center, or a reply with full name, country and state, city, e-mail and phone. Under the GDPR a request sent to the privacy address in its own policy is valid; answering in the same thread avoids a new request."
     },
     {
       "id": "peopledatalabs",
@@ -371,7 +373,8 @@
       "how_to": "German company: write in German (whm draft does this).",
       "sources": [
         "https://www.leadfeeder.com/privacy/privacy-center/"
-      ]
+      ],
+      "experience": "2026-12: a German access request to privacy@leadfeeder.com got an automatic bilingual reply from support@leadfeeder.com within a minute: GDPR requests are usually processed within one month; their 'privacy cockpit' (privacycockpit.dealfront.com) is offered but optional."
     },
     {
       "id": "hubspot",
