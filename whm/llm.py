@@ -99,8 +99,9 @@ SUMMARY_SYSTEM = (
     "Sources (who supplied each item and when, as stated); Recipients (customers or others who received it); "
     "Purposes and legal basis; Retention; Missing or evasive (which of the six questions of the request "
     "are not answered: copy of data, source with dates, purposes and legal basis, recipients, retention, "
-    "automated decisions). Only state what the material says; write 'not stated' otherwise. Quote numbers "
-    "and addresses exactly.")
+    "automated decisions). Only state what the material says; write 'not stated' otherwise. An item counts "
+    "as held only if the company says it holds it or gives it as part of the data: the addresses in the "
+    "e-mail headers (From, To) do not count. Quote numbers and addresses exactly.")
 
 
 def gather(folder: Path, limit: int = 60000) -> tuple[str, list[str]]:

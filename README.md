@@ -143,8 +143,8 @@ python3 -m whm llm check
 ```
 
 Only servers on this computer (127.0.0.1, localhost) are accepted, so the replies, which
-contain your personal data, never leave it. A model of about 14B parameters
-(e.g. qwen3:14b) is enough; `"think": false` keeps it fast.
+contain your personal data, never leave it. `gpt-oss:20b` with `"think": "low"` works well
+(about 5 seconds a reply on a recent Mac); for qwen3 models use `"think": false`.
 
 ## Gmail connection
 
