@@ -4,6 +4,8 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 
 ## Unreleased
 
+- Weekly check (`scripts/check_addresses.py`, workflow `check-addresses`) that every privacy
+  e-mail domain in the registry still exists and accepts mail.
 - `whm inbox` sorts replies on the company's own words: quoted text and lines from our letter
   are ignored, "no need to use our form" is not a demand, "use our form" counts only when
   e-mail is refused, and the company's ticket number is shown.
