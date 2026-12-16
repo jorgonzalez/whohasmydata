@@ -55,3 +55,33 @@ def write_draft(kind: str, broker: Broker, profile: dict, today: date, outbox: P
     path.write_text("\n".join(header) + "\n\n" + body)
     path.chmod(0o600)
     return path
+
+
+def read_draft(path: Path) -> tuple[dict, str]:
+    """(headers, body) of a letter written by write_draft."""
+    text = path.read_text(encoding="utf-8")
+    head, _, body = text.partition("\n\n")
+    headers = {}
+    for line in head.splitlines():
+        key, _, value = line.partition(": ")
+        headers[key] = value
+    return headers, body
+
+
+def reflow(body: str) -> str:
+    """Join the template's hard-wrapped lines into paragraphs, keeping lists and the signature.
+
+    E-mail clients wrap text themselves; fixed line breaks look ragged in proportional fonts.
+    """
+    import re
+    out = []
+    for para in body.strip("\n").split("\n\n"):
+        lines = para.split("\n")
+        if lines[0].startswith("- ") or para.startswith(("Kind regards", "Mit freundlichen")):
+            out.append(para)  # identifier list (one per line) and signature
+        elif re.match(r"\d\. ", para):
+            items = re.split(r"\n(?=\d\. )", para)
+            out.append("\n".join(re.sub(r"\n\s+", " ", item) for item in items))
+        else:
+            out.append(re.sub(r"\s*\n\s*", " ", para))
+    return "\n\n".join(out) + "\n"
