@@ -121,3 +121,30 @@ class RenderTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ErasureLetterTest(unittest.TestCase):
+    def test_english(self):
+        subject, body = letters.render("erasure", US, PROFILE)
+        self.assertIn("Art. 17 GDPR", subject)
+        self.assertIn("Erika Mustermann", subject)
+        for needed in ("Art. 21(2) GDPR", "same name", "strictly necessary", "Art. 19 GDPR", "Art. 17(2) GDPR",
+                       "erika@example.org", "short confirmation", "Art. 3(2)"):
+            self.assertIn(needed, body)
+        self.assertNotIn("$", body)
+        self.assertNotIn("secret@example.org", body)
+
+    def test_german(self):
+        subject, body = letters.render("erasure", DE, PROFILE)
+        self.assertTrue(subject.startswith("Antrag auf Löschung"))
+        for needed in ("Art. 21 Abs. 2 DSGVO", "gleichem Namen", "unbedingt Notwendige", "Art. 19 DSGVO",
+                       "Frau" if PROFILE.get("title") == "Ms" else "Sehr geehrte"):
+            self.assertIn(needed, body)
+        self.assertNotIn("$", body)
+        self.assertNotIn("Art. 3 Abs. 2", body)  # EEA company: no scope sentence
+
+    def test_reflowed_for_sending(self):
+        _, body = letters.render("erasure", US, PROFILE)
+        out = letters.reflow(body)
+        self.assertIn("2. Objection to direct marketing (Art. 21(2) GDPR). I object", out)
+        self.assertIn("- Name: Erika Mustermann", out)
