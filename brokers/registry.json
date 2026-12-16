@@ -49,35 +49,33 @@
       "id": "zoominfo",
       "name": "ZoomInfo",
       "priority": 2,
-      "legal_entity": "Zoom Information, Inc.",
-      "country": "US",
-      "address": "330 W Columbia Way, Floor 8, Vancouver WA 98660, USA",
-      "privacy_email": "privacy@zoominfo.com",
-      "web_form": "https://www.zoominfo.com/trust-center/your-privacy",
+      "legal_entity": "ZoomInfo Ireland Limited (controller for the EEA, UK and Switzerland)",
+      "country": "IE",
+      "address": "70 Sir John Rogerson's Quay, Grand Canal Dock, Dublin 2, D02 R296, Ireland",
+      "web_form": "https://www.zoominfo.com/trust-center/privacy-request",
       "request_language": "en",
-      "contact_confidence": "datarequests.org (verified)",
-      "notes": "Also owns Datanyze: ask them to cover Datanyze in the same answer.",
-      "how_to": "Email privacy@zoominfo.com, or use the Privacy Center (ZoomInfo calls it the fastest route). Ask it to cover Datanyze too.",
+      "contact_confidence": "company page (web form only since Dec 2026)",
+      "notes": "Also owns Datanyze: ask them to cover Datanyze in the same answer. The EEA/UK/CH privacy policy effective 1 December 2026 sends all rights requests, and contact with its Data Protection Officer, to the privacy web form; it no longer names privacy@zoominfo.com (older notices did).",
+      "how_to": "Use the privacy web form (the only route the current EEA policy names), paste the access letter, keep a screenshot. privacy@zoominfo.com may still be read but is no longer published.",
       "sources": [
-        "https://www.datarequests.org/company/zoominfo/"
+        "https://www.zoominfo.com/legal/privacy-policy"
       ]
     },
     {
       "id": "apollo",
       "name": "Apollo.io",
       "priority": 2,
-      "legal_entity": "Apollo.io",
+      "legal_entity": "ZenLeads, Inc. d/b/a Apollo.io",
       "country": "US",
       "address": "440 N Barranca Ave #4750, Covina CA 91723-1722, USA",
       "privacy_email": "privacy@apollo.io",
       "web_form": "https://www.apollo.io/privacy-center",
       "request_language": "en",
-      "contact_confidence": "datarequests.org (verified)",
-      "notes": "Keeps deleted profiles on a suppression list.",
+      "contact_confidence": "company page",
+      "notes": "Keeps deleted profiles on a suppression list. EEA representative: Lionheart Squared (apollo@lionheartsquared.eu). Data Protection Officer for the EEA and UK: HelloDPO (dpo@apollo.io).",
       "how_to": "Email privacy@apollo.io or use the Privacy Center. Deleted profiles stay on a suppression list.",
       "sources": [
-        "https://www.apollo.io/privacy-policy",
-        "https://www.datarequests.org/company/apollo-io/"
+        "https://www.apollo.io/privacy-policy"
       ]
     },
     {
@@ -102,15 +100,15 @@
       "id": "kaspr",
       "name": "Kaspr",
       "priority": 2,
-      "legal_entity": "KASPR SAS",
+      "legal_entity": "KASPR SAS (RCS Paris 843 898 396)",
       "country": "FR",
-      "address": "38 Rue Dunois, 75013 Paris, France",
+      "address": "8 rue Dunois, 75013 Paris, France",
       "privacy_email": "privacy@kaspr.io",
       "request_language": "en",
-      "contact_confidence": "datarequests.org (tested)",
+      "contact_confidence": "company page",
       "parent": "cognism",
       "sources": [
-        "https://www.datarequests.org/company/kaspr/"
+        "https://www.kaspr.io/privacy-policy"
       ]
     },
     {
