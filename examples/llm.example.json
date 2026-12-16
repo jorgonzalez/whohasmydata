@@ -1,8 +1,8 @@
 {
-  "_comment": "Copy to private/llm.json and set enabled to true to use a local model (Ollama) for sorting unclear replies and summarising answers. Only servers on this computer are accepted.",
+  "_comment": "think: \"low\" for gpt-oss models, false for qwen3. Copy to private/llm.json and set enabled to true to use a local model (Ollama) for sorting unclear replies and summarising answers. Only servers on this computer are accepted.",
   "enabled": false,
   "url": "http://127.0.0.1:11434",
-  "model": "qwen3-14b-32k:v1",
-  "think": false,
+  "model": "gpt-oss-20b-32k:v1",
+  "think": "low",
   "timeout": 180
 }
