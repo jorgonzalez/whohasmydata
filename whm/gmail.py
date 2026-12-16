@@ -187,3 +187,34 @@ def check() -> dict:
     return {"account": profile.get("emailAddress"),
             "send_as": [s.get("sendAsEmail") for s in send_as if s.get("verificationStatus", "accepted") == "accepted"
                         or s.get("isPrimary")]}
+
+
+def api_post(path: str, token: str, payload: dict) -> dict:
+    req = urllib.request.Request(f"{API}/{path}", data=json.dumps(payload).encode(), method="POST",
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read())
+    except urllib.error.HTTPError as e:
+        raise GmailError(f"Gmail API error {e.code} on {path}: {e.read().decode(errors='ignore')[:300]}")
+
+
+def build_message(sender: str, to: str, subject: str, body: str) -> bytes:
+    """A plain-text UTF-8 e-mail (names with accents stay intact)."""
+    from email.message import EmailMessage
+    from email.utils import formatdate, make_msgid
+    msg = EmailMessage()
+    msg["From"] = sender
+    msg["To"] = to
+    msg["Subject"] = subject
+    msg["Date"] = formatdate(localtime=True)
+    msg["Message-ID"] = make_msgid(domain=sender.split("@")[-1])
+    msg.set_content(body, charset="utf-8")
+    return msg.as_bytes()
+
+
+def send(sender: str, to: str, subject: str, body: str, token: str | None = None) -> dict:
+    """Send one e-mail; returns Gmail's {"id", "threadId"}."""
+    token = token or access_token()
+    raw = base64.urlsafe_b64encode(build_message(sender, to, subject, body)).decode()
+    return api_post("messages/send", token, {"raw": raw})
