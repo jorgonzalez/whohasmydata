@@ -4,6 +4,9 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 
 ## Unreleased
 
+- Erasure letter in English and German (`whm draft <company> --kind erasure`): erasure,
+  objection to direct marketing, people with the same name left alone, minimal
+  suppression list, recipients informed and named.
 - Weekly check (`scripts/check_addresses.py`, workflow `check-addresses`) that every privacy
   e-mail domain in the registry still exists and accepts mail.
 - `whm inbox` sorts replies on the company's own words: quoted text and lines from our letter

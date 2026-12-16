@@ -69,7 +69,16 @@ address or web form to send it through on top:
 python3 -m whm draft lusha
 ```
 
-Read it, then send it. With Gmail connected (see [Gmail connection](#gmail-connection)):
+Once you have the company's answer and decide its data should go, write an erasure
+request (Art. 17 GDPR). It also objects to direct marketing (Art. 21(2) GDPR, which needs
+no reason), asks them not to touch people with the same name, to keep only the minimum
+on a suppression list, and to tell every recipient and name them to you (Art. 19 GDPR):
+
+```sh
+python3 -m whm draft lusha --kind erasure
+```
+
+Read it, then send it (`whm send` takes the same `--kind`). With Gmail connected (see [Gmail connection](#gmail-connection)):
 
 ```sh
 python3 -m whm send apollo kaspr            # shows exactly what would be sent; sends nothing

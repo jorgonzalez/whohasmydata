@@ -1,0 +1,43 @@
+Subject: Request for erasure (Art. 17 GDPR) and objection to direct marketing (Art. 21(2) GDPR) - $full_name
+
+Dear Sir or Madam,
+
+I am writing to request the erasure of the personal data you process about me under
+Article 17 of the General Data Protection Regulation (GDPR), and to object to its
+processing.$scope_line
+
+1. Erasure (Art. 17(1) GDPR). Please erase all personal data relating to me from all
+   your systems: your contact database, data you supplied to or enriched for your
+   customers, browser extension or "community" data, and backups as soon as your
+   backup cycle allows. Where your processing relies on my consent, I withdraw it.
+2. Objection to direct marketing (Art. 21(2) GDPR). I object to the processing of my
+   data for direct marketing, including profiling related to it, and to its sale or
+   disclosure to your customers for that purpose. This objection needs no reasons;
+   under Art. 21(3) GDPR my data may no longer be processed for these purposes.
+3. People with the same name. Please erase only the entries that belong to me, as
+   identified below, and do not change the data of other people with the same name.
+4. Suppression list. If you keep a record to stop my data from being collected again,
+   keep only what is strictly necessary for that, use it for no other purpose, and
+   tell me what you keep.
+5. Recipients (Art. 19 GDPR). Please tell every recipient to whom you disclosed my data
+   about this erasure, and tell me who those recipients are. If you have made my data
+   public, please take reasonable steps to inform other controllers that I have asked
+   for the erasure of any links to, copies or replications of it (Art. 17(2) GDPR).
+
+These identifiers can be used to find my data:
+
+$identifiers
+
+The identifiers above are given to you only so that you can carry out this request.
+Please do not use them for any other purpose. I am writing from $send_from, the e-mail
+address on my LinkedIn profile, which is listed above. Please do not ask for more proof
+of identity than you need to locate my data (Art. 12(6) and Art. 5(1)(c) GDPR).
+
+Please confirm within one month of receiving this request (Art. 12(3) GDPR), by
+replying to this e-mail address, what you erased and when, which recipients you
+informed, and what you keep, if anything, and why. If you do not comply in full,
+please give your reasons and tell me about my right to lodge a complaint with a
+supervisory authority. If you hold no data about me, a short confirmation is enough.
+
+Kind regards,
+$full_name
