@@ -126,6 +126,42 @@ def cmd_send(args) -> int:
     return 0
 
 
+def cmd_reply(args) -> int:
+    """Answer a company in the request's Gmail thread. Without --confirm it only shows the reply."""
+    from pathlib import Path
+    from . import gmail, reply
+    me = profile.load()
+    sender = profile.send_from(me)
+    broker = registry.get(args.broker)
+    body_path = Path(args.text)
+    if letters.ROOT / "private" not in body_path.resolve().parents:
+        raise ValueError("keep the reply text inside private/ (it is personal), e.g. private/outbox/")
+    body = body_path.read_text(encoding="utf-8").strip() + "\n"
+    t = tracker.Tracker()
+    try:
+        req = t.latest(broker.id, args.kind)
+        if req is None or req.sent_on is None:
+            raise ValueError(f"{broker.id}: no sent {args.kind} request to reply to")
+        token = gmail.access_token()
+        to = reply.target(t, req, broker, token)
+        print(f"--- {'sending' if args.confirm else 'would send'} to {broker.name}: {to.to}\nFrom: {sender}\n"
+              f"Subject: {to.subject}\nIn the thread of the {args.kind} request, answering {to.answering}\n\n{body}")
+        if not args.confirm:
+            print("Nothing sent. Run again with --confirm to send it.")
+            return 0
+        if sender not in gmail.check(token=token)["send_as"]:
+            raise ValueError(f"the connected Gmail account cannot send as {sender}")
+        gmail.send(sender, to.to, to.subject, body, token=token, thread_id=to.thread_id,
+                   in_reply_to=to.in_reply_to, references=to.references)
+        t.db.execute("INSERT INTO events (request_id, on_date, status, note) VALUES (?, ?, ?, ?)",
+                     (req.id, date.today().isoformat(), req.status, f"Replied to {to.to}: {args.note or body_path.name}"))
+        t.db.commit()
+        print(f"Sent. The request stays '{req.status}', due {req.due_on}.")
+    finally:
+        t.close()
+    return 0
+
+
 def cmd_inbox(args) -> int:
     """Collect replies to open requests: only the request threads and mail from the companies' domains."""
     from . import gmail, inbox
@@ -192,6 +228,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--kind", choices=tracker.KINDS, default="access")
     p.add_argument("--confirm", action="store_true", help="really send; without it nothing is sent")
     p.set_defaults(func=cmd_send)
+
+    p = sub.add_parser("reply", help="answer a company in the request's Gmail thread (shows it unless --confirm)")
+    p.add_argument("broker", help="company id, see `whm brokers`")
+    p.add_argument("text", help="file with the reply text, kept in private/ (e.g. private/outbox/...)")
+    p.add_argument("--kind", choices=tracker.KINDS, default="access")
+    p.add_argument("--note", default="", help="short note for the request's history")
+    p.add_argument("--confirm", action="store_true", help="really send; without it nothing is sent")
+    p.set_defaults(func=cmd_reply)
 
     p = sub.add_parser("inbox", help="collect the companies' replies from Gmail (only their threads and domains)")
     p.set_defaults(func=cmd_inbox)
