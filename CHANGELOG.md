@@ -4,6 +4,13 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`). Ever
 request that changes behaviour bumps it and adds its line under that version: a fix raises
 the patch number, a new feature the minor number. Each release is tagged `vX.Y.Z` on GitHub.
 
+## 0.1.2 (2026-12-16)
+
+- `whm inbox` reads replies that put HTML in their text part, no longer takes colour codes
+  for ticket numbers, and knows more phrasings ("thank you for your message", "forwarded
+  to the appropriate team", "we do not respond … at this e-mail address").
+- Registry: first replies from Dealfront, RocketReach and Seamless.
+
 ## 0.1.1 (2026-12-16)
 
 - Registry: current privacy contacts for People Data Labs (DPO), Dealfront (now Leadfeeder),
