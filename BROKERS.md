@@ -12,15 +12,15 @@ live privacy page before sending**: the *Contact from* column says where each ad
 | 1 | [Pipecorn](#pipecorn) | contact@pipecorn.com · [web form](https://forms.gle/1SygJvUpHmL8LRu17) | company page |
 | 2 | [Apollo.io](#apollo) | privacy@apollo.io · [web form](https://www.apollo.io/privacy-center) | company page |
 | 2 | [Cognism](#cognism) | privacy@cognism.com | company page |
-| 2 | [Dealfront (Leadfeeder, Echobot)](#dealfront) | privacy@dealfront.com | datarequests.org (verified) |
+| 2 | [Dealfront (now Leadfeeder; formerly Echobot)](#dealfront) | privacy@leadfeeder.com | company page |
 | 2 | [HubSpot (Clearbit / Breeze Intelligence)](#hubspot) | privacy@hubspot.com · [web form](https://preferences.hubspot.com/privacy) | company page |
 | 2 | [Kaspr](#kaspr) | privacy@kaspr.io | company page |
-| 2 | [People Data Labs](#peopledatalabs) | privacy@peopledatalabs.com · [web form](https://privacy.peopledatalabs.com) | California data broker registry |
-| 2 | [RocketReach](#rocketreach) | article27@verasafe.com | datarequests.org (verified) |
-| 2 | [Seamless.AI](#seamless) | eurep@itgovernance.eu | datarequests.org (verified) |
+| 2 | [People Data Labs](#peopledatalabs) | dpo@peopledatalabs.com · [web form](https://privacy.peopledatalabs.com) | company page |
+| 2 | [RocketReach](#rocketreach) | privacy@rocketreach.co · [web form](https://rocketreach.co/remove-profile/) | company page |
+| 2 | [Seamless.AI](#seamless) | privacy@seamlessleads.com · [web form](https://preferences.seamless.ai/) | company page |
 | 2 | [ZoomInfo](#zoominfo) | [web form](https://www.zoominfo.com/trust-center/privacy-request) | company page (web form only since Dec 2026) |
 | 3 | [Adapt.io](#adapt) | support@adapt.io · [web form](https://www.adapt.io/check-my-email) | company page (policy from 2019) |
-| 3 | [ContactOut](#contactout) | support@contactout.com | datarequests.org (verified) |
+| 3 | [ContactOut](#contactout) | support@contactout.com | company page (policy from 2024) |
 | 3 | [Datagma](#datagma) | gdpr@datagma.com · [web form](https://tally.so/r/2EZ84A) | company page |
 | 3 | [Dropcontact](#dropcontact) | data@dropcontact.io | company page |
 | 3 | [Hunter.io](#hunter) | privacy@hunter.io · [web form](https://hunter.io/claim) | company page |
@@ -498,17 +498,19 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 **Sources:** <https://www.cognism.com/privacy-policy>
 
 <a id="dealfront"></a>
-## Dealfront (Leadfeeder, Echobot)
+## Dealfront (now Leadfeeder; formerly Echobot)
 
 - **Legal entity:** Dealfront Group GmbH
 - **Country:** DE
 - **Address:** Durlacher Allee 73, 76131 Karlsruhe, Germany
-- **Privacy e-mail:** privacy@dealfront.com
+- **Privacy e-mail:** privacy@leadfeeder.com
 - **Letter language:** German
 
 **How to proceed:** German company: write in German (whm draft does this).
 
-**Sources:** <https://www.datarequests.org/company/dealfront-group-gmbh/>
+**Notes:** Dealfront renamed itself Leadfeeder in 2026 (dealfront.com redirects there); the company is still Dealfront Group GmbH. Its Privacy Center sends data subject requests to privacy@leadfeeder.com; Data Protection Officer: dpo@leadfeeder.com. Supervised by the Baden-Württemberg data protection authority.
+
+**Sources:** <https://www.leadfeeder.com/privacy/privacy-center/>
 
 <a id="hubspot"></a>
 ## HubSpot (Clearbit / Breeze Intelligence)
@@ -763,16 +765,17 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="peopledatalabs"></a>
 ## People Data Labs
 
+- **Legal entity:** People Data Labs, Inc.
 - **Country:** US
-- **Privacy e-mail:** privacy@peopledatalabs.com
+- **Privacy e-mail:** dpo@peopledatalabs.com
 - **Web form:** https://privacy.peopledatalabs.com
 - **Letter language:** English
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whm draft peopledatalabs`), from the address the company is likely to know you by.
 
-**Notes:** Sells data in bulk to other tools, so often the original source.
+**Notes:** Sells data in bulk to other tools, so often the original source. Its privacy policy (Nov 2026) names a Data Protection Officer for the exercise of EU/UK rights (dpo@peopledatalabs.com); privacy@peopledatalabs.com is its general privacy address. EU representative: Bird & Bird GDPR Representative Services SRL, Brussels (EUrepresentative.peopledatalabs@twobirds.com).
 
-**Sources:** <https://www.peopledatalabs.com/pdf/privacy-policy-and-notice.pdf>
+**Sources:** <https://privacy.peopledatalabs.com/policies?name=privacy-policy>
 
 <a id="rocketreach"></a>
 ## RocketReach
@@ -780,29 +783,31 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Legal entity:** RocketReach
 - **Country:** US
 - **Address:** 144 N 7th St, PO #421, Brooklyn NY 11211, USA
-- **Privacy e-mail:** article27@verasafe.com
+- **Privacy e-mail:** privacy@rocketreach.co
+- **Web form:** https://rocketreach.co/remove-profile/
 - **Letter language:** English
 
-**How to proceed:** The address is its EU representative (VeraSafe), which forwards the request.
+**How to proceed:** E-mail privacy@rocketreach.co.
 
-**Notes:** E-mail is its GDPR Art. 27 EU representative (VeraSafe).
+**Notes:** Its privacy policy (Dec 2026) gives privacy@rocketreach.co for privacy requests and its data protection officer. EU representative: VeraSafe Ireland Ltd. (contact form only; article27@verasafe.com is no longer listed). The 'Remove Your Profile' form is for deletion only.
 
-**Sources:** <https://www.datarequests.org/company/rocketreach/>
+**Sources:** <https://rocketreach.co/privacy>
 
 <a id="seamless"></a>
 ## Seamless.AI
 
-- **Legal entity:** Seamless.AI
+- **Legal entity:** Seamless Contacts, Inc.
 - **Country:** US
-- **Address:** c/o IT Governance Europe, The Mill Enterprise Hub, Sagreenan, Drogheda, Co. Louth, A92 CD3D, Ireland
-- **Privacy e-mail:** eurep@itgovernance.eu
+- **Address:** 7652 Sawmill Road, Suite 341, Dublin, OH 43016, USA
+- **Privacy e-mail:** privacy@seamlessleads.com
+- **Web form:** https://preferences.seamless.ai/
 - **Letter language:** English
 
-**How to proceed:** The address is its EU representative (IT Governance Europe), which forwards the request.
+**How to proceed:** E-mail privacy@seamlessleads.com, the controller's own address; the Privacy Request Center is optional.
 
-**Notes:** E-mail is its EU representative (IT Governance Europe).
+**Notes:** Its privacy policy (Nov 2026) gives privacy@seamlessleads.com (Attention: Privacy Officer) and an optional Privacy Request Center. EU representative: IT Governance Europe Limited (eurep@itgovernance.eu; mention 'Seamless' in the message).
 
-**Sources:** <https://www.datarequests.org/company/seamless/>
+**Sources:** <https://www.seamless.ai/privacy-policy>
 
 <a id="zoominfo"></a>
 ## ZoomInfo
@@ -813,7 +818,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://www.zoominfo.com/trust-center/privacy-request
 - **Letter language:** English
 
-**How to proceed:** Use the privacy web form (the only route the current EEA policy names), paste the access letter, keep a screenshot. privacy@zoominfo.com may still be read but is no longer published.
+**How to proceed:** Use the privacy web form: choose 'exercise my privacy rights', give country and the e-mail address only (LinkedIn optional), paste the access letter into 'Description', no attachments; keep a screenshot. privacy@zoominfo.com is no longer published.
 
 **Notes:** Also owns Datanyze: ask them to cover Datanyze in the same answer. The EEA/UK/CH privacy policy effective 1 December 2026 sends all rights requests, and contact with its Data Protection Officer, to the privacy web form; it no longer names privacy@zoominfo.com (older notices did).
 
@@ -836,7 +841,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="contactout"></a>
 ## ContactOut
 
-- **Legal entity:** Contactout Limited
+- **Legal entity:** ContactOut Limited
 - **Country:** HK
 - **Address:** 23 Pokefield Road, Unit B, 31F Tower 1, University Heights, Kennedy Town, Hong Kong
 - **Privacy e-mail:** support@contactout.com
@@ -844,9 +849,9 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whm draft contactout`), from the address the company is likely to know you by.
 
-**Notes:** Supplier to Pipecorn.
+**Notes:** Supplier to Pipecorn. Its policy for people in its database gives support@contactout.com for all rights requests and promises an answer within one month; no DPO or EU representative.
 
-**Sources:** <https://www.datarequests.org/company/contactout/>
+**Sources:** <https://contactout.com/privacy_data_subjects>
 
 <a id="datagma"></a>
 ## Datagma
