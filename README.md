@@ -69,8 +69,15 @@ address or web form to send it through on top:
 python3 -m whm draft lusha
 ```
 
-Read it, send it from the e-mail address in your profile (or paste it into the
-company's web form), then record that it was sent.
+Read it, then send it. With Gmail connected (see [Gmail connection](#gmail-connection)):
+
+```sh
+python3 -m whm send apollo kaspr            # shows exactly what would be sent; sends nothing
+python3 -m whm send apollo kaspr --confirm  # sends through Gmail and records them as sent
+```
+
+Without Gmail, send it yourself from the e-mail address in your profile (or paste it into
+the company's web form) and record it with `python3 -m whm mark <company> sent`.
 
 Track requests (stored in `private/requests.sqlite`):
 

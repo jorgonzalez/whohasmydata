@@ -4,6 +4,9 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 
 ## Unreleased
 
+- `whm send <companies> --confirm` sends drafted letters through Gmail, records them as
+  sent and keeps each e-mail's thread for finding replies; without `--confirm` it only
+  shows what it would send.
 - Registry: privacy contacts for Truecaller (DPO), Pipecorn (company behind it and its only
   e-mail), Sync.ME, Lead411 and Adapt.io; contacts that only third-party guides gave are now
   checked on the companies' own pages (Wiza's DPO address differs from what guides say).
