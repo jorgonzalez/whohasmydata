@@ -140,6 +140,11 @@ The agent asks only to **send** and **read** e-mail. The token is stored in
 - CI (`.github/workflows/tests.yml`) runs both on every pull request; the `unittest`
   check must pass before merging into `main`.
 
+
+A weekly workflow also checks that every privacy address's domain can still receive mail
+(`python3 scripts/check_addresses.py`, public DNS only). If it fails, look up the company's
+current contact on its own site and update `brokers/registry.json`.
+
 ## License
 
 GPL-3.0, see [LICENSE](LICENSE).
