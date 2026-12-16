@@ -85,6 +85,47 @@ def cmd_draft(args) -> int:
     return 0
 
 
+def cmd_send(args) -> int:
+    """Send drafted letters through Gmail. Without --confirm it only shows what it would send."""
+    from . import gmail
+    me = profile.load()
+    sender = profile.send_from(me)
+    t = tracker.Tracker()
+    try:
+        plan = []
+        for broker_id in args.brokers:
+            broker = registry.get(broker_id)
+            req = t.latest(broker.id, args.kind)
+            if req is None or req.status != "drafted" or not req.letter_path:
+                raise ValueError(f"{broker.id}: no drafted {args.kind} letter (run `whm draft {broker.id}` first)")
+            headers, body = letters.read_draft(letters.ROOT / req.letter_path)
+            if not headers.get("To"):
+                raise ValueError(f"{broker.id}: no e-mail address, only a web form; fill the form by hand")
+            if headers.get("From") != sender:
+                raise ValueError(f"{broker.id}: letter is from {headers.get('From')}, profile sends from {sender}; redraft it")
+            plan.append((broker, req, headers, letters.reflow(body)))
+
+        if not args.confirm:
+            for broker, req, headers, body in plan:
+                print(f"--- would send to {broker.name}: {headers['To']}\nFrom: {headers['From']}\n"
+                      f"Subject: {headers['Subject']}\n\n{body}")
+            print(f"Nothing sent. Run again with --confirm to send {len(plan)} letter(s).")
+            return 0
+
+        allowed = gmail.check()["send_as"]
+        if sender not in allowed:
+            raise ValueError(f"the connected Gmail account cannot send as {sender} (it can: {', '.join(allowed)})")
+        today = date.today()
+        for broker, req, headers, body in plan:
+            result = gmail.send(sender, headers["To"], headers["Subject"], body)
+            t.set_gmail(req.id, result["threadId"], result["id"])
+            t.mark(broker.id, "sent", today, kind=args.kind, note=f"Sent via Gmail API to {headers['To']}")
+            print(f"Sent to {broker.name} ({headers['To']}), due {tracker.add_months(today, 1)}")
+    finally:
+        t.close()
+    return 0
+
+
 def cmd_gmail(args) -> int:
     from . import gmail
     if args.action == "connect":
@@ -124,6 +165,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--kind", choices=["access"], default="access")
     p.add_argument("--date", help="date of the letter, YYYY-MM-DD (default today)")
     p.set_defaults(func=cmd_draft)
+
+    p = sub.add_parser("send", help="send drafted letters through Gmail (shows them unless --confirm)")
+    p.add_argument("brokers", nargs="+", help="company ids, see `whm brokers`")
+    p.add_argument("--kind", choices=tracker.KINDS, default="access")
+    p.add_argument("--confirm", action="store_true", help="really send; without it nothing is sent")
+    p.set_defaults(func=cmd_send)
 
     p = sub.add_parser("gmail", help="connect to Gmail (once) or check the connection")
     p.add_argument("action", choices=["connect", "check"])

@@ -86,6 +86,12 @@ class Tracker:
         path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.db = sqlite3.connect(str(path))
         self.db.executescript(SCHEMA)
+        # columns added after the first release: add them to existing databases
+        have = {row[1] for row in self.db.execute("PRAGMA table_info(requests)")}
+        for column in ("gmail_thread_id", "gmail_message_id"):
+            if column not in have:
+                self.db.execute(f"ALTER TABLE requests ADD COLUMN {column} TEXT")
+        self.db.commit()
 
     def close(self) -> None:
         self.db.close()
@@ -131,6 +137,17 @@ class Tracker:
                         (cur.lastrowid, today.isoformat()))
         self.db.commit()
         return self.latest(broker_id, kind)
+
+    def set_gmail(self, request_id: int, thread_id: str, message_id: str) -> None:
+        """Remember the Gmail thread of a request, to find the company's replies later."""
+        self.db.execute("UPDATE requests SET gmail_thread_id = ?, gmail_message_id = ? WHERE id = ?",
+                        (thread_id, message_id, request_id))
+        self.db.commit()
+
+    def gmail_ids(self, request_id: int) -> tuple[str | None, str | None]:
+        row = self.db.execute("SELECT gmail_thread_id, gmail_message_id FROM requests WHERE id = ?",
+                              (request_id,)).fetchone()
+        return (row[0], row[1]) if row else (None, None)
 
     def set_letter(self, request_id: int, letter_path: str) -> None:
         """Point a request at a rewritten letter (only while it is still a draft)."""
