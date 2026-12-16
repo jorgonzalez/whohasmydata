@@ -97,6 +97,18 @@ their attachments go to `private/responses/<company>/`. Acknowledgements and dea
 extensions are recorded automatically; for anything else (data received, no data, ID
 requested) it suggests the `whm mark` command to run after reading the reply.
 
+To answer a company (for example when it asks for more details, or as a reminder when
+it has not answered), write the text into a file in `private/outbox/` and:
+
+```sh
+python3 -m whm reply seamless private/outbox/seamless-reply.txt            # shows it; sends nothing
+python3 -m whm reply seamless private/outbox/seamless-reply.txt --confirm  # sends it in the same thread
+```
+
+The reply goes to the company's latest message in the request's thread, or to the address
+the letter went to if the company has not answered. It refuses any recipient outside the
+company's own domains.
+
 Without Gmail, send it yourself from the e-mail address in your profile (or paste it into
 the company's web form) and record it with `python3 -m whm mark <company> sent`.
 
