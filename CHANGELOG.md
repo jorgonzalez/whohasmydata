@@ -4,6 +4,11 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`). Ever
 request that changes behaviour bumps it and adds its line under that version: a fix raises
 the patch number, a new feature the minor number. Each release is tagged `vX.Y.Z` on GitHub.
 
+## 0.1.1 (2026-12-16)
+
+- Registry: current privacy contacts for People Data Labs (DPO), Dealfront (now Leadfeeder),
+  RocketReach and Seamless, checked on their own pages; how to fill ZoomInfo's form.
+
 ## 0.1.0 (2026-12-16)
 
 First release: GDPR requests to B2B contact-data companies, sent and followed up from
