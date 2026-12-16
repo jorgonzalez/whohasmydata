@@ -1,0 +1,50 @@
+Subject: Antrag auf Löschung (Art. 17 DSGVO) und Widerspruch gegen Direktwerbung (Art. 21 Abs. 2 DSGVO) - $full_name
+
+Sehr geehrte Damen und Herren,
+
+hiermit beantrage ich nach Art. 17 der Datenschutz-Grundverordnung (DSGVO) die Löschung
+der personenbezogenen Daten, die Sie über mich verarbeiten, und widerspreche ihrer
+Verarbeitung.$scope_line
+
+1. Löschung (Art. 17 Abs. 1 DSGVO). Bitte löschen Sie alle personenbezogenen Daten zu
+   meiner Person in allen Ihren Systemen: in Ihrer Kontaktdatenbank, in an Kunden
+   gelieferten oder angereicherten Daten, in Daten aus Browser-Erweiterungen und in
+   Sicherungskopien, sobald Ihr Sicherungszyklus es erlaubt. Soweit Ihre Verarbeitung
+   auf meiner Einwilligung beruht, widerrufe ich diese.
+2. Widerspruch gegen Direktwerbung (Art. 21 Abs. 2 DSGVO). Ich widerspreche der
+   Verarbeitung meiner Daten für Zwecke der Direktwerbung einschließlich des damit
+   verbundenen Profilings sowie ihrem Verkauf oder ihrer Weitergabe an Ihre Kunden zu
+   diesem Zweck. Dieser Widerspruch bedarf keiner Begründung; nach Art. 21 Abs. 3 DSGVO
+   dürfen meine Daten nicht mehr für diese Zwecke verarbeitet werden.
+3. Namensgleiche Personen. Bitte löschen Sie nur die Einträge, die mich betreffen und
+   anhand der unten genannten Merkmale zu erkennen sind, und verändern Sie keine Daten
+   anderer Personen mit gleichem Namen.
+4. Sperrliste. Falls Sie einen Eintrag aufbewahren, um eine erneute Erhebung meiner
+   Daten zu verhindern, beschränken Sie ihn bitte auf das dafür unbedingt Notwendige,
+   verwenden Sie ihn für keinen anderen Zweck und teilen Sie mir mit, was Sie aufbewahren.
+5. Empfänger (Art. 19 DSGVO). Bitte teilen Sie die Löschung allen Empfängern mit, denen
+   Sie meine Daten offengelegt haben, und nennen Sie mir diese Empfänger. Falls Sie
+   meine Daten öffentlich gemacht haben, treffen Sie bitte angemessene Maßnahmen, um
+   andere Verantwortliche darüber zu informieren, dass ich die Löschung aller Links zu
+   diesen Daten sowie von Kopien oder Replikationen verlangt habe (Art. 17 Abs. 2 DSGVO).
+
+Ich bin über folgende Merkmale zu finden:
+
+$identifiers
+
+Die obigen Merkmale teile ich Ihnen nur zur Bearbeitung dieses Antrags mit. Bitte
+verwenden Sie sie für keinen anderen Zweck. Ich schreibe von $send_from, der
+E-Mail-Adresse in meinem oben genannten LinkedIn-Profil. Bitte verlangen Sie keinen
+weitergehenden Identitätsnachweis als nötig, um meine Daten zu finden (Art. 12 Abs. 6
+und Art. 5 Abs. 1 lit. c DSGVO).
+
+Bitte bestätigen Sie mir innerhalb eines Monats nach Eingang dieses Schreibens
+(Art. 12 Abs. 3 DSGVO) per Antwort an diese E-Mail-Adresse, welche Daten Sie wann
+gelöscht haben, welche Empfänger Sie informiert haben und was Sie gegebenenfalls
+aufbewahren und warum. Sollten Sie dem Antrag nicht vollständig nachkommen, nennen Sie
+bitte die Gründe und weisen Sie mich auf mein Recht hin, Beschwerde bei einer
+Aufsichtsbehörde einzulegen. Falls Sie keine Daten über mich gespeichert haben, genügt
+eine kurze Bestätigung.
+
+Mit freundlichen Grüßen
+$full_name
