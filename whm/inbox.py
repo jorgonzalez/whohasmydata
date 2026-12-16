@@ -52,12 +52,17 @@ RULES = [  # (category, pattern) checked in order, first match wins; English and
                 r"linked to|matching) you|keine (personenbezogenen )?daten"),
     # a form is required only when they say e-mail will not do
     ("use_form", r"(must|have to|need to) (use|submit|fill (in|out)|complete) (the|our|this) .{0,40}(form|portal)|"
+                 r"(does|do) not (respond|reply) to .{0,80}(at|via|by|through) this e-?mail|designated (method|channel)|"
                  r"(only|exclusively) (accept|process|handle)s? requests? .{0,40}(form|portal)|"
                  r"(do not|don't|cannot|can't) (accept|process) (requests? (by|via) )?e-?mail|"
                  r"not a designated channel|nur über (unser|das) .{0,30}formular"),
     ("data_received", r"(attached|enclosed|please find) .{0,40}(copy|export|data|report|file)|your data (export|report)|"
                       r"im anhang .{0,40}(kopie|daten|auskunft)"),
     ("acknowledged", r"(we have |we've )?receiv(ed|ing) your (email|e-mail|request|message|inquiry|enquiry)|acknowledg|"
+                     r"thank(s| you) for (your (message|e-?mail|request|inquiry|enquiry)|reaching out|contacting|getting in touch)|"
+                     r"forwarded to the (appropriate|relevant|responsible|privacy) team|"
+                     r"(requests? )?(are|is|will be) (usually |generally )?(processed|answered|handled) within|"
+                     r"danke für ihre (nachricht|anfrage|e-mail)|(werden|wird) .{0,30}innerhalb .{0,30}bearbeitet|"
                      r"(eingang|erhalt) (ihrer|deiner) (anfrage|e-mail|nachricht)|haben ihre (anfrage|e-mail|nachricht) erhalten"),
     ("use_form", r"(submit|use|fill (in|out)|complete) (the|our) .{0,40}(form|portal|privacy cent(er|re))|"
                  r"please (use|submit) .{0,40}form"),
@@ -101,7 +106,7 @@ def _sentences(text: str) -> list[str]:
 
 
 def classify(text: str, has_attachment: bool, letter: str = "") -> str:
-    sentences = _sentences(their_words(text, letter).lower())
+    sentences = _sentences(their_words(_plain(text), letter).lower())
     for category, pattern in RULES:
         usable = [s for s in sentences if not (category in DEMANDS and NOT_A_DEMAND.search(s))]
         if any(re.search(pattern, s) for s in usable):
@@ -118,9 +123,13 @@ THEIR_REF = re.compile(
 
 def their_ref(text: str) -> str | None:
     """The company's ticket or case number, if the reply gives one (it must contain a digit)."""
-    for m in THEIR_REF.finditer(text):
-        if re.search(r"\d", m.group(1)):
-            return m.group(1)
+    for m in THEIR_REF.finditer(_plain(text)):
+        value = m.group(1)
+        if not re.search(r"\d", value):
+            continue
+        if m.group(0).lstrip().startswith("#") and re.fullmatch(r"[0-9a-fA-F]{3}|[0-9a-fA-F]{6}", value):
+            continue  # a colour code like #414141, not a ticket
+        return value
     return None
 
 
@@ -136,9 +145,16 @@ def _text(part: dict) -> str:
         for q in p.get("parts", []) or []:
             walk(q)
     walk(part)
-    if plain:
-        return "\n".join(plain)
-    return html.unescape(re.sub(r"<[^>]+>", " ", "\n".join(rich)))
+    return _plain("\n".join(plain) if plain else "\n".join(rich))
+
+
+def _plain(text: str) -> str:
+    """Text without HTML: some senders put HTML (and CSS) even in the text/plain part."""
+    if re.search(r"<(html|body|p|div|table|br)\b", text, re.I):
+        text = re.sub(r"<(style|script|head)\b.*?</\1>", " ", text, flags=re.I | re.S)
+        text = re.sub(r"<br\s*/?>|</p>|</div>|</tr>", "\n", text, flags=re.I)
+        text = re.sub(r"<[^>]+>", " ", text)
+    return html.unescape(text)
 
 
 def _attachments(part: dict) -> list[dict]:

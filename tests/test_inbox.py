@@ -159,3 +159,34 @@ class TheirWordsTest(unittest.TestCase):
         self.assertIsNone(r("Please reference: the request above"))
         self.assertIsNone(r("Art. 12(3) GDPR"))
         self.assertIsNone(r("color &#1234; entity"))
+
+
+class MoreRepliesTest(unittest.TestCase):
+    """Phrasings seen in real automatic replies (paraphrased)."""
+
+    def test_acknowledgements(self):
+        c = inbox.classify
+        self.assertEqual(c("Hi there! Thank you for your message. GDPR requests are usually processed within one "
+                           "month. You may also use our privacy tool.", False), "acknowledged")
+        self.assertEqual(c("Danke für Ihre Nachricht. DSGVO-Anfragen werden üblicherweise innerhalb eines Monats "
+                           "bearbeitet.", False), "acknowledged")
+        self.assertEqual(c("Your request has been forwarded to the appropriate team for review.", False),
+                         "acknowledged")
+
+    def test_email_refused(self):
+        self.assertEqual(inbox.classify(
+            "Thank you for reaching out. Please use our Privacy Request Center. That form is the designated method "
+            "for GDPR requests. We do not respond to initial access requests at this email address.", False),
+            "use_form")
+
+    def test_html_in_plain_part(self):
+        text = ('Thanks.<html><head><style>.b {color: #414141;}</style></head><body><p>Thanks for getting in '
+                'touch with us.</p><p>Your request has been forwarded to the appropriate team.</p></body></html>')
+        self.assertEqual(inbox.classify(text, False), "acknowledged")
+        self.assertIsNone(inbox.their_ref(text))
+        self.assertEqual(inbox.classify("&lt;&lt;Text below&gt;&gt; Thank you for your message.", False),
+                         "acknowledged")
+
+    def test_colour_code_is_not_a_ticket(self):
+        self.assertIsNone(inbox.their_ref("font color #414141 and #fff"))
+        self.assertEqual(inbox.their_ref("Ticket #414141"), "414141")  # labelled: a real ticket
