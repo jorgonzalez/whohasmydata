@@ -91,6 +91,392 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 
 **Notes:** Keeps deleted profiles on a suppression list. EEA representative: Lionheart Squared (apollo@lionheartsquared.eu). Data Protection Officer for the EEA and UK: HelloDPO (dpo@apollo.io).
 
+**Experience:**
+
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 2
+- :
+-  
+- a
+- n
+-  
+- a
+- c
+- c
+- e
+- s
+- s
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+-  
+- e
+- -
+- m
+- a
+- i
+- l
+- e
+- d
+-  
+- t
+- o
+-  
+- p
+- r
+- i
+- v
+- a
+- c
+- y
+- @
+- a
+- p
+- o
+- l
+- l
+- o
+- .
+- i
+- o
+-  
+- g
+- o
+- t
+-  
+- a
+- n
+-  
+- a
+- u
+- t
+- o
+- m
+- a
+- t
+- i
+- c
+-  
+- r
+- e
+- p
+- l
+- y
+-  
+- w
+- i
+- t
+- h
+- i
+- n
+-  
+- m
+- i
+- n
+- u
+- t
+- e
+- s
+-  
+- f
+- r
+- o
+- m
+-  
+- s
+- u
+- p
+- p
+- o
+- r
+- t
+- @
+- a
+- p
+- o
+- l
+- l
+- o
+- .
+- i
+- o
+- ,
+-  
+- p
+- o
+- i
+- n
+- t
+- i
+- n
+- g
+-  
+- t
+- o
+-  
+- a
+-  
+- R
+- e
+- m
+- o
+- v
+- a
+- l
+-  
+- f
+- o
+- r
+- m
+-  
+- a
+- n
+- d
+-  
+- a
+- n
+-  
+- '
+- I
+- n
+- f
+- o
+- r
+- m
+- a
+- t
+- i
+- o
+- n
+-  
+- C
+- l
+- a
+- i
+- m
+- '
+-  
+- f
+- o
+- r
+- m
+-  
+- a
+- n
+- d
+-  
+- p
+- r
+- o
+- m
+- i
+- s
+- i
+- n
+- g
+-  
+- a
+- n
+-  
+- a
+- n
+- s
+- w
+- e
+- r
+-  
+- w
+- i
+- t
+- h
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- l
+- e
+- g
+- a
+- l
+-  
+- d
+- e
+- a
+- d
+- l
+- i
+- n
+- e
+-  
+- (
+- o
+- n
+- e
+-  
+- m
+- o
+- n
+- t
+- h
+-  
+- u
+- n
+- d
+- e
+- r
+-  
+- t
+- h
+- e
+-  
+- G
+- D
+- P
+- R
+- )
+- .
+-  
+- T
+- h
+- e
+-  
+- e
+- -
+- m
+- a
+- i
+- l
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+-  
+- s
+- t
+- a
+- n
+- d
+- s
+- ;
+-  
+- t
+- h
+- e
+-  
+- f
+- o
+- r
+- m
+- s
+-  
+- a
+- r
+- e
+-  
+- o
+- p
+- t
+- i
+- o
+- n
+- a
+- l
+- .
+-  
+- D
+- o
+-  
+- n
+- o
+- t
+-  
+- u
+- s
+- e
+-  
+- t
+- h
+- e
+-  
+- R
+- e
+- m
+- o
+- v
+- a
+- l
+-  
+- f
+- o
+- r
+- m
+-  
+- i
+- f
+-  
+- y
+- o
+- u
+-  
+- o
+- n
+- l
+- y
+-  
+- w
+- a
+- n
+- t
+-  
+- a
+- c
+- c
+- e
+- s
+- s
+- :
+-  
+- i
+- t
+-  
+- d
+- e
+- l
+- e
+- t
+- e
+- s
+-  
+- t
+- h
+- e
+-  
+- p
+- r
+- o
+- f
+- i
+- l
+- e
+- .
+
 **Sources:** <https://www.apollo.io/privacy-policy>
 
 <a id="cognism"></a>
@@ -150,6 +536,227 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Part of:** cognism
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whm draft kaspr`), from the address the company is likely to know you by.
+
+**Experience:**
+
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 2
+- :
+-  
+- a
+- n
+-  
+- a
+- c
+- c
+- e
+- s
+- s
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+-  
+- e
+- -
+- m
+- a
+- i
+- l
+- e
+- d
+-  
+- t
+- o
+-  
+- p
+- r
+- i
+- v
+- a
+- c
+- y
+- @
+- k
+- a
+- s
+- p
+- r
+- .
+- i
+- o
+-  
+- g
+- o
+- t
+-  
+- a
+- n
+-  
+- a
+- u
+- t
+- o
+- m
+- a
+- t
+- i
+- c
+-  
+- a
+- c
+- k
+- n
+- o
+- w
+- l
+- e
+- d
+- g
+- e
+- m
+- e
+- n
+- t
+-  
+- w
+- i
+- t
+- h
+- i
+- n
+-  
+- m
+- i
+- n
+- u
+- t
+- e
+- s
+-  
+- s
+- a
+- y
+- i
+- n
+- g
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+-  
+- i
+- s
+-  
+- b
+- e
+- i
+- n
+- g
+-  
+- i
+- n
+- i
+- t
+- i
+- a
+- t
+- e
+- d
+- ;
+-  
+- i
+- t
+-  
+- s
+- u
+- g
+- g
+- e
+- s
+- t
+- s
+-  
+- t
+- h
+- e
+-  
+- P
+- r
+- i
+- v
+- a
+- c
+- y
+-  
+- C
+- e
+- n
+- t
+- r
+- e
+-  
+- b
+- u
+- t
+-  
+- s
+- a
+- y
+- s
+-  
+- t
+- h
+- e
+- r
+- e
+-  
+- i
+- s
+-  
+- n
+- o
+-  
+- n
+- e
+- e
+- d
+-  
+- t
+- o
+-  
+- r
+- e
+- s
+- u
+- b
+- m
+- i
+- t
+-  
+- t
+- h
+- e
+- r
+- e
+- .
 
 **Sources:** <https://www.kaspr.io/privacy-policy>
 
