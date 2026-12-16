@@ -42,28 +42,86 @@ def from_company(sender: str, domains: list[str]) -> bool:
     return bool(host) and any(host == d or host.endswith("." + d) for d in domains)
 
 
-RULES = [  # first match wins; English and German
-    ("id_requested", r"verify your identity|proof of identity|identity verification|copy of (your|a) (passport|id)|"
-                     r"identität (zu )?(bestätigen|nachweisen)|ausweis"),
-    ("extended", r"extend(ed|ing)? (the|our) (deadline|period|time)|additional two months|further two months|"
-                 r"article 12\(3\)|art\. 12 ?\(3\)|fristverlängerung|um zwei (weitere )?monate"),
-    ("no_data", r"(do not|don't|did not|could not) (hold|have|find|locate) any (personal )?(data|information)|"
-                r"no (personal )?(data|information|records?) (about|relating to|associated with) you|"
-                r"keine (personenbezogenen )?daten"),
-    ("use_form", r"(submit|use|fill (in|out)) (the|our) .{0,30}(form|portal|privacy cent(er|re))|"
+RULES = [  # (category, pattern) checked in order, first match wins; English and German
+    ("id_requested", r"verify your identity|proof of (your )?identity|identity verification|copy of (your|a) (passport|id)|"
+                     r"(government|photo)[- ]issued id|identität (zu )?(bestätigen|nachweisen|prüfen)|ausweis"),
+    ("extended", r"extend(ed|ing)? (the|our) (deadline|period|time|response time)|(additional|further) two months|"
+                 r"art(icle|\.) ?12 ?\(3\)|fristverlängerung|um (weitere )?zwei (weitere )?monate"),
+    ("no_data", r"(do not|don't|did not|could not|cannot|were unable to) (hold|have|find|locate|identify) any (personal )?"
+                r"(data|information|records?)|no (personal )?(data|information|records?) (about|relating to|associated with|"
+                r"linked to|matching) you|keine (personenbezogenen )?daten"),
+    # a form is required only when they say e-mail will not do
+    ("use_form", r"(must|have to|need to) (use|submit|fill (in|out)|complete) (the|our|this) .{0,40}(form|portal)|"
+                 r"(only|exclusively) (accept|process|handle)s? requests? .{0,40}(form|portal)|"
+                 r"(do not|don't|cannot|can't) (accept|process) (requests? (by|via) )?e-?mail|"
+                 r"not a designated channel|nur über (unser|das) .{0,30}formular"),
+    ("data_received", r"(attached|enclosed|please find) .{0,40}(copy|export|data|report|file)|your data (export|report)|"
+                      r"im anhang .{0,40}(kopie|daten|auskunft)"),
+    ("acknowledged", r"(we have |we've )?receiv(ed|ing) your (email|e-mail|request|message|inquiry|enquiry)|acknowledg|"
+                     r"(eingang|erhalt) (ihrer|deiner) (anfrage|e-mail|nachricht)|haben ihre (anfrage|e-mail|nachricht) erhalten"),
+    ("use_form", r"(submit|use|fill (in|out)|complete) (the|our) .{0,40}(form|portal|privacy cent(er|re))|"
                  r"please (use|submit) .{0,40}form"),
-    ("data_received", r"(attached|enclosed|please find) .{0,40}(copy|export|data|report)|your data (export|report)"),
-    ("acknowledged", r"(we have |we've )?receiv(ed|ing) your (email|e-mail|request|message)|acknowledg|"
-                     r"eingang (ihrer|deiner) (anfrage|e-mail)"),
 ]
+# Sentences that say something is NOT needed or only might be ("no need to use our form",
+# "if we need more information..."): they never count as a demand.
+NOT_A_DEMAND = re.compile(
+    r"\b(no need|not (a )?requirement|not required|optional|do(es)? not (need|have) to|don'?t (need|have) to|"
+    r"if (we|you) (need|require|wish|would like|prefer)|may need|nicht (erforderlich|notwendig|nötig)|"
+    r"(müssen|brauchen) .{0,40}nicht)\b", re.I)
+DEMANDS = ("id_requested", "extended", "use_form")
+
+QUOTE_HEADER = re.compile(
+    r"^\s*(on .{5,200}wrote:|am .{5,200}schrieb[^\n]{0,120}:|-{2,} ?(original message|ursprüngliche nachricht|"
+    r"forwarded message) ?-{2,}|(from|von): [^\n]+\n\s*(sent|gesendet|date|datum): )", re.I | re.M)
 
 
-def classify(text: str, has_attachment: bool) -> str:
-    low = text.lower()
+def _norm(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def their_words(text: str, letter: str = "") -> str:
+    """The reply without quoted text and without lines copied from our own letter."""
+    m = QUOTE_HEADER.search(text)
+    if m:
+        text = text[:m.start()]
+    ours = _norm(letter)
+    kept = []
+    for line in text.splitlines():
+        if line.lstrip().startswith(">"):
+            continue
+        n = _norm(line)
+        if ours and len(n) >= 25 and n in ours:
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
+def _sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?;])\s+|\n\s*\n|\n(?=\s*[-*•\d])", text) if s.strip()]
+
+
+def classify(text: str, has_attachment: bool, letter: str = "") -> str:
+    sentences = _sentences(their_words(text, letter).lower())
     for category, pattern in RULES:
-        if re.search(pattern, low):
-            return "data_received" if has_attachment and category in ("acknowledged", "use_form") else category
+        usable = [s for s in sentences if not (category in DEMANDS and NOT_A_DEMAND.search(s))]
+        if any(re.search(pattern, s) for s in usable):
+            if has_attachment and category in ("acknowledged", "use_form"):
+                return "data_received"
+            return category
     return "data_received" if has_attachment else "other"
+
+
+THEIR_REF = re.compile(
+    r"(?:\b(?:ticket|case|request|reference|ref|incident|inquiry|enquiry|anfrage|vorgang)"
+    r"(?:\s*(?:number|no\.?|id|nummer|nr\.?))?\s*(?:is\s*)?[:#]\s*#?|\[#|(?<![\w&])#)([A-Za-z0-9][A-Za-z0-9-]{3,30})", re.I)
+
+
+def their_ref(text: str) -> str | None:
+    """The company's ticket or case number, if the reply gives one (it must contain a digit)."""
+    for m in THEIR_REF.finditer(text):
+        if re.search(r"\d", m.group(1)):
+            return m.group(1)
+    return None
 
 
 def _text(part: dict) -> str:
@@ -112,6 +170,7 @@ class Reply:
     attachments: list[str] = field(default_factory=list)
     marked: str | None = None
     current: str | None = None  # status of the request after this run
+    ref: str | None = None  # the company's ticket or case number
 
 
 def collect(t: tracker.Tracker, token: str, today: date, api_get=gmail.api_get,
@@ -139,7 +198,7 @@ def collect(t: tracker.Tracker, token: str, today: date, api_get=gmail.api_get,
                 continue  # our own letter in the thread
             if not (in_thread or from_company(sender, broker.domains)):
                 continue  # search matched loosely; never fetch the content of someone else's mail
-            new.append(_save(t, req, broker.id, gid, token, api_get, responses))
+            new.append(_save(t, req, broker.id, gid, token, api_get, responses, _letter(req)))
     for r in new:
         allowed_from = AUTO.get(r.category)
         current = t.latest(r.broker_id, _kind_of(t, r))
@@ -154,7 +213,16 @@ def _kind_of(t: tracker.Tracker, r: Reply) -> str:
     return t.request_of_message(r.gmail_id)
 
 
-def _save(t, req, broker_id, gid, token, api_get, responses) -> Reply:
+def _letter(req) -> str:
+    """Our letter's text, so that lines quoted from it are not read as the company's words."""
+    if req.letter_path:
+        path = registry.ROOT / req.letter_path
+        if path.exists():
+            return path.read_text(encoding="utf-8")
+    return ""
+
+
+def _save(t, req, broker_id, gid, token, api_get, responses, letter="") -> Reply:
     msg = api_get(f"messages/{gid}", token, {"format": "full"})
     headers = {h["name"].lower(): h["value"] for h in msg["payload"]["headers"]}
     try:
@@ -176,7 +244,9 @@ def _save(t, req, broker_id, gid, token, api_get, responses) -> Reply:
         path.write_bytes(base64.urlsafe_b64decode(data))
         path.chmod(0o600)
         saved.append(path.name)
-    category = classify(headers.get("subject", "") + "\n" + text, bool(saved))
+    category = classify(headers.get("subject", "") + "\n\n" + text, bool(saved), letter)
+    ref = their_ref(headers.get("subject", "") + "\n" + their_words(text, letter))
     t.add_message(gid, req.id, received, headers.get("from", ""), headers.get("subject", ""), category,
-                  str(folder.relative_to(registry.ROOT)) if folder.is_relative_to(registry.ROOT) else str(folder))
-    return Reply(broker_id, gid, received, headers.get("from", ""), headers.get("subject", ""), category, folder, saved)
+                  str(folder.relative_to(registry.ROOT)) if folder.is_relative_to(registry.ROOT) else str(folder), ref)
+    return Reply(broker_id, gid, received, headers.get("from", ""), headers.get("subject", ""), category, folder,
+                 saved, ref=ref)
