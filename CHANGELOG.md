@@ -4,6 +4,13 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`). Ever
 request that changes behaviour bumps it and adds its line under that version: a fix raises
 the patch number, a new feature the minor number. Each release is tagged `vX.Y.Z` on GitHub.
 
+## 0.2.0 (2026-12-16)
+
+- `whm reply <company> <file> --confirm` answers a company inside the request's Gmail
+  thread: to its latest message, or to our letter as a reminder if it has not answered.
+  Only recipients on the company's own domains are allowed; without `--confirm` it only
+  shows the reply.
+
 ## 0.1.2 (2026-12-16)
 
 - `whm inbox` reads replies that put HTML in their text part, no longer takes colour codes
