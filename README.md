@@ -76,6 +76,18 @@ python3 -m whm send apollo kaspr            # shows exactly what would be sent; 
 python3 -m whm send apollo kaspr --confirm  # sends through Gmail and records them as sent
 ```
 
+Replies are collected with:
+
+```sh
+python3 -m whm inbox
+```
+
+It asks Gmail only for the threads `whm send` started and for mail from each company's own
+domains since the request was sent; your other mail is never listed or read. Replies and
+their attachments go to `private/responses/<company>/`. Acknowledgements and deadline
+extensions are recorded automatically; for anything else (data received, no data, ID
+requested) it suggests the `whm mark` command to run after reading the reply.
+
 Without Gmail, send it yourself from the e-mail address in your profile (or paste it into
 the company's web form) and record it with `python3 -m whm mark <company> sent`.
 

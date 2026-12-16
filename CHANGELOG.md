@@ -4,6 +4,10 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
 
 ## Unreleased
 
+- `whm inbox` collects the companies' replies (with attachments) into private/responses/:
+  only the threads `whm send` started and mail from each company's own domains. It marks
+  acknowledgements and extensions itself and suggests every other status. Registry entries
+  can list extra `reply_domains`.
 - Registry: first replies from Apollo and Kaspr (automatic acknowledgements; their forms are optional).
 - `whm send <companies> --confirm` sends drafted letters through Gmail, records them as
   sent and keeps each e-mail's thread for finding replies; without `--confirm` it only
