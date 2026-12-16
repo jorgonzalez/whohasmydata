@@ -124,6 +124,28 @@ python3 -m whm mark lusha id_requested --note "asks for a passport copy"
 Companies must answer within one month of receiving a request (Art. 12(3) GDPR), or
 within three months if they tell you they need longer (`extended`).
 
+## Optional: a local language model
+
+The tool works without any language model. If you run [Ollama](https://ollama.com) on your
+computer, it can help with two things, and only suggests:
+
+- `whm inbox` asks it about replies the phrase rules cannot place, and prints its
+  suggestion (never applied: you read the reply and run `whm mark`).
+- `whm summarize <company>` summarises the company's latest answer and its plain-text
+  attachments (CSV, JSON, TXT…; not PDF) into `summary.txt` next to them: the data held,
+  sources, recipients, and which questions were not answered.
+
+To switch it on:
+
+```sh
+cp examples/llm.example.json private/llm.json   # set "enabled": true and your model (ollama list)
+python3 -m whm llm check
+```
+
+Only servers on this computer (127.0.0.1, localhost) are accepted, so the replies, which
+contain your personal data, never leave it. A model of about 14B parameters
+(e.g. qwen3:14b) is enough; `"think": false` keeps it fast.
+
 ## Gmail connection
 
 Once per Gmail account, about 10 minutes, in the [Google Cloud console](https://console.cloud.google.com):
