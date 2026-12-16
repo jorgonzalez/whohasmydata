@@ -510,6 +510,279 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 
 **Notes:** Dealfront renamed itself Leadfeeder in 2026 (dealfront.com redirects there); the company is still Dealfront Group GmbH. Its Privacy Center sends data subject requests to privacy@leadfeeder.com; Data Protection Officer: dpo@leadfeeder.com. Supervised by the Baden-Württemberg data protection authority.
 
+**Experience:**
+
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 2
+- :
+-  
+- a
+-  
+- G
+- e
+- r
+- m
+- a
+- n
+-  
+- a
+- c
+- c
+- e
+- s
+- s
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+-  
+- t
+- o
+-  
+- p
+- r
+- i
+- v
+- a
+- c
+- y
+- @
+- l
+- e
+- a
+- d
+- f
+- e
+- e
+- d
+- e
+- r
+- .
+- c
+- o
+- m
+-  
+- g
+- o
+- t
+-  
+- a
+- n
+-  
+- a
+- u
+- t
+- o
+- m
+- a
+- t
+- i
+- c
+-  
+- b
+- i
+- l
+- i
+- n
+- g
+- u
+- a
+- l
+-  
+- r
+- e
+- p
+- l
+- y
+-  
+- f
+- r
+- o
+- m
+-  
+- s
+- u
+- p
+- p
+- o
+- r
+- t
+- @
+- l
+- e
+- a
+- d
+- f
+- e
+- e
+- d
+- e
+- r
+- .
+- c
+- o
+- m
+-  
+- w
+- i
+- t
+- h
+- i
+- n
+-  
+- a
+-  
+- m
+- i
+- n
+- u
+- t
+- e
+- :
+-  
+- G
+- D
+- P
+- R
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- u
+- s
+- u
+- a
+- l
+- l
+- y
+-  
+- p
+- r
+- o
+- c
+- e
+- s
+- s
+- e
+- d
+-  
+- w
+- i
+- t
+- h
+- i
+- n
+-  
+- o
+- n
+- e
+-  
+- m
+- o
+- n
+- t
+- h
+- ;
+-  
+- t
+- h
+- e
+- i
+- r
+-  
+- '
+- p
+- r
+- i
+- v
+- a
+- c
+- y
+-  
+- c
+- o
+- c
+- k
+- p
+- i
+- t
+- '
+-  
+- (
+- p
+- r
+- i
+- v
+- a
+- c
+- y
+- c
+- o
+- c
+- k
+- p
+- i
+- t
+- .
+- d
+- e
+- a
+- l
+- f
+- r
+- o
+- n
+- t
+- .
+- c
+- o
+- m
+- )
+-  
+- i
+- s
+-  
+- o
+- f
+- f
+- e
+- r
+- e
+- d
+-  
+- b
+- u
+- t
+-  
+- o
+- p
+- t
+- i
+- o
+- n
+- a
+- l
+- .
+
 **Sources:** <https://www.leadfeeder.com/privacy/privacy-center/>
 
 <a id="hubspot"></a>
@@ -791,6 +1064,180 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 
 **Notes:** Its privacy policy (Dec 2026) gives privacy@rocketreach.co for privacy requests and its data protection officer. EU representative: VeraSafe Ireland Ltd. (contact form only; article27@verasafe.com is no longer listed). The 'Remove Your Profile' form is for deletion only.
 
+**Experience:**
+
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 2
+- :
+-  
+- a
+- n
+-  
+- a
+- c
+- c
+- e
+- s
+- s
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+-  
+- t
+- o
+-  
+- p
+- r
+- i
+- v
+- a
+- c
+- y
+- @
+- r
+- o
+- c
+- k
+- e
+- t
+- r
+- e
+- a
+- c
+- h
+- .
+- c
+- o
+-  
+- g
+- o
+- t
+-  
+- a
+- n
+-  
+- a
+- u
+- t
+- o
+- m
+- a
+- t
+- i
+- c
+-  
+- r
+- e
+- p
+- l
+- y
+-  
+- w
+- i
+- t
+- h
+- i
+- n
+-  
+- a
+-  
+- m
+- i
+- n
+- u
+- t
+- e
+- :
+-  
+- p
+- r
+- i
+- v
+- a
+- c
+- y
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+- s
+-  
+- a
+- r
+- e
+-  
+- f
+- o
+- r
+- w
+- a
+- r
+- d
+- e
+- d
+-  
+- t
+- o
+-  
+- t
+- h
+- e
+-  
+- r
+- e
+- s
+- p
+- o
+- n
+- s
+- i
+- b
+- l
+- e
+-  
+- t
+- e
+- a
+- m
+- ,
+-  
+- a
+- n
+- s
+- w
+- e
+- r
+-  
+- w
+- i
+- t
+- h
+- i
+- n
+-  
+- 3
+- 0
+-  
+- d
+- a
+- y
+- s
+- .
+
 **Sources:** <https://rocketreach.co/privacy>
 
 <a id="seamless"></a>
@@ -803,9 +1250,394 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://preferences.seamless.ai/
 - **Letter language:** English
 
-**How to proceed:** E-mail privacy@seamlessleads.com, the controller's own address; the Privacy Request Center is optional.
+**How to proceed:** E-mail privacy@seamlessleads.com, the controller's own address. Its auto-reply asks for name, country/state, city, e-mail and phone (or its Privacy Request Center): reply in the same thread with what is missing from the letter, and state that the deadline runs from the first e-mail.
 
 **Notes:** Its privacy policy (Nov 2026) gives privacy@seamlessleads.com (Attention: Privacy Officer) and an optional Privacy Request Center. EU representative: IT Governance Europe Limited (eurep@itgovernance.eu; mention 'Seamless' in the message).
+
+**Experience:**
+
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 2
+- :
+-  
+- a
+- n
+-  
+- a
+- c
+- c
+- e
+- s
+- s
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+-  
+- t
+- o
+-  
+- p
+- r
+- i
+- v
+- a
+- c
+- y
+- @
+- s
+- e
+- a
+- m
+- l
+- e
+- s
+- s
+- l
+- e
+- a
+- d
+- s
+- .
+- c
+- o
+- m
+-  
+- g
+- o
+- t
+-  
+- a
+- n
+-  
+- a
+- u
+- t
+- o
+- m
+- a
+- t
+- i
+- c
+-  
+- r
+- e
+- p
+- l
+- y
+-  
+- s
+- a
+- y
+- i
+- n
+- g
+-  
+- S
+- e
+- a
+- m
+- l
+- e
+- s
+- s
+-  
+- d
+- o
+- e
+- s
+-  
+- n
+- o
+- t
+-  
+- a
+- n
+- s
+- w
+- e
+- r
+-  
+- a
+- c
+- c
+- e
+- s
+- s
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+- s
+-  
+- a
+- t
+-  
+- t
+- h
+- a
+- t
+-  
+- a
+- d
+- d
+- r
+- e
+- s
+- s
+-  
+- a
+- n
+- d
+-  
+- w
+- a
+- n
+- t
+- s
+-  
+- i
+- t
+- s
+-  
+- P
+- r
+- i
+- v
+- a
+- c
+- y
+-  
+- R
+- e
+- q
+- u
+- e
+- s
+- t
+-  
+- C
+- e
+- n
+- t
+- e
+- r
+- ,
+-  
+- o
+- r
+-  
+- a
+-  
+- r
+- e
+- p
+- l
+- y
+-  
+- w
+- i
+- t
+- h
+-  
+- f
+- u
+- l
+- l
+-  
+- n
+- a
+- m
+- e
+- ,
+-  
+- c
+- o
+- u
+- n
+- t
+- r
+- y
+-  
+- a
+- n
+- d
+-  
+- s
+- t
+- a
+- t
+- e
+- ,
+-  
+- c
+- i
+- t
+- y
+- ,
+-  
+- e
+- -
+- m
+- a
+- i
+- l
+-  
+- a
+- n
+- d
+-  
+- p
+- h
+- o
+- n
+- e
+- .
+-  
+- U
+- n
+- d
+- e
+- r
+-  
+- t
+- h
+- e
+-  
+- G
+- D
+- P
+- R
+-  
+- a
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+-  
+- s
+- e
+- n
+- t
+-  
+- t
+- o
+-  
+- t
+- h
+- e
+-  
+- p
+- r
+- i
+- v
+- a
+- c
+- y
+-  
+- a
+- d
+- d
+- r
+- e
+- s
+- s
+-  
+- i
+- n
+-  
+- i
+- t
+- s
+-  
+- o
+- w
+- n
+-  
+- p
+- o
+- l
+- i
+- c
+- y
+-  
+- i
+- s
+-  
+- v
+- a
+- l
+- i
+- d
+- ;
+-  
+- a
+- n
+- s
+- w
+- e
+- r
+- i
+- n
+- g
+-  
+- i
+- n
+-  
+- t
+- h
+- e
+-  
+- s
+- a
+- m
+- e
+-  
+- t
+- h
+- r
+- e
+- a
+- d
+-  
+- a
+- v
+- o
+- i
+- d
+- s
+-  
+- a
+-  
+- n
+- e
+- w
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+- .
 
 **Sources:** <https://www.seamless.ai/privacy-policy>
 
