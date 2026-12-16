@@ -126,6 +126,26 @@ def cmd_send(args) -> int:
     return 0
 
 
+def cmd_inbox(args) -> int:
+    """Collect replies to open requests: only the request threads and mail from the companies' domains."""
+    from . import gmail, inbox
+    t = tracker.Tracker()
+    try:
+        replies = inbox.collect(t, gmail.access_token(), date.today())
+    finally:
+        t.close()
+    if not replies:
+        print("No new replies.")
+    for r in replies:
+        files = f", attachments: {', '.join(r.attachments)}" if r.attachments else ""
+        action = f"marked {r.marked}" if r.marked else (
+            f"request already {r.current}" if r.category == r.current else
+            "nothing to do" if r.category == "other" else f"looks like '{r.category}': read it, then `whm mark {r.broker_id} {r.category}`"
+            if r.category in tracker.STATUSES else f"looks like '{r.category}': read it and decide")
+        print(f"{r.received}  {r.broker_id:<12} {r.subject[:60]}\n    saved in {r.folder.relative_to(letters.ROOT) if r.folder.is_relative_to(letters.ROOT) else r.folder}{files}\n    {action}")
+    return 0
+
+
 def cmd_gmail(args) -> int:
     from . import gmail
     if args.action == "connect":
@@ -171,6 +191,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--kind", choices=tracker.KINDS, default="access")
     p.add_argument("--confirm", action="store_true", help="really send; without it nothing is sent")
     p.set_defaults(func=cmd_send)
+
+    p = sub.add_parser("inbox", help="collect the companies' replies from Gmail (only their threads and domains)")
+    p.set_defaults(func=cmd_inbox)
 
     p = sub.add_parser("gmail", help="connect to Gmail (once) or check the connection")
     p.add_argument("action", choices=["connect", "check"])
