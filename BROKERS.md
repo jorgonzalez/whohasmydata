@@ -10,15 +10,15 @@ live privacy page before sending**: the *Contact from* column says where each ad
 |---|---|---|---|
 | 1 | [Lusha](#lusha) | privacy@lusha.com | datarequests.org (verified) |
 | 1 | [Pipecorn](#pipecorn) | contact@pipecorn.com · [web form](https://forms.gle/1SygJvUpHmL8LRu17) | company page |
-| 2 | [Apollo.io](#apollo) | privacy@apollo.io · [web form](https://www.apollo.io/privacy-center) | datarequests.org (verified) |
+| 2 | [Apollo.io](#apollo) | privacy@apollo.io · [web form](https://www.apollo.io/privacy-center) | company page |
 | 2 | [Cognism](#cognism) | privacy@cognism.com | company page |
 | 2 | [Dealfront (Leadfeeder, Echobot)](#dealfront) | privacy@dealfront.com | datarequests.org (verified) |
 | 2 | [HubSpot (Clearbit / Breeze Intelligence)](#hubspot) | privacy@hubspot.com · [web form](https://preferences.hubspot.com/privacy) | company page |
-| 2 | [Kaspr](#kaspr) | privacy@kaspr.io | datarequests.org (tested) |
+| 2 | [Kaspr](#kaspr) | privacy@kaspr.io | company page |
 | 2 | [People Data Labs](#peopledatalabs) | privacy@peopledatalabs.com · [web form](https://privacy.peopledatalabs.com) | California data broker registry |
 | 2 | [RocketReach](#rocketreach) | article27@verasafe.com | datarequests.org (verified) |
 | 2 | [Seamless.AI](#seamless) | eurep@itgovernance.eu | datarequests.org (verified) |
-| 2 | [ZoomInfo](#zoominfo) | privacy@zoominfo.com · [web form](https://www.zoominfo.com/trust-center/your-privacy) | datarequests.org (verified) |
+| 2 | [ZoomInfo](#zoominfo) | [web form](https://www.zoominfo.com/trust-center/privacy-request) | company page (web form only since Dec 2026) |
 | 3 | [Adapt.io](#adapt) | support@adapt.io · [web form](https://www.adapt.io/check-my-email) | company page (policy from 2019) |
 | 3 | [ContactOut](#contactout) | support@contactout.com | datarequests.org (verified) |
 | 3 | [Datagma](#datagma) | gdpr@datagma.com · [web form](https://tally.so/r/2EZ84A) | company page |
@@ -80,7 +80,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="apollo"></a>
 ## Apollo.io
 
-- **Legal entity:** Apollo.io
+- **Legal entity:** ZenLeads, Inc. d/b/a Apollo.io
 - **Country:** US
 - **Address:** 440 N Barranca Ave #4750, Covina CA 91723-1722, USA
 - **Privacy e-mail:** privacy@apollo.io
@@ -89,9 +89,9 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 
 **How to proceed:** Email privacy@apollo.io or use the Privacy Center. Deleted profiles stay on a suppression list.
 
-**Notes:** Keeps deleted profiles on a suppression list.
+**Notes:** Keeps deleted profiles on a suppression list. EEA representative: Lionheart Squared (apollo@lionheartsquared.eu). Data Protection Officer for the EEA and UK: HelloDPO (dpo@apollo.io).
 
-**Sources:** <https://www.apollo.io/privacy-policy>, <https://www.datarequests.org/company/apollo-io/>
+**Sources:** <https://www.apollo.io/privacy-policy>
 
 <a id="cognism"></a>
 ## Cognism
@@ -142,16 +142,16 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="kaspr"></a>
 ## Kaspr
 
-- **Legal entity:** KASPR SAS
+- **Legal entity:** KASPR SAS (RCS Paris 843 898 396)
 - **Country:** FR
-- **Address:** 38 Rue Dunois, 75013 Paris, France
+- **Address:** 8 rue Dunois, 75013 Paris, France
 - **Privacy e-mail:** privacy@kaspr.io
 - **Letter language:** English
 - **Part of:** cognism
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whm draft kaspr`), from the address the company is likely to know you by.
 
-**Sources:** <https://www.datarequests.org/company/kaspr/>
+**Sources:** <https://www.kaspr.io/privacy-policy>
 
 <a id="peopledatalabs"></a>
 ## People Data Labs
@@ -200,18 +200,17 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="zoominfo"></a>
 ## ZoomInfo
 
-- **Legal entity:** Zoom Information, Inc.
-- **Country:** US
-- **Address:** 330 W Columbia Way, Floor 8, Vancouver WA 98660, USA
-- **Privacy e-mail:** privacy@zoominfo.com
-- **Web form:** https://www.zoominfo.com/trust-center/your-privacy
+- **Legal entity:** ZoomInfo Ireland Limited (controller for the EEA, UK and Switzerland)
+- **Country:** IE
+- **Address:** 70 Sir John Rogerson's Quay, Grand Canal Dock, Dublin 2, D02 R296, Ireland
+- **Web form:** https://www.zoominfo.com/trust-center/privacy-request
 - **Letter language:** English
 
-**How to proceed:** Email privacy@zoominfo.com, or use the Privacy Center (ZoomInfo calls it the fastest route). Ask it to cover Datanyze too.
+**How to proceed:** Use the privacy web form (the only route the current EEA policy names), paste the access letter, keep a screenshot. privacy@zoominfo.com may still be read but is no longer published.
 
-**Notes:** Also owns Datanyze: ask them to cover Datanyze in the same answer.
+**Notes:** Also owns Datanyze: ask them to cover Datanyze in the same answer. The EEA/UK/CH privacy policy effective 1 December 2026 sends all rights requests, and contact with its Data Protection Officer, to the privacy web form; it no longer names privacy@zoominfo.com (older notices did).
 
-**Sources:** <https://www.datarequests.org/company/zoominfo/>
+**Sources:** <https://www.zoominfo.com/legal/privacy-policy>
 
 <a id="adapt"></a>
 ## Adapt.io
