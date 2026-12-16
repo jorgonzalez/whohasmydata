@@ -1,48 +1,48 @@
 # Changelog
 
-Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`).
+Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`). Every pull
+request that changes behaviour bumps it and adds its line under that version: a fix raises
+the patch number, a new feature the minor number. Each release is tagged `vX.Y.Z` on GitHub.
 
-## Unreleased
+## 0.1.0 (2026-12-16)
 
-- Erasure letter in English and German (`whm draft <company> --kind erasure`): erasure,
-  objection to direct marketing, people with the same name left alone, minimal
-  suppression list, recipients informed and named.
-- Weekly check (`scripts/check_addresses.py`, workflow `check-addresses`) that every privacy
-  e-mail domain in the registry still exists and accepts mail.
-- `whm inbox` sorts replies on the company's own words: quoted text and lines from our letter
-  are ignored, "no need to use our form" is not a demand, "use our form" counts only when
-  e-mail is refused, and the company's ticket number is shown.
-- `whm inbox` collects the companies' replies (with attachments) into private/responses/:
-  only the threads `whm send` started and mail from each company's own domains. It marks
-  acknowledgements and extensions itself and suggests every other status. Registry entries
-  can list extra `reply_domains`.
-- Registry: first replies from Apollo and Kaspr (automatic acknowledgements; their forms are optional).
-- `whm send <companies> --confirm` sends drafted letters through Gmail, records them as
-  sent and keeps each e-mail's thread for finding replies; without `--confirm` it only
-  shows what it would send.
-- Registry: privacy contacts for Truecaller (DPO), Pipecorn (company behind it and its only
-  e-mail), Sync.ME, Lead411 and Adapt.io; contacts that only third-party guides gave are now
-  checked on the companies' own pages (Wiza's DPO address differs from what guides say).
-- ZoomInfo: its EEA privacy policy (December 2026) only names a web form, so the registry
-  no longer lists privacy@zoominfo.com. Apollo's EEA representative and DPO, Kaspr's address.
-- Personal data guard: `private/` and secret files are git-ignored, and a pre-commit
-  hook plus a CI check block any commit that contains them or a value from your profile.
-- Sample profile in `examples/profile.example.json`.
-- Registry of 26 contact-data companies and their privacy contacts, listed with
-  `python3 -m whm brokers`.
-- Request tracker in `private/requests.sqlite`: `whm status` shows every request with
-  its one-month deadline and flags overdue ones; `whm mark` records each new status.
+First release: GDPR requests to B2B contact-data companies, sent and followed up from
+your own Gmail, with personal data kept out of the repository.
+
+### Letters and sending
 - `whm draft <company>` writes an Art. 15 access request (English or German) from your
-  profile into `private/outbox/`: it asks for a copy of the data, its source and who
-  received it, and asks the company not to delete anything before answering.
-- `whm draft` refuses a profile with invalid JSON or with sample values left in any
-  field that would go into a letter, and says which fields.
-- `whm draft` can be run again while a letter is still unsent, to rewrite it after
-  editing the profile. Letters skip name variants that repeat your full name.
-- Optional `title` in the profile (Mr, Ms, Dr…), shown before your name in letters;
-  German letters use Herr/Frau.
-- Access letters also ask when each item was first obtained and when it was updated.
-- BROKERS.md: readable list of all companies with contacts, how to proceed with each and
-  what happened when requests were sent, generated from the registry.
-- `whm gmail connect` / `whm gmail check`: connect to Gmail through the Gmail API (send and
-  read only), standard library only; the token is kept in `private/`.
+  profile into `private/outbox/`: a copy of the data, the source and date of each item, the
+  customers who received it, and a request not to delete anything before answering.
+- `whm draft <company> --kind erasure` writes an erasure request: erasure (Art. 17),
+  objection to direct marketing (Art. 21(2)), people with the same name left alone, a
+  minimal suppression list, and every recipient informed and named (Art. 19).
+- `whm send <companies> --confirm` sends drafted letters through Gmail and records them as
+  sent; without `--confirm` it only shows what it would send.
+- `whm draft` can be run again while a letter is unsent; it refuses a profile with invalid
+  JSON or with sample values left in it. Optional `title` (Mr, Ms, Dr…; Herr/Frau in German).
+- Letters to companies outside the EEA explain why the GDPR applies to them (Art. 3(2)).
+
+### Replies
+- `whm inbox` collects the companies' replies and attachments into `private/responses/`.
+  It reads only the threads `whm send` started and mail from each company's own domains;
+  no other mail is listed or read.
+- Replies are sorted on the company's own words (quoted text and our letter are ignored):
+  acknowledgements and deadline extensions are recorded automatically, anything else
+  (data received, no data, ID requested, "use our form") is suggested; ticket numbers are shown.
+
+### Tracking
+- Request tracker in `private/requests.sqlite`: `whm status` shows every request with its
+  one-month deadline and flags overdue ones; `whm mark` records each new status.
+
+### Companies
+- Registry of 26 contact-data companies (`brokers/registry.json`), with privacy contacts
+  checked on each company's own pages, legal entities, how to proceed and what happened
+  when requests were sent. `whm brokers` lists them; `BROKERS.md` is generated from it.
+- Weekly check that every privacy e-mail domain still exists and accepts mail.
+
+### Privacy safeguards
+- `private/` and secret files are git-ignored; a pre-commit hook and a CI check block any
+  commit that contains them or a value from your profile.
+- `whm gmail connect` / `check`: Gmail API access (send and read only) with the standard
+  library; the token stays in `private/`.
+- Sample profile in `examples/profile.example.json`.
