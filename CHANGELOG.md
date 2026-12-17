@@ -1,8 +1,13 @@
 # Changelog
 
-Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`). Every pull
+Versions are `major.minor.patch`, set in `whmd/__init__.py` (`__version__`). Every pull
 request that changes behaviour bumps it and adds its line under that version: a fix raises
 the patch number, a new feature the minor number. Each release is tagged `vX.Y.Z` on GitHub.
+
+## 0.4.0 (2026-12-17)
+
+- Renamed the command and package from `whm` to `whmd` (who has my data), matching the
+  project's name: run `python3 -m whmd …`. Entries below use the old name.
 
 ## 0.3.0 (2026-12-16)
 

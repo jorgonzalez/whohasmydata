@@ -24,7 +24,7 @@ class BlockedPathTest(unittest.TestCase):
     def test_normal_files_pass(self):
         self.assertFalse(guard.is_blocked("brokers/registry.json"))
         self.assertFalse(guard.is_blocked("examples/profile.example.json"))
-        self.assertFalse(guard.is_blocked("whm/tracker.py"))
+        self.assertFalse(guard.is_blocked("whmd/tracker.py"))
 
 
 class LeakTest(unittest.TestCase):

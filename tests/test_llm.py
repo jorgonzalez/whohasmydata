@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 from unittest import mock
 
-from whm import inbox, llm, registry, tracker
+from whmd import inbox, llm, registry, tracker
 
 CFG = {"enabled": True, "url": "http://127.0.0.1:11434", "model": "m", "think": False}
 

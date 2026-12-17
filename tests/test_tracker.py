@@ -3,8 +3,8 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from whm import tracker
-from whm.tracker import Tracker, add_months
+from whmd import tracker
+from whmd.tracker import Tracker, add_months
 
 
 class AddMonthsTest(unittest.TestCase):
