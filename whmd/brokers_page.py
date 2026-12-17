@@ -10,7 +10,7 @@ PAGE = registry.ROOT / "BROKERS.md"
 PRIORITY = {1: "confirmed to hold and sell private contact data", 2: "large databases and original sources",
             3: "smaller contact finders", 4: "caller-ID apps"}
 
-DEFAULT_HOW_TO = ("Send the access request by e-mail (`python3 -m whm draft {id}`), from the address "
+DEFAULT_HOW_TO = ("Send the access request by e-mail (`python3 -m whmd draft {id}`), from the address "
                   "the company is likely to know you by.")
 
 
@@ -28,7 +28,7 @@ def render(brokers: list[registry.Broker] | None = None) -> str:
     out = [
         "# Contact-data companies and how to reach them",
         "",
-        "<!-- Generated from brokers/registry.json by `python3 -m whm brokers --markdown > BROKERS.md`."
+        "<!-- Generated from brokers/registry.json by `python3 -m whmd brokers --markdown > BROKERS.md`."
         " Edit the registry, not this file. -->",
         "",
         "Companies that collect and sell B2B contact data (names, work and private e-mails, mobile numbers),",

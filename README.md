@@ -50,12 +50,12 @@ proceed and what happened when requests were sent. The same list on the command 
 original sources, 3 = smaller contact finders, 4 = caller-ID apps):
 
 ```sh
-python3 -m whm brokers
-python3 -m whm brokers --priority 2
+python3 -m whmd brokers
+python3 -m whmd brokers --priority 2
 ```
 
 The list is in `brokers/registry.json`; BROKERS.md is generated from it
-(`python3 -m whm brokers --markdown > BROKERS.md`, a test fails if it is out of date). Each entry says where its contact details come
+(`python3 -m whmd brokers --markdown > BROKERS.md`, a test fails if it is out of date). Each entry says where its contact details come
 from (`contact_confidence`); check the company's live privacy page before sending.
 Contacts marked "datarequests.org" come from the open
 [Datenanfragen.de company database](https://github.com/datenanfragen/data) (CC0).
@@ -66,7 +66,7 @@ it got each item, and which customers received it. The letter goes to
 address or web form to send it through on top:
 
 ```sh
-python3 -m whm draft lusha
+python3 -m whmd draft lusha
 ```
 
 Once you have the company's answer and decide its data should go, write an erasure
@@ -75,34 +75,34 @@ no reason), asks them not to touch people with the same name, to keep only the m
 on a suppression list, and to tell every recipient and name them to you (Art. 19 GDPR):
 
 ```sh
-python3 -m whm draft lusha --kind erasure
+python3 -m whmd draft lusha --kind erasure
 ```
 
-Read it, then send it (`whm send` takes the same `--kind`). With Gmail connected (see [Gmail connection](#gmail-connection)):
+Read it, then send it (`whmd send` takes the same `--kind`). With Gmail connected (see [Gmail connection](#gmail-connection)):
 
 ```sh
-python3 -m whm send apollo kaspr            # shows exactly what would be sent; sends nothing
-python3 -m whm send apollo kaspr --confirm  # sends through Gmail and records them as sent
+python3 -m whmd send apollo kaspr            # shows exactly what would be sent; sends nothing
+python3 -m whmd send apollo kaspr --confirm  # sends through Gmail and records them as sent
 ```
 
 Replies are collected with:
 
 ```sh
-python3 -m whm inbox
+python3 -m whmd inbox
 ```
 
-It asks Gmail only for the threads `whm send` started and for mail from each company's own
+It asks Gmail only for the threads `whmd send` started and for mail from each company's own
 domains since the request was sent; your other mail is never listed or read. Replies and
 their attachments go to `private/responses/<company>/`. Acknowledgements and deadline
 extensions are recorded automatically; for anything else (data received, no data, ID
-requested) it suggests the `whm mark` command to run after reading the reply.
+requested) it suggests the `whmd mark` command to run after reading the reply.
 
 To answer a company (for example when it asks for more details, or as a reminder when
 it has not answered), write the text into a file in `private/outbox/` and:
 
 ```sh
-python3 -m whm reply seamless private/outbox/seamless-reply.txt            # shows it; sends nothing
-python3 -m whm reply seamless private/outbox/seamless-reply.txt --confirm  # sends it in the same thread
+python3 -m whmd reply seamless private/outbox/seamless-reply.txt            # shows it; sends nothing
+python3 -m whmd reply seamless private/outbox/seamless-reply.txt --confirm  # sends it in the same thread
 ```
 
 The reply goes to the company's latest message in the request's thread, or to the address
@@ -110,15 +110,15 @@ the letter went to if the company has not answered. It refuses any recipient out
 company's own domains.
 
 Without Gmail, send it yourself from the e-mail address in your profile (or paste it into
-the company's web form) and record it with `python3 -m whm mark <company> sent`.
+the company's web form) and record it with `python3 -m whmd mark <company> sent`.
 
 Track requests (stored in `private/requests.sqlite`):
 
 ```sh
-python3 -m whm status              # every request, its deadline, OVERDUE flags
-python3 -m whm status --history    # plus each status change
-python3 -m whm mark lusha sent     # record a new status (see `python3 -m whm mark -h`)
-python3 -m whm mark lusha id_requested --note "asks for a passport copy"
+python3 -m whmd status              # every request, its deadline, OVERDUE flags
+python3 -m whmd status --history    # plus each status change
+python3 -m whmd mark lusha sent     # record a new status (see `python3 -m whmd mark -h`)
+python3 -m whmd mark lusha id_requested --note "asks for a passport copy"
 ```
 
 Companies must answer within one month of receiving a request (Art. 12(3) GDPR), or
@@ -129,9 +129,9 @@ within three months if they tell you they need longer (`extended`).
 The tool works without any language model. If you run [Ollama](https://ollama.com) on your
 computer, it can help with two things, and only suggests:
 
-- `whm inbox` asks it about replies the phrase rules cannot place, and prints its
-  suggestion (never applied: you read the reply and run `whm mark`).
-- `whm summarize <company>` summarises the company's latest answer and its plain-text
+- `whmd inbox` asks it about replies the phrase rules cannot place, and prints its
+  suggestion (never applied: you read the reply and run `whmd mark`).
+- `whmd summarize <company>` summarises the company's latest answer and its plain-text
   attachments (CSV, JSON, TXT…; not PDF) into `summary.txt` next to them: the data held,
   sources, recipients, and which questions were not answered.
 
@@ -139,7 +139,7 @@ To switch it on:
 
 ```sh
 cp examples/llm.example.json private/llm.json   # set "enabled": true and your model (ollama list)
-python3 -m whm llm check
+python3 -m whmd llm check
 ```
 
 Only servers on this computer (127.0.0.1, localhost) are accepted, so the replies, which
@@ -162,8 +162,8 @@ Once per Gmail account, about 10 minutes, in the [Google Cloud console](https://
 5. Connect, approve in the browser ("Google hasn't verified this app" → Advanced → continue,
    it is your own app):
    ```sh
-   python3 -m whm gmail connect
-   python3 -m whm gmail check     # shows the account and the addresses it can send from
+   python3 -m whmd gmail connect
+   python3 -m whmd gmail check     # shows the account and the addresses it can send from
    ```
 
 The agent asks only to **send** and **read** e-mail. The token is stored in

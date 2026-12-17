@@ -1,4 +1,4 @@
-"""Answer a company inside the Gmail thread of a request (`whm reply`).
+"""Answer a company inside the Gmail thread of a request (`whmd reply`).
 
 The reply goes to the company's latest message in the request's thread, or, if it has
 not answered yet, to the address our letter went to (a reminder). The recipient must be
@@ -33,7 +33,7 @@ def _headers(api_get, token, gid):
 def target(t, req, broker: registry.Broker, token: str, api_get=gmail.api_get) -> Target:
     thread_id, our_id = t.gmail_ids(req.id)
     if not thread_id:
-        raise ValueError(f"{broker.id}: this request has no Gmail thread (it was not sent with `whm send`); "
+        raise ValueError(f"{broker.id}: this request has no Gmail thread (it was not sent with `whmd send`); "
                          "answer from your mail program instead")
     theirs = t.db.execute("SELECT gmail_id, received FROM messages WHERE request_id = ? ORDER BY received DESC, "
                           "rowid DESC LIMIT 1", (req.id,)).fetchone()
