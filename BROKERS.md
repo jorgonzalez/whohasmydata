@@ -1,6 +1,6 @@
 # Contact-data companies and how to reach them
 
-<!-- Generated from brokers/registry.json by `python3 -m whm brokers --markdown > BROKERS.md`. Edit the registry, not this file. -->
+<!-- Generated from brokers/registry.json by `python3 -m whmd brokers --markdown > BROKERS.md`. Edit the registry, not this file. -->
 
 Companies that collect and sell B2B contact data (names, work and private e-mails, mobile numbers),
 how to send them a GDPR request, and what happened when someone did. **Always check the company's
@@ -506,7 +506,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Privacy e-mail:** privacy@leadfeeder.com
 - **Letter language:** German
 
-**How to proceed:** German company: write in German (whm draft does this).
+**How to proceed:** German company: write in German (whmd draft does this).
 
 **Notes:** Dealfront renamed itself Leadfeeder in 2026 (dealfront.com redirects there); the company is still Dealfront Group GmbH. Its Privacy Center sends data subject requests to privacy@leadfeeder.com; Data Protection Officer: dpo@leadfeeder.com. Supervised by the Baden-Württemberg data protection authority.
 
@@ -794,7 +794,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://preferences.hubspot.com/privacy
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft hubspot`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft hubspot`), from the address the company is likely to know you by.
 
 **Notes:** Clearbit's database is now HubSpot's enrichment product (Breeze Intelligence); supplier to Pipecorn. Its privacy policy names privacy@hubspot.com; the Data Protection Officer is reached through the web form, by post at HubSpot, Inc., Two Canal Park, Cambridge, MA 02141, USA.
 
@@ -810,7 +810,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Letter language:** English
 - **Part of:** cognism
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft kaspr`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft kaspr`), from the address the company is likely to know you by.
 
 **Experience:**
 
@@ -1044,7 +1044,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://privacy.peopledatalabs.com
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft peopledatalabs`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft peopledatalabs`), from the address the company is likely to know you by.
 
 **Notes:** Sells data in bulk to other tools, so often the original source. Its privacy policy (Nov 2026) names a Data Protection Officer for the exercise of EU/UK rights (dpo@peopledatalabs.com); privacy@peopledatalabs.com is its general privacy address. EU representative: Bird & Bird GDPR Representative Services SRL, Brussels (EUrepresentative.peopledatalabs@twobirds.com).
 
@@ -1854,7 +1854,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://www.adapt.io/check-my-email
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft adapt`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft adapt`), from the address the company is likely to know you by.
 
 **Notes:** Brand of SLI Technologies Inc.; no address, country, DPO or EU representative published. adapt.com is a different company. The web form only checks whether your e-mail is in the directory.
 
@@ -1869,7 +1869,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Privacy e-mail:** support@contactout.com
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft contactout`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft contactout`), from the address the company is likely to know you by.
 
 **Notes:** Supplier to Pipecorn. Its policy for people in its database gives support@contactout.com for all rights requests and promises an answer within one month; no DPO or EU representative.
 
@@ -1884,7 +1884,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://tally.so/r/2EZ84A
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft datagma`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft datagma`), from the address the company is likely to know you by.
 
 **Notes:** Supplier to Pipecorn. Says it is not a contact database and does not store data commercially; ask anyway where Pipecorn's copy came from.
 
@@ -1897,7 +1897,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Privacy e-mail:** data@dropcontact.io
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft dropcontact`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft dropcontact`), from the address the company is likely to know you by.
 
 **Notes:** Says it enriches on the fly and keeps no contact database; low priority.
 
@@ -1910,7 +1910,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://hunter.io/claim
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft hunter`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft hunter`), from the address the company is likely to know you by.
 
 **Notes:** Supplier to Pipecorn.
 
@@ -1926,7 +1926,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://www.lead411.com/your-privacy-choices/
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft lead411`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft lead411`), from the address the company is likely to know you by.
 
 **Notes:** Registered data broker (Texas). No DPO or EU representative. Its policy gives a second address for the controller (1300 Walnut Street, Suite 20, Boulder, CO 80302).
 
@@ -1938,7 +1938,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Privacy e-mail:** privacy@leadiq.com
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft leadiq`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft leadiq`), from the address the company is likely to know you by.
 
 **Notes:** GDPR FAQ also names support@leadiq.com and a Privacy Center.
 
@@ -1953,7 +1953,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://www.signalhire.com/opt-out
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft signalhire`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft signalhire`), from the address the company is likely to know you by.
 
 **Notes:** Polish company, so the GDPR applies directly. Its privacy policy uses support@signalhire.com for opt-out and for access, correction and deletion requests; privacy@signalhire.com is not published.
 
@@ -1968,7 +1968,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Privacy e-mail:** support@skrapp.io
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft skrapp`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft skrapp`), from the address the company is likely to know you by.
 
 **Notes:** support@skrapp.io is the only contact its data policy gives; no DPO.
 
@@ -1980,7 +1980,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Privacy e-mail:** snovio_dpo@snov.io
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft snov`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft snov`), from the address the company is likely to know you by.
 
 **Notes:** Also help@snov.io.
 
@@ -1993,7 +1993,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://swordfish.ai/Optout
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft swordfish`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft swordfish`), from the address the company is likely to know you by.
 
 **Sources:** <https://oag.ca.gov/data-broker/registration/188482>
 
@@ -2007,7 +2007,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://www.uplead.com/delete-my-information/
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft uplead`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft uplead`), from the address the company is likely to know you by.
 
 **Notes:** Its privacy policy names privacy@uplead.com for people whose data is in a Business Profile, and EDPO as EU/UK representative.
 
@@ -2023,7 +2023,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 - **Web form:** https://wiza.co/optout-contact-info
 - **Letter language:** English
 
-**How to proceed:** Send the access request by e-mail (`python3 -m whm draft wiza`), from the address the company is likely to know you by.
+**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft wiza`), from the address the company is likely to know you by.
 
 **Notes:** Supplier to Pipecorn. Its privacy policy names optout@wiza.com as the Data Protection Officer's e-mail (not privacy@wiza.co, as some guides say).
 

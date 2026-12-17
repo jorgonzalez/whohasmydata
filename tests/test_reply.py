@@ -5,7 +5,7 @@ from datetime import date
 from email import policy
 from pathlib import Path
 
-from whm import gmail, registry, reply, tracker
+from whmd import gmail, registry, reply, tracker
 
 ACME = registry.Broker(id="acme", name="Acme", priority=1, privacy_email="privacy@acme.example")
 

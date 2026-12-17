@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 from unittest import mock
 
-from whm import gmail, letters, tracker
+from whmd import gmail, letters, tracker
 
 
 class ReflowTest(unittest.TestCase):

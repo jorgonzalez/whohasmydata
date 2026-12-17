@@ -1,6 +1,6 @@
 """Collect the companies' replies from Gmail, and nothing else.
 
-Scope: Gmail is asked only for (1) the threads `whm send` started, which hold just our
+Scope: Gmail is asked only for (1) the threads `whmd send` started, which hold just our
 letter and the company's answers, and (2) messages *from the company's own domains*
 received since the request was sent. The inbox is never listed without such a sender
 filter, and every message's From header is checked again before its content is fetched.
@@ -223,7 +223,7 @@ def collect(t: tracker.Tracker, token: str, today: date, api_get=gmail.api_get,
         allowed_from = AUTO.get(r.category)
         current = t.latest(r.broker_id, _kind_of(t, r))
         if allowed_from and current and current.status in allowed_from:
-            current = t.mark(r.broker_id, r.category, r.received, kind=current.kind, note=f"whm inbox: {r.subject[:80]}")
+            current = t.mark(r.broker_id, r.category, r.received, kind=current.kind, note=f"whmd inbox: {r.subject[:80]}")
             r.marked = r.category
         r.current = current.status if current else None
     return new

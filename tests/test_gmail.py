@@ -7,7 +7,7 @@ import urllib.parse
 from pathlib import Path
 from unittest import mock
 
-from whm import gmail
+from whmd import gmail
 
 CLIENT = {"installed": {"client_id": "abc.apps.googleusercontent.com", "client_secret": "s3cret",
                         "token_uri": "https://oauth2.googleapis.com/token", "redirect_uris": ["http://localhost"]}}
