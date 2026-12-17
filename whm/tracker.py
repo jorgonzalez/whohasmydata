@@ -91,8 +91,10 @@ class Tracker:
         self.db.execute("""CREATE TABLE IF NOT EXISTS messages (
             gmail_id TEXT PRIMARY KEY, request_id INTEGER REFERENCES requests(id), received TEXT,
             sender TEXT, subject TEXT, category TEXT, saved_in TEXT, their_ref TEXT)""")
-        if "their_ref" not in {row[1] for row in self.db.execute("PRAGMA table_info(messages)")}:
-            self.db.execute("ALTER TABLE messages ADD COLUMN their_ref TEXT")
+        have_m = {row[1] for row in self.db.execute("PRAGMA table_info(messages)")}
+        for column in ("their_ref", "llm_suggestion"):
+            if column not in have_m:
+                self.db.execute(f"ALTER TABLE messages ADD COLUMN {column} TEXT")
         for column in ("gmail_thread_id", "gmail_message_id"):
             if column not in have:
                 self.db.execute(f"ALTER TABLE requests ADD COLUMN {column} TEXT")

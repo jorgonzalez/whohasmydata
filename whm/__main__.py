@@ -164,10 +164,11 @@ def cmd_reply(args) -> int:
 
 def cmd_inbox(args) -> int:
     """Collect replies to open requests: only the request threads and mail from the companies' domains."""
-    from . import gmail, inbox
+    from . import gmail, inbox, llm
+    cfg = None if args.no_llm else llm.load()
     t = tracker.Tracker()
     try:
-        replies = inbox.collect(t, gmail.access_token(), date.today())
+        replies = inbox.collect(t, gmail.access_token(), date.today(), llm_cfg=cfg)
     finally:
         t.close()
     if not replies:
@@ -179,7 +180,48 @@ def cmd_inbox(args) -> int:
             f"request already {r.current}" if r.category == r.current else
             "nothing to do" if r.category == "other" else f"looks like '{r.category}': read it, then `whm mark {r.broker_id} {r.category}`"
             if r.category in tracker.STATUSES else f"looks like '{r.category}': read it and decide")
+        if r.llm:
+            action += f"\n    local model suggests: {r.llm} (not applied; read the reply to decide)"
         print(f"{r.received}  {r.broker_id:<12} {r.subject[:60]}\n    saved in {r.folder.relative_to(letters.ROOT) if r.folder.is_relative_to(letters.ROOT) else r.folder}{files}\n    {action}")
+    return 0
+
+
+def cmd_summarize(args) -> int:
+    """Summarise a company's latest answer (and readable attachments) with the local model."""
+    from . import inbox, llm
+    cfg = llm.load()
+    if cfg is None:
+        raise ValueError("the local model is off: copy examples/llm.example.json to private/llm.json and set "
+                         "\"enabled\": true")
+    broker = registry.get(args.broker)
+    folders = sorted(p for p in (inbox.RESPONSES / broker.id).glob("*") if p.is_dir()) \
+        if (inbox.RESPONSES / broker.id).exists() else []
+    if args.folder:
+        folders = [p for p in folders if p.name == args.folder]
+    if not folders:
+        raise ValueError(f"{broker.id}: no saved answer in private/responses/{broker.id}/ (run `whm inbox`)")
+    folder = folders[-1]
+    print(f"Summarising {folder.relative_to(letters.ROOT)} with {cfg['model']} (local)...", flush=True)
+    summary, skipped = llm.summarize(cfg, folder)
+    out = folder / "summary.txt"
+    out.write_text(f"Summary by the local model {cfg['model']}: check it against the originals.\n\n"
+                   + summary.strip() + "\n", encoding="utf-8")
+    out.chmod(0o600)
+    print(summary.strip())
+    if skipped:
+        print(f"\nNot read (not plain text, e.g. PDF or spreadsheet): {', '.join(skipped)}")
+    print(f"\nSaved to {out.relative_to(letters.ROOT)}")
+    return 0
+
+
+def cmd_llm(args) -> int:
+    from . import llm
+    cfg = llm.load()
+    if cfg is None:
+        print("Local model: off (copy examples/llm.example.json to private/llm.json and set \"enabled\": true).")
+        return 0
+    category, reason = llm.classify(cfg, "Thank you, we have received your request and will answer within a month.")
+    print(f"Local model {cfg['model']} at {cfg['url']}: answers ({category}: {reason})")
     return 0
 
 
@@ -238,7 +280,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_reply)
 
     p = sub.add_parser("inbox", help="collect the companies' replies from Gmail (only their threads and domains)")
+    p.add_argument("--no-llm", action="store_true", help="do not ask the local model about unclear replies")
     p.set_defaults(func=cmd_inbox)
+
+    p = sub.add_parser("summarize", help="summarise a company's latest answer with the local model")
+    p.add_argument("broker", help="company id, see `whm brokers`")
+    p.add_argument("--folder", help="a specific folder in private/responses/<company>/ (default: the latest)")
+    p.set_defaults(func=cmd_summarize)
+
+    p = sub.add_parser("llm", help="check the optional local model (private/llm.json)")
+    p.add_argument("action", choices=["check"])
+    p.set_defaults(func=cmd_llm)
 
     p = sub.add_parser("gmail", help="connect to Gmail (once) or check the connection")
     p.add_argument("action", choices=["connect", "check"])
@@ -248,10 +300,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     from .gmail import GmailError
+    from .llm import LLMError
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except (KeyError, ValueError, profile.ProfileError, GmailError) as e:
+    except (KeyError, ValueError, profile.ProfileError, GmailError, LLMError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
 
