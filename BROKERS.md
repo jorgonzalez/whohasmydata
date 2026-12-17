@@ -1654,6 +1654,196 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 
 **Notes:** Also owns Datanyze: ask them to cover Datanyze in the same answer. The EEA/UK/CH privacy policy effective 1 December 2026 sends all rights requests, and contact with its Data Protection Officer, to the privacy web form; it no longer names privacy@zoominfo.com (older notices did).
 
+**Experience:**
+
+- 2
+- 0
+- 2
+- 6
+- -
+- 1
+- 2
+- :
+-  
+- t
+- h
+- e
+-  
+- w
+- e
+- b
+-  
+- f
+- o
+- r
+- m
+-  
+- (
+- a
+- c
+- c
+- e
+- s
+- s
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+- ,
+-  
+- l
+- e
+- t
+- t
+- e
+- r
+-  
+- p
+- a
+- s
+- t
+- e
+- d
+-  
+- i
+- n
+- t
+- o
+-  
+- '
+- D
+- e
+- s
+- c
+- r
+- i
+- p
+- t
+- i
+- o
+- n
+- '
+- )
+-  
+- s
+- h
+- o
+- w
+- s
+-  
+- '
+- Y
+- o
+- u
+- r
+-  
+- r
+- e
+- q
+- u
+- e
+- s
+- t
+-  
+- h
+- a
+- s
+-  
+- b
+- e
+- e
+- n
+-  
+- r
+- e
+- c
+- e
+- i
+- v
+- e
+- d
+- '
+-  
+- o
+- n
+-  
+- s
+- c
+- r
+- e
+- e
+- n
+- ;
+-  
+- i
+- t
+-  
+- s
+- e
+- n
+- d
+- s
+-  
+- n
+- o
+-  
+- c
+- o
+- p
+- y
+-  
+- o
+- f
+-  
+- w
+- h
+- a
+- t
+-  
+- w
+- a
+- s
+-  
+- s
+- u
+- b
+- m
+- i
+- t
+- t
+- e
+- d
+- ,
+-  
+- s
+- o
+-  
+- s
+- a
+- v
+- e
+-  
+- y
+- o
+- u
+- r
+-  
+- t
+- e
+- x
+- t
+-  
+- f
+- i
+- r
+- s
+- t
+- .
+
 **Sources:** <https://www.zoominfo.com/legal/privacy-policy>
 
 <a id="adapt"></a>
