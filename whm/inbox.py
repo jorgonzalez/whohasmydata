@@ -187,10 +187,11 @@ class Reply:
     marked: str | None = None
     current: str | None = None  # status of the request after this run
     ref: str | None = None  # the company's ticket or case number
+    llm: str | None = None  # the local model's suggestion for a reply the rules could not place
 
 
 def collect(t: tracker.Tracker, token: str, today: date, api_get=gmail.api_get,
-            responses: Path = RESPONSES) -> list[Reply]:
+            responses: Path = RESPONSES, llm_cfg: dict | None = None, llm_classify=None) -> list[Reply]:
     me = {a.lower() for a in gmail.check(token=token, api_get=api_get)["send_as"]}
     new = []
     for req in t.all():
@@ -214,7 +215,10 @@ def collect(t: tracker.Tracker, token: str, today: date, api_get=gmail.api_get,
                 continue  # our own letter in the thread
             if not (in_thread or from_company(sender, broker.domains)):
                 continue  # search matched loosely; never fetch the content of someone else's mail
-            new.append(_save(t, req, broker.id, gid, token, api_get, responses, _letter(req)))
+            r = _save(t, req, broker.id, gid, token, api_get, responses, _letter(req))
+            if r.category == "other" and llm_cfg:
+                r.llm = _ask_model(t, r, _letter(req), llm_cfg, llm_classify)
+            new.append(r)
     for r in new:
         allowed_from = AUTO.get(r.category)
         current = t.latest(r.broker_id, _kind_of(t, r))
@@ -227,6 +231,20 @@ def collect(t: tracker.Tracker, token: str, today: date, api_get=gmail.api_get,
 
 def _kind_of(t: tracker.Tracker, r: Reply) -> str:
     return t.request_of_message(r.gmail_id)
+
+
+def _ask_model(t, r: Reply, letter: str, cfg: dict, llm_classify=None) -> str:
+    """The local model's suggestion for a reply, recorded with the message; never applied."""
+    from . import llm
+    text = their_words(_plain((r.folder / "message.txt").read_text(encoding="utf-8").partition("\n\n")[2]), letter)
+    try:
+        category, reason = (llm_classify or llm.classify)(cfg, r.subject + "\n\n" + text)
+        suggestion = f"{category} ({reason})" if reason else category
+    except llm.LLMError as e:
+        suggestion = f"no suggestion: {e}"
+    t.db.execute("UPDATE messages SET llm_suggestion = ? WHERE gmail_id = ?", (suggestion, r.gmail_id))
+    t.db.commit()
+    return suggestion
 
 
 def _letter(req) -> str:

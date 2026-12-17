@@ -4,6 +4,13 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`). Ever
 request that changes behaviour bumps it and adds its line under that version: a fix raises
 the patch number, a new feature the minor number. Each release is tagged `vX.Y.Z` on GitHub.
 
+## 0.3.0 (2026-12-16)
+
+- Optional local model (Ollama), off unless `private/llm.json` turns it on and only on this
+  computer: `whm inbox` asks it about replies the rules cannot place and shows its
+  suggestion without applying it; `whm summarize <company>` summarises an answer and its
+  readable attachments into `summary.txt`; `whm llm check` tests it.
+
 ## 0.2.1 (2026-12-16)
 
 - Registry: ZoomInfo's replies (zoominfo.com) are collected by `whm inbox`, though it has no
