@@ -4,6 +4,11 @@ Versions are `major.minor.patch`, set in `whm/__init__.py` (`__version__`). Ever
 request that changes behaviour bumps it and adds its line under that version: a fix raises
 the patch number, a new feature the minor number. Each release is tagged `vX.Y.Z` on GitHub.
 
+## 0.2.1 (2026-12-16)
+
+- Registry: ZoomInfo's replies (zoominfo.com) are collected by `whm inbox`, though it has no
+  privacy e-mail; what its web form does.
+
 ## 0.2.0 (2026-12-16)
 
 - `whm reply <company> <file> --confirm` answers a company inside the request's Gmail

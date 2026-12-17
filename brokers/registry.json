@@ -55,8 +55,12 @@
       "web_form": "https://www.zoominfo.com/trust-center/privacy-request",
       "request_language": "en",
       "contact_confidence": "company page (web form only since Dec 2026)",
+      "reply_domains": [
+        "zoominfo.com"
+      ],
       "notes": "Also owns Datanyze: ask them to cover Datanyze in the same answer. The EEA/UK/CH privacy policy effective 1 December 2026 sends all rights requests, and contact with its Data Protection Officer, to the privacy web form; it no longer names privacy@zoominfo.com (older notices did).",
       "how_to": "Use the privacy web form: choose 'exercise my privacy rights', give country and the e-mail address only (LinkedIn optional), paste the access letter into 'Description', no attachments; keep a screenshot. privacy@zoominfo.com is no longer published.",
+      "experience": "2026-12: the web form (access request, letter pasted into 'Description') shows 'Your request has been received' on screen; it sends no copy of what was submitted, so save your text first.",
       "sources": [
         "https://www.zoominfo.com/legal/privacy-policy"
       ]
@@ -126,10 +130,10 @@
       "contact_confidence": "company page",
       "notes": "Its privacy policy (Dec 2026) gives privacy@rocketreach.co for privacy requests and its data protection officer. EU representative: VeraSafe Ireland Ltd. (contact form only; article27@verasafe.com is no longer listed). The 'Remove Your Profile' form is for deletion only.",
       "how_to": "E-mail privacy@rocketreach.co.",
+      "experience": "2026-12: an access request to privacy@rocketreach.co got an automatic reply within a minute: privacy requests are forwarded to the responsible team, answer within 30 days.",
       "sources": [
         "https://rocketreach.co/privacy"
-      ],
-      "experience": "2026-12: an access request to privacy@rocketreach.co got an automatic reply within a minute: privacy requests are forwarded to the responsible team, answer within 30 days."
+      ]
     },
     {
       "id": "seamless",
@@ -149,10 +153,10 @@
       ],
       "notes": "Its privacy policy (Nov 2026) gives privacy@seamlessleads.com (Attention: Privacy Officer) and an optional Privacy Request Center. EU representative: IT Governance Europe Limited (eurep@itgovernance.eu; mention 'Seamless' in the message).",
       "how_to": "E-mail privacy@seamlessleads.com, the controller's own address. Its auto-reply asks for name, country/state, city, e-mail and phone (or its Privacy Request Center): reply in the same thread with what is missing from the letter, and state that the deadline runs from the first e-mail.",
+      "experience": "2026-12: an access request to privacy@seamlessleads.com got an automatic reply saying Seamless does not answer access requests at that address and wants its Privacy Request Center, or a reply with full name, country and state, city, e-mail and phone. Under the GDPR a request sent to the privacy address in its own policy is valid; answering in the same thread avoids a new request.",
       "sources": [
         "https://www.seamless.ai/privacy-policy"
-      ],
-      "experience": "2026-12: an access request to privacy@seamlessleads.com got an automatic reply saying Seamless does not answer access requests at that address and wants its Privacy Request Center, or a reply with full name, country and state, city, e-mail and phone. Under the GDPR a request sent to the privacy address in its own policy is valid; answering in the same thread avoids a new request."
+      ]
     },
     {
       "id": "peopledatalabs",
@@ -371,10 +375,10 @@
       ],
       "notes": "Dealfront renamed itself Leadfeeder in 2026 (dealfront.com redirects there); the company is still Dealfront Group GmbH. Its Privacy Center sends data subject requests to privacy@leadfeeder.com; Data Protection Officer: dpo@leadfeeder.com. Supervised by the Baden-Württemberg data protection authority.",
       "how_to": "German company: write in German (whm draft does this).",
+      "experience": "2026-12: a German access request to privacy@leadfeeder.com got an automatic bilingual reply from support@leadfeeder.com within a minute: GDPR requests are usually processed within one month; their 'privacy cockpit' (privacycockpit.dealfront.com) is offered but optional.",
       "sources": [
         "https://www.leadfeeder.com/privacy/privacy-center/"
-      ],
-      "experience": "2026-12: a German access request to privacy@leadfeeder.com got an automatic bilingual reply from support@leadfeeder.com within a minute: GDPR requests are usually processed within one month; their 'privacy cockpit' (privacycockpit.dealfront.com) is offered but optional."
+      ]
     },
     {
       "id": "hubspot",
