@@ -1,6 +1,6 @@
 import unittest
 
-from whm import registry
+from whmd import registry
 
 
 class RegistryFileTest(unittest.TestCase):

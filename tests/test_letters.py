@@ -4,8 +4,8 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from whm import letters, profile
-from whm.registry import Broker
+from whmd import letters, profile
+from whmd.registry import Broker
 
 PROFILE = {
     "full_name": "Erika Mustermann",

@@ -1,4 +1,4 @@
-"""Command line: python3 -m whm <command>."""
+"""Command line: python3 -m whmd <command>."""
 from __future__ import annotations
 
 import argparse
@@ -81,7 +81,7 @@ def cmd_draft(args) -> int:
     print(f"{'Redrafted' if redraft else 'Drafted'} {path.relative_to(letters.ROOT)} ({broker.channel}, contact from {broker.contact_confidence})")
     if broker.notes:
         print(f"Note: {broker.notes}")
-    print(f"Check it, send it, then run: python3 -m whm mark {broker.id} sent")
+    print(f"Check it, send it, then run: python3 -m whmd mark {broker.id} sent")
     return 0
 
 
@@ -97,7 +97,7 @@ def cmd_send(args) -> int:
             broker = registry.get(broker_id)
             req = t.latest(broker.id, args.kind)
             if req is None or req.status != "drafted" or not req.letter_path:
-                raise ValueError(f"{broker.id}: no drafted {args.kind} letter (run `whm draft {broker.id}` first)")
+                raise ValueError(f"{broker.id}: no drafted {args.kind} letter (run `whmd draft {broker.id}` first)")
             headers, body = letters.read_draft(letters.ROOT / req.letter_path)
             if not headers.get("To"):
                 raise ValueError(f"{broker.id}: no e-mail address, only a web form; fill the form by hand")
@@ -178,7 +178,7 @@ def cmd_inbox(args) -> int:
         files += f", their reference: {r.ref}" if r.ref else ""
         action = f"marked {r.marked}" if r.marked else (
             f"request already {r.current}" if r.category == r.current else
-            "nothing to do" if r.category == "other" else f"looks like '{r.category}': read it, then `whm mark {r.broker_id} {r.category}`"
+            "nothing to do" if r.category == "other" else f"looks like '{r.category}': read it, then `whmd mark {r.broker_id} {r.category}`"
             if r.category in tracker.STATUSES else f"looks like '{r.category}': read it and decide")
         if r.llm:
             action += f"\n    local model suggests: {r.llm} (not applied; read the reply to decide)"
@@ -199,7 +199,7 @@ def cmd_summarize(args) -> int:
     if args.folder:
         folders = [p for p in folders if p.name == args.folder]
     if not folders:
-        raise ValueError(f"{broker.id}: no saved answer in private/responses/{broker.id}/ (run `whm inbox`)")
+        raise ValueError(f"{broker.id}: no saved answer in private/responses/{broker.id}/ (run `whmd inbox`)")
     folder = folders[-1]
     print(f"Summarising {folder.relative_to(letters.ROOT)} with {cfg['model']} (local)...", flush=True)
     summary, skipped = llm.summarize(cfg, folder)
@@ -237,7 +237,7 @@ def cmd_gmail(args) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="whm", description="Who has my data: GDPR requests to contact-data companies.")
+    parser = argparse.ArgumentParser(prog="whmd", description="Who has my data: GDPR requests to contact-data companies.")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -252,7 +252,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_status)
 
     p = sub.add_parser("mark", help="record a new status for a company's latest request")
-    p.add_argument("broker", help="company id, see `whm brokers`")
+    p.add_argument("broker", help="company id, see `whmd brokers`")
     p.add_argument("status", choices=list(tracker.STATUSES))
     p.add_argument("--kind", choices=tracker.KINDS, default="access")
     p.add_argument("--date", help="when it happened, YYYY-MM-DD (default today)")
@@ -260,19 +260,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_mark)
 
     p = sub.add_parser("draft", help="write a request letter to private/outbox/ and track it")
-    p.add_argument("broker", help="company id, see `whm brokers`")
+    p.add_argument("broker", help="company id, see `whmd brokers`")
     p.add_argument("--kind", choices=["access"], default="access")
     p.add_argument("--date", help="date of the letter, YYYY-MM-DD (default today)")
     p.set_defaults(func=cmd_draft)
 
     p = sub.add_parser("send", help="send drafted letters through Gmail (shows them unless --confirm)")
-    p.add_argument("brokers", nargs="+", help="company ids, see `whm brokers`")
+    p.add_argument("brokers", nargs="+", help="company ids, see `whmd brokers`")
     p.add_argument("--kind", choices=tracker.KINDS, default="access")
     p.add_argument("--confirm", action="store_true", help="really send; without it nothing is sent")
     p.set_defaults(func=cmd_send)
 
     p = sub.add_parser("reply", help="answer a company in the request's Gmail thread (shows it unless --confirm)")
-    p.add_argument("broker", help="company id, see `whm brokers`")
+    p.add_argument("broker", help="company id, see `whmd brokers`")
     p.add_argument("text", help="file with the reply text, kept in private/ (e.g. private/outbox/...)")
     p.add_argument("--kind", choices=tracker.KINDS, default="access")
     p.add_argument("--note", default="", help="short note for the request's history")
@@ -284,7 +284,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_inbox)
 
     p = sub.add_parser("summarize", help="summarise a company's latest answer with the local model")
-    p.add_argument("broker", help="company id, see `whm brokers`")
+    p.add_argument("broker", help="company id, see `whmd brokers`")
     p.add_argument("--folder", help="a specific folder in private/responses/<company>/ (default: the latest)")
     p.set_defaults(func=cmd_summarize)
 

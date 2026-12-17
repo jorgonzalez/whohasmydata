@@ -4,7 +4,7 @@ Standard library only. The OAuth client (downloaded from Google Cloud) and the t
 live in the git-ignored private/ folder:
 
 - private/gmail_client.json: the "Desktop app" client from Google Cloud
-- private/gmail_token.json: access and refresh token, written by `whm gmail connect`
+- private/gmail_token.json: access and refresh token, written by `whmd gmail connect`
 
 Scopes: send mail and read mail. Nothing else (no delete, no settings changes).
 """
@@ -146,7 +146,7 @@ def connect(client_path: Path = CLIENT, token_path: Path = TOKEN, open_browser=w
 def access_token(client_path: Path = CLIENT, token_path: Path = TOKEN, now=time.time) -> str:
     """A valid access token, refreshed when it has expired."""
     if not token_path.exists():
-        raise GmailError("not connected yet: run `python3 -m whm gmail connect`")
+        raise GmailError("not connected yet: run `python3 -m whmd gmail connect`")
     token = json.loads(token_path.read_text())
     if token.get("access_token") and now() < token.get("expires_at", 0):
         return token["access_token"]
@@ -161,7 +161,7 @@ def access_token(client_path: Path = CLIENT, token_path: Path = TOKEN, now=time.
     except GmailError as e:
         if "invalid_grant" in str(e):
             raise GmailError("Gmail access has expired or was revoked (apps in 'Testing' expire after "
-                             "7 days): run `python3 -m whm gmail connect` again")
+                             "7 days): run `python3 -m whmd gmail connect` again")
         raise
     fresh.setdefault("refresh_token", token["refresh_token"])
     _save_token(fresh, token_path)

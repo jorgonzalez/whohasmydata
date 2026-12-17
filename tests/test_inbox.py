@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 from unittest import mock
 
-from whm import inbox, registry, tracker
+from whmd import inbox, registry, tracker
 
 ACME = registry.Broker(id="acme", name="Acme", priority=1, privacy_email="privacy@acme.example")
 
