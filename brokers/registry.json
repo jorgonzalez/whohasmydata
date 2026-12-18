@@ -212,11 +212,13 @@
       "web_form": "https://hunter.io/claim",
       "request_language": "en",
       "contact_confidence": "company page",
-      "notes": "Supplier to Pipecorn.",
+      "notes": "Supplier to Pipecorn. Its \"Our data\" page lists email to privacy@hunter.io or hunter.io/claim for access, and only the claim form for erasure. EU representative under Art. 27: Instant EU GDPR Representative Ltd (IE), contact@gdprlocal.com. Says it holds professional e-mails (found or inferred from the company's pattern), job titles, social profile URLs and professional phone numbers.",
       "sources": [
         "https://hunter.io/transparency/our-data",
         "https://www.hunter.io/privacy-policy"
-      ]
+      ],
+      "legal_entity": "Hunter Web Services, Inc.",
+      "country": "US"
     },
     {
       "id": "snov",
@@ -280,10 +282,15 @@
       "privacy_email": "contact@swordfish.ai",
       "web_form": "https://swordfish.ai/Optout",
       "request_language": "en",
-      "contact_confidence": "California data broker registry",
+      "contact_confidence": "company page",
       "sources": [
+        "https://swordfish.ai/policy",
+        "https://swordfish.ai/GDPR",
         "https://oag.ca.gov/data-broker/registration/188482"
-      ]
+      ],
+      "legal_entity": "Swordfish AI Inc.",
+      "country": "US",
+      "notes": "Delaware corporation; no postal address, DPO or EU representative published. Its privacy policy and GDPR page name contact@swordfish.ai for access requests and for the data protection officer (address is obfuscated on the page). The GDPR page claims the GDPR does not apply to it."
     },
     {
       "id": "uplead",
@@ -390,7 +397,7 @@
       "web_form": "https://preferences.hubspot.com/privacy",
       "request_language": "en",
       "contact_confidence": "company page",
-      "notes": "Clearbit's database is now HubSpot's enrichment product (Breeze Intelligence); supplier to Pipecorn. Its privacy policy names privacy@hubspot.com; the Data Protection Officer is reached through the web form, by post at HubSpot, Inc., Two Canal Park, Cambridge, MA 02141, USA.",
+      "notes": "Clearbit's database is now HubSpot's enrichment product (Breeze Intelligence); supplier to Pipecorn. Its privacy policy names privacy@hubspot.com; the Data Protection Officer is reached through the web form, by post at HubSpot, Inc., Two Canal Park, Cambridge, MA 02141, USA. Removal from its commercial dataset of professionals goes through the form at hubspot.com/hubspot-privacy-preferences; access requests by e-mail.",
       "sources": [
         "https://legal.hubspot.com/privacy-policy"
       ]

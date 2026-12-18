@@ -29,7 +29,7 @@ live privacy page before sending**: the *Contact from* column says where each ad
 | 3 | [SignalHire](#signalhire) | support@signalhire.com · [web form](https://www.signalhire.com/opt-out) | company page |
 | 3 | [Skrapp.io](#skrapp) | support@skrapp.io | company page |
 | 3 | [Snov.io](#snov) | snovio_dpo@snov.io | company page |
-| 3 | [Swordfish AI](#swordfish) | contact@swordfish.ai · [web form](https://swordfish.ai/Optout) | California data broker registry |
+| 3 | [Swordfish AI](#swordfish) | contact@swordfish.ai · [web form](https://swordfish.ai/Optout) | company page |
 | 3 | [UpLead](#uplead) | privacy@uplead.com · [web form](https://www.uplead.com/delete-my-information/) | company page (policy from 2021) |
 | 3 | [Wiza](#wiza) | optout@wiza.com · [web form](https://wiza.co/optout-contact-info) | company page |
 | 4 | [Sync.ME](#syncme) | privacy@sync.me · [web form](https://sync.me/unsubscribe) | company page |
@@ -796,7 +796,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whmd draft hubspot`), from the address the company is likely to know you by.
 
-**Notes:** Clearbit's database is now HubSpot's enrichment product (Breeze Intelligence); supplier to Pipecorn. Its privacy policy names privacy@hubspot.com; the Data Protection Officer is reached through the web form, by post at HubSpot, Inc., Two Canal Park, Cambridge, MA 02141, USA.
+**Notes:** Clearbit's database is now HubSpot's enrichment product (Breeze Intelligence); supplier to Pipecorn. Its privacy policy names privacy@hubspot.com; the Data Protection Officer is reached through the web form, by post at HubSpot, Inc., Two Canal Park, Cambridge, MA 02141, USA. Removal from its commercial dataset of professionals goes through the form at hubspot.com/hubspot-privacy-preferences; access requests by e-mail.
 
 **Sources:** <https://legal.hubspot.com/privacy-policy>
 
@@ -1906,13 +1906,15 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="hunter"></a>
 ## Hunter.io
 
+- **Legal entity:** Hunter Web Services, Inc.
+- **Country:** US
 - **Privacy e-mail:** privacy@hunter.io
 - **Web form:** https://hunter.io/claim
 - **Letter language:** English
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whmd draft hunter`), from the address the company is likely to know you by.
 
-**Notes:** Supplier to Pipecorn.
+**Notes:** Supplier to Pipecorn. Its "Our data" page lists email to privacy@hunter.io or hunter.io/claim for access, and only the claim form for erasure. EU representative under Art. 27: Instant EU GDPR Representative Ltd (IE), contact@gdprlocal.com. Says it holds professional e-mails (found or inferred from the company's pattern), job titles, social profile URLs and professional phone numbers.
 
 **Sources:** <https://hunter.io/transparency/our-data>, <https://www.hunter.io/privacy-policy>
 
@@ -1989,13 +1991,17 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 <a id="swordfish"></a>
 ## Swordfish AI
 
+- **Legal entity:** Swordfish AI Inc.
+- **Country:** US
 - **Privacy e-mail:** contact@swordfish.ai
 - **Web form:** https://swordfish.ai/Optout
 - **Letter language:** English
 
 **How to proceed:** Send the access request by e-mail (`python3 -m whmd draft swordfish`), from the address the company is likely to know you by.
 
-**Sources:** <https://oag.ca.gov/data-broker/registration/188482>
+**Notes:** Delaware corporation; no postal address, DPO or EU representative published. Its privacy policy and GDPR page name contact@swordfish.ai for access requests and for the data protection officer (address is obfuscated on the page). The GDPR page claims the GDPR does not apply to it.
+
+**Sources:** <https://swordfish.ai/policy>, <https://swordfish.ai/GDPR>, <https://oag.ca.gov/data-broker/registration/188482>
 
 <a id="uplead"></a>
 ## UpLead
