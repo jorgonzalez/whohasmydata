@@ -124,6 +124,38 @@ python3 -m whmd mark lusha id_requested --note "asks for a passport copy"
 Companies must answer within one month of receiving a request (Art. 12(3) GDPR), or
 within three months if they tell you they need longer (`extended`).
 
+### Daily check (macOS)
+
+`whmd run` does what `whmd inbox` does and then looks at the deadlines. It never sends
+anything. With `--notify` it shows one macOS notification when something needs you:
+new replies, requests past their deadline, deadlines in the next 3 days, or a Gmail
+connection to renew. On a quiet day it stays silent.
+
+```sh
+python3 -m whmd run              # once, by hand
+```
+
+To run it every day at 9:00 (launchd; a Mac that is asleep then runs it when it wakes):
+
+```sh
+python3 -m whmd schedule > ~/Library/LaunchAgents/io.github.whohasmydata.daily.plist
+launchctl load ~/Library/LaunchAgents/io.github.whohasmydata.daily.plist
+launchctl start io.github.whohasmydata.daily     # optional: run it now to try it
+```
+
+`--hour` and `--minute` choose another time. Each run is appended to `private/run.log`.
+If the log shows "Operation not permitted", macOS is blocking background access to
+`~/Documents`: give the Python shown in the plist Full Disk Access (System Settings →
+Privacy & Security), or keep the project outside `~/Documents`. To stop it:
+
+```sh
+launchctl unload ~/Library/LaunchAgents/io.github.whohasmydata.daily.plist
+rm ~/Library/LaunchAgents/io.github.whohasmydata.daily.plist
+```
+
+While the Google app is in "Testing" mode the Gmail connection lasts 7 days; the
+notification tells you when to run `python3 -m whmd gmail connect` again.
+
 ## Optional: a local language model
 
 The tool works without any language model. If you run [Ollama](https://ollama.com) on your
