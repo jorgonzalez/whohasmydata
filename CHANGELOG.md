@@ -4,6 +4,13 @@ Versions are `major.minor.patch`, set in `whmd/__init__.py` (`__version__`). Eve
 request that changes behaviour bumps it and adds its line under that version: a fix raises
 the patch number, a new feature the minor number. Each release is tagged `vX.Y.Z` on GitHub.
 
+## 0.5.0 (2026-12-18)
+
+- `whmd run`: a daily check that collects replies (same scope as `whmd inbox`) and lists
+  new replies, overdue requests and deadlines in the next 3 days; `--notify` shows them in
+  one macOS notification, and also says when Gmail must be reconnected. It never sends.
+- `whmd schedule` prints a launchd job that runs `whmd run --notify` once a day.
+
 ## 0.4.0 (2026-12-17)
 
 - Renamed the command and package from `whm` to `whmd` (who has my data), matching the
