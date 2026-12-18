@@ -186,6 +186,34 @@ def cmd_inbox(args) -> int:
     return 0
 
 
+def cmd_run(args) -> int:
+    """Daily check: collect replies, report deadlines, optionally as a macOS notification."""
+    from . import gmail, inbox, llm, run
+    cfg = None if args.no_llm else llm.load()
+    today = date.today()
+    t = tracker.Tracker()
+    try:
+        report = run.check(t, today, lambda: inbox.collect(t, gmail.access_token(), today, llm_cfg=cfg))
+    finally:
+        t.close()
+    print(f"--- {run.stamp()}")
+    for line in report.lines():
+        print(line)
+    text = report.notification()
+    if args.notify and text:
+        run.notify(text)
+    return 0
+
+
+def cmd_schedule(args) -> int:
+    """Print the launchd job that runs `whmd run --notify` once a day."""
+    from . import run
+    if not (0 <= args.hour <= 23 and 0 <= args.minute <= 59):
+        raise ValueError("hour must be 0-23 and minute 0-59")
+    sys.stdout.write(run.plist(letters.ROOT, sys.executable, args.hour, args.minute))
+    return 0
+
+
 def cmd_summarize(args) -> int:
     """Summarise a company's latest answer (and readable attachments) with the local model."""
     from . import inbox, llm
@@ -282,6 +310,16 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("inbox", help="collect the companies' replies from Gmail (only their threads and domains)")
     p.add_argument("--no-llm", action="store_true", help="do not ask the local model about unclear replies")
     p.set_defaults(func=cmd_inbox)
+
+    p = sub.add_parser("run", help="daily check: collect replies and report deadlines (never sends)")
+    p.add_argument("--notify", action="store_true", help="also show a macOS notification when something needs you")
+    p.add_argument("--no-llm", action="store_true", help="do not ask the local model about unclear replies")
+    p.set_defaults(func=cmd_run)
+
+    p = sub.add_parser("schedule", help="print the launchd job that runs `whmd run --notify` every day")
+    p.add_argument("--hour", type=int, default=9, help="hour of the day, 0-23 (default 9)")
+    p.add_argument("--minute", type=int, default=0, help="minute, 0-59 (default 0)")
+    p.set_defaults(func=cmd_schedule)
 
     p = sub.add_parser("summarize", help="summarise a company's latest answer with the local model")
     p.add_argument("broker", help="company id, see `whmd brokers`")
