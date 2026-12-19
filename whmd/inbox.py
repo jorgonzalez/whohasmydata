@@ -44,18 +44,20 @@ def from_company(sender: str, domains: list[str]) -> bool:
 
 RULES = [  # (category, pattern) checked in order, first match wins; English and German
     ("id_requested", r"verify your identity|proof of (your )?identity|identity verification|copy of (your|a) (passport|id)|"
-                     r"(government|photo)[- ]issued id|identität (zu )?(bestätigen|nachweisen|prüfen)|ausweis"),
+                     r"(government|photo)[- ]issued id|confirm (control|ownership) of (your|their)( own)? e-?mail|identität (zu )?(bestätigen|nachweisen|prüfen)|ausweis"),
     ("extended", r"extend(ed|ing)? (the|our) (deadline|period|time|response time)|(additional|further) two months|"
                  r"art(icle|\.) ?12 ?\(3\)|fristverlängerung|um (weitere )?zwei (weitere )?monate"),
     ("no_data", r"(do not|don't|did not|could not|cannot|were unable to) (hold|have|find|locate|identify) any (personal )?"
                 r"(data|information|records?)|no (personal )?(data|information|records?) (about|relating to|associated with|"
-                r"linked to|matching) you|keine (personenbezogenen )?daten"),
+                r"linked to|matching) you|no (personal )?(data|information|records?|profiles?) (linked|associated|connected|matching) "
+                r"(to |with )?(the|your|this) (e-?mail|address|phone)|keine (personenbezogenen )?daten"),
     # a form is required only when they say e-mail will not do
     ("use_form", r"(must|have to|need to) (use|submit|fill (in|out)|complete) (the|our|this) .{0,40}(form|portal)|"
                  r"(does|do) not (respond|reply) to .{0,80}(at|via|by|through) this e-?mail|designated (method|channel)|"
                  r"(only|exclusively) (accept|process|handle)s? requests? .{0,40}(form|portal)|"
                  r"(do not|don't|cannot|can't) (accept|process) (requests? (by|via) )?e-?mail|"
-                 r"not a designated channel|nur über (unser|das) .{0,30}formular"),
+                 r"(must|has to|have to|needs? to) be (submitted|made|sent) .{0,60}(through|via|using) .{0,40}"
+                 r"(form|portal|preferences|privacy cent(er|re))|not a designated channel|nur über (unser|das) .{0,30}formular"),
     ("data_received", r"(attached|enclosed|please find) .{0,40}(copy|export|data|report|file)|your data (export|report)|"
                       r"im anhang .{0,40}(kopie|daten|auskunft)"),
     ("acknowledged", r"(we have |we've )?receiv(ed|ing) your (email|e-mail|request|message|inquiry|enquiry)|acknowledg|"
@@ -187,7 +189,13 @@ class Reply:
     marked: str | None = None
     current: str | None = None  # status of the request after this run
     ref: str | None = None  # the company's ticket or case number
-    llm: str | None = None  # the local model's suggestion for a reply the rules could not place
+    llm: str | None = None  # the local model's suggestion (category and reason)
+    llm_category: str | None = None
+
+    @property
+    def disputed(self) -> bool:
+        """The local model read the reply differently from the phrase rules."""
+        return self.llm_category is not None and self.llm_category != self.category
 
 
 def collect(t: tracker.Tracker, token: str, today: date, api_get=gmail.api_get,
@@ -216,13 +224,13 @@ def collect(t: tracker.Tracker, token: str, today: date, api_get=gmail.api_get,
             if not (in_thread or from_company(sender, broker.domains)):
                 continue  # search matched loosely; never fetch the content of someone else's mail
             r = _save(t, req, broker.id, gid, token, api_get, responses, _letter(req))
-            if r.category == "other" and llm_cfg:
-                r.llm = _ask_model(t, r, _letter(req), llm_cfg, llm_classify)
+            if llm_cfg:  # every reply: the rules can match a polite phrase and miss the point
+                r.llm_category, r.llm = _ask_model(t, r, _letter(req), llm_cfg, llm_classify)
             new.append(r)
     for r in new:
         allowed_from = AUTO.get(r.category)
         current = t.latest(r.broker_id, _kind_of(t, r))
-        if allowed_from and current and current.status in allowed_from:
+        if allowed_from and current and current.status in allowed_from and not r.disputed:
             current = t.mark(r.broker_id, r.category, r.received, kind=current.kind, note=f"whmd inbox: {r.subject[:80]}")
             r.marked = r.category
         r.current = current.status if current else None
@@ -233,10 +241,12 @@ def _kind_of(t: tracker.Tracker, r: Reply) -> str:
     return t.request_of_message(r.gmail_id)
 
 
-def _ask_model(t, r: Reply, letter: str, cfg: dict, llm_classify=None) -> str:
-    """The local model's suggestion for a reply, recorded with the message; never applied."""
+def _ask_model(t, r: Reply, letter: str, cfg: dict, llm_classify=None) -> tuple[str | None, str]:
+    """The local model's category (None if it failed) and suggestion text, recorded with the
+    message; never applied."""
     from . import llm
     text = their_words(_plain((r.folder / "message.txt").read_text(encoding="utf-8").partition("\n\n")[2]), letter)
+    category = None
     try:
         category, reason = (llm_classify or llm.classify)(cfg, r.subject + "\n\n" + text)
         suggestion = f"{category} ({reason})" if reason else category
@@ -244,7 +254,7 @@ def _ask_model(t, r: Reply, letter: str, cfg: dict, llm_classify=None) -> str:
         suggestion = f"no suggestion: {e}"
     t.db.execute("UPDATE messages SET llm_suggestion = ? WHERE gmail_id = ?", (suggestion, r.gmail_id))
     t.db.commit()
-    return suggestion
+    return category, suggestion
 
 
 def _letter(req) -> str:

@@ -144,9 +144,21 @@ launchctl start io.github.whohasmydata.daily     # optional: run it now to try i
 ```
 
 `--hour` and `--minute` choose another time. Each run is appended to `private/run.log`.
-If the log shows "Operation not permitted", macOS is blocking background access to
-`~/Documents`: give the Python shown in the plist Full Disk Access (System Settings →
-Privacy & Security), or keep the project outside `~/Documents`. To stop it:
+If the log shows "No module named whmd" (or "Operation not permitted") while the same
+command works in Terminal, macOS is blocking background access to `~/Documents`. Give
+Python Full Disk Access: open System Settings → Privacy & Security → Full Disk Access and
+drag in, from Finder, both the program the plist starts and the app it hands over to. The
+file picker refuses them, but dragging works. For the Python of Apple's Command Line Tools
+these are:
+
+```
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app
+```
+
+(`open -R <path>` shows each in Finder.) This lets any script run by that Python read the
+whole disk; the alternative is to keep the project outside `~/Documents`. Then
+`launchctl start io.github.whohasmydata.daily` and check `private/run.log`. To stop it:
 
 ```sh
 launchctl unload ~/Library/LaunchAgents/io.github.whohasmydata.daily.plist
@@ -161,8 +173,11 @@ notification tells you when to run `python3 -m whmd gmail connect` again.
 The tool works without any language model. If you run [Ollama](https://ollama.com) on your
 computer, it can help with two things, and only suggests:
 
-- `whmd inbox` asks it about replies the phrase rules cannot place, and prints its
-  suggestion (never applied: you read the reply and run `whmd mark`).
+- `whmd inbox` (and `whmd run`) ask it about every new reply and print its suggestion
+  (never applied: you read the reply and run `whmd mark`). The phrase rules can match a
+  polite "we received your request" and miss what matters ("no data for the address you
+  wrote from"): when the model reads a reply differently, nothing is marked automatically
+  and both readings are shown.
 - `whmd summarize <company>` summarises the company's latest answer and its plain-text
   attachments (CSV, JSON, TXT…; not PDF) into `summary.txt` next to them: the data held,
   sources, recipients, and which questions were not answered.
