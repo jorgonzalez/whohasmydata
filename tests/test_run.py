@@ -35,7 +35,7 @@ class CheckTest(unittest.TestCase):
         replies = [SimpleNamespace(broker_id="globex", marked="acknowledged", category="acknowledged"),
                    SimpleNamespace(broker_id="globex", marked=None, category="other")]
         report = run.check(self.t, date(2026, 11, 20), lambda: replies)
-        self.assertEqual(report.new, ["globex: marked acknowledged", "globex: other"])
+        self.assertEqual(report.new, ["globex: marked acknowledged", "globex: other, read it"])
         self.assertEqual(report.notification(), "2 new replies (globex)")
 
     def test_expired_gmail_still_checks_deadlines(self):
@@ -84,3 +84,15 @@ class PlistTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DisputedReplyTest(unittest.TestCase):
+    def test_report_names_both_readings(self):
+        with tempfile.TemporaryDirectory() as d:
+            t = Tracker(Path(d) / "r.sqlite")
+            reply = SimpleNamespace(broker_id="acme", marked=None, category="acknowledged",
+                                    llm_category="no_data", disputed=True)
+            report = run.check(t, date(2026, 12, 2), lambda: [reply])
+            t.close()
+        self.assertEqual(report.new, ["acme: rules say acknowledged, model says no_data, read it"])
+        self.assertEqual(report.notification(), "1 new reply (acme)")
