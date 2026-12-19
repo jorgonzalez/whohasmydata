@@ -180,6 +180,9 @@ def cmd_inbox(args) -> int:
             f"request already {r.current}" if r.category == r.current else
             "nothing to do" if r.category == "other" else f"looks like '{r.category}': read it, then `whmd mark {r.broker_id} {r.category}`"
             if r.category in tracker.STATUSES else f"looks like '{r.category}': read it and decide")
+        if r.disputed:
+            action = (f"rules say '{r.category}', local model says '{r.llm_category}': nothing marked, read it"
+                      + (f" (request is {r.current})" if r.current else ""))
         if r.llm:
             action += f"\n    local model suggests: {r.llm} (not applied; read the reply to decide)"
         print(f"{r.received}  {r.broker_id:<12} {r.subject[:60]}\n    saved in {r.folder.relative_to(letters.ROOT) if r.folder.is_relative_to(letters.ROOT) else r.folder}{files}\n    {action}")

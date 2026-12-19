@@ -190,3 +190,55 @@ class MoreRepliesTest(unittest.TestCase):
     def test_colour_code_is_not_a_ticket(self):
         self.assertIsNone(inbox.their_ref("font color #414141 and #fff"))
         self.assertEqual(inbox.their_ref("Ticket #414141"), "414141")  # labelled: a real ticket
+
+
+class ModelEveryReplyTest(CollectTest):
+    """With the local model on, every reply is asked about; a disagreement holds auto-marking."""
+
+    def run_collect(self, llm_classify):
+        with mock.patch.object(registry, "get", return_value=ACME):
+            return inbox.collect(self.t, "tok", date(2026, 12, 16), api_get=self.fake_api,
+                                 responses=Path(self.dir.name) / "responses", llm_cfg={"model": "m"},
+                                 llm_classify=llm_classify)
+
+    def test_disagreement_marks_nothing(self):
+        got = self.run_collect(lambda cfg, text: ("no_data", "no data for this address"))
+        self.assertEqual(got[0].category, "acknowledged")
+        self.assertEqual(got[0].llm_category, "no_data")
+        self.assertTrue(got[0].disputed)
+        self.assertIsNone(got[0].marked)
+        self.assertEqual(self.t.latest("acme").status, "sent")
+
+    def test_agreement_still_marks(self):
+        got = self.run_collect(lambda cfg, text: ("acknowledged", "confirms receipt"))
+        self.assertFalse(got[0].disputed)
+        self.assertEqual(got[0].marked, "acknowledged")
+
+    def test_model_failure_falls_back_to_rules(self):
+        from whmd import llm
+
+        def broken(cfg, text):
+            raise llm.LLMError("no answer")
+        got = self.run_collect(broken)
+        self.assertIsNone(got[0].llm_category)
+        self.assertIn("no suggestion", got[0].llm)
+        self.assertEqual(got[0].marked, "acknowledged")
+
+
+class PartialAnswersTest(unittest.TestCase):
+    """Replies that thank you for the request but say something that matters more."""
+
+    def test_no_data_for_the_sending_address(self):
+        text = ("Thank you for contacting our Privacy team. We received your request on December 16. "
+                "We have no personal data linked to the email address you wrote from (a@example.org).")
+        self.assertEqual(inbox.classify(text, False), "no_data")
+
+    def test_confirm_control_of_address(self):
+        text = ("Thank you for your request. We require each data subject to confirm control of their own "
+                "email address before we can access, modify, or delete their data.")
+        self.assertEqual(inbox.classify(text, False), "id_requested")
+
+    def test_must_be_submitted_through_preferences(self):
+        text = ("Thank you for your request. Each email address must be submitted separately through "
+                "Acme Preferences and verified by clicking the link sent to that inbox.")
+        self.assertEqual(inbox.classify(text, False), "use_form")
