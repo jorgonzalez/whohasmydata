@@ -4,6 +4,18 @@ Versions are `major.minor.patch`, set in `whmd/__init__.py` (`__version__`). Eve
 request that changes behaviour bumps it and adds its line under that version: a fix raises
 the patch number, a new feature the minor number. Each release is tagged `vX.Y.Z` on GitHub.
 
+## 0.6.0 (2026-12-19)
+
+- With the local model on, `whmd inbox` and `whmd run` ask it about every new reply, not only
+  the ones the rules cannot place. When it reads a reply differently from the rules, nothing
+  is marked automatically and both readings are shown ("rules say acknowledged, model says
+  no_data, read it").
+- The rules now recognise "no personal data linked to the e-mail address" (no data),
+  "confirm control of your e-mail address" (identity check) and "must be submitted through
+  our preferences/portal" (form), even when the reply also thanks you for the request.
+- README: the real symptom of macOS blocking the daily job ("No module named whmd") and how
+  to give Python Full Disk Access by dragging it in.
+
 ## 0.5.0 (2026-12-18)
 
 - `whmd run`: a daily check that collects replies (same scope as `whmd inbox`) and lists

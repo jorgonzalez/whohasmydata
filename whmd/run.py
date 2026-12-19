@@ -58,7 +58,12 @@ def check(t: tracker.Tracker, today: date, collect) -> Report:
     report = Report()
     try:
         for r in collect():
-            what = f"marked {r.marked}" if r.marked else r.category
+            if r.marked:
+                what = f"marked {r.marked}"
+            elif getattr(r, "disputed", False):
+                what = f"rules say {r.category}, model says {r.llm_category}, read it"
+            else:
+                what = f"{r.category}, read it"
             report.new.append(f"{r.broker_id}: {what}")
     except (GmailError, OSError) as e:  # OSError covers no network
         report.problem = str(e)
