@@ -8,8 +8,10 @@ live privacy page before sending**: the *Contact from* column says where each ad
 
 | Priority | Company | Privacy contact | Contact from |
 |---|---|---|---|
+| 1 | [Datagma](#datagma) | gdpr@datagma.com · [web form](https://tally.so/r/2EZ84A) | company page |
 | 1 | [Lusha](#lusha) | privacy@lusha.com | datarequests.org (verified) |
 | 1 | [Pipecorn](#pipecorn) | contact@pipecorn.com · [web form](https://forms.gle/1SygJvUpHmL8LRu17) | company page |
+| 1 | [Prospeo](#prospeo) | privacy@prospeo.io | company page |
 | 2 | [Apollo.io](#apollo) | privacy@apollo.io · [web form](https://www.apollo.io/privacy-center) | company page |
 | 2 | [Cognism](#cognism) | privacy@cognism.com | company page |
 | 2 | [Dealfront (now Leadfeeder; formerly Echobot)](#dealfront) | privacy@leadfeeder.com | company page |
@@ -21,7 +23,6 @@ live privacy page before sending**: the *Contact from* column says where each ad
 | 2 | [ZoomInfo](#zoominfo) | [web form](https://www.zoominfo.com/trust-center/privacy-request) | company page (web form only since Dec 2026) |
 | 3 | [Adapt.io](#adapt) | support@adapt.io · [web form](https://www.adapt.io/check-my-email) | company page (policy from 2019) |
 | 3 | [ContactOut](#contactout) | support@contactout.com | company page (policy from 2024) |
-| 3 | [Datagma](#datagma) | gdpr@datagma.com · [web form](https://tally.so/r/2EZ84A) | company page |
 | 3 | [Dropcontact](#dropcontact) | data@dropcontact.io | company page |
 | 3 | [Hunter.io](#hunter) | privacy@hunter.io · [web form](https://hunter.io/claim) | company page |
 | 3 | [Lead411](#lead411) | support@lead411.io · [web form](https://www.lead411.com/your-privacy-choices/) | company page |
@@ -36,6 +37,21 @@ live privacy page before sending**: the *Contact from* column says where each ad
 | 4 | [Truecaller](#truecaller) | dpo.eu@truecaller.com · [web form](https://www.truecaller.com/unlisting) | company page |
 
 Priority: 1 = confirmed to hold and sell private contact data; 2 = large databases and original sources; 3 = smaller contact finders; 4 = caller-ID apps.
+
+<a id="datagma"></a>
+## Datagma
+
+- **Country:** FR
+- **Address:** 3 bd de Sébastopol, 75001 Paris, France
+- **Privacy e-mail:** gdpr@datagma.com
+- **Web form:** https://tally.so/r/2EZ84A
+- **Letter language:** English
+
+**How to proceed:** E-mail gdpr@datagma.com (the address behind the policy's privacy link) or use the Tally data rights form. Ask where each phone number came from and which customers received it.
+
+**Notes:** French company. Pipecorn named it as the source of phone numbers in an access answer (2026-12). Its privacy policy (updated 2026-12-02) no longer says it does not store data: it lists professional landline/mobile phone numbers among the contact data it processes, and says its data comes from the data subject or 'trusted business partners' (not named). No legal entity name, registered address, DPO or EU representative stated. Hosting on AWS (US), transfers under SCCs. May ask for identity verification if it has reasonable doubts.
+
+**Sources:** <https://datagma.com/privacy-policy>
 
 <a id="lusha"></a>
 ## Lusha
@@ -74,8 +90,24 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 **Experience:**
 
 - 2026-12: access request sent through the Google Form; waiting.
+- 2026-12: answered the access request within 9 days with the data held and its source and date per item (Prospeo, Datagma); gave no recipients, legal basis or retention; offered removal by reply. The answer did not come from a pipecorn.com address.
 
 **Sources:** <https://pipecorn.com/privacy-policy>, <https://pipecorn.com/terms-of-service>, <https://pipecorn.com/about>
+
+<a id="prospeo"></a>
+## Prospeo
+
+- **Legal entity:** Defastra Tech Inc. (d/b/a Prospeo)
+- **Country:** CA
+- **Address:** 1102-20 Eglinton Ave W, Toronto, ON M4R 1K8, Canada
+- **Privacy e-mail:** privacy@prospeo.io
+- **Letter language:** English
+
+**How to proceed:** E-mail privacy@prospeo.io (also the EU representative's contact). The site renders in the browser only: read the policy in Chrome. A Privacy Center offers access/export and opt-out.
+
+**Notes:** Supplier to Pipecorn (named as the source of an e-mail address in an access answer, 2026-12). Controller of its own B2B dataset (name, title, employer, business e-mail/phone, profiles). Sources: public web, licensed partners and customer uploads, which it keeps under a perpetual licence; vendor names not published. Legal basis: legitimate interests; relies on Art. 14(5)(b). Discloses data to customers as 'Output Data'. Retention: re-verify within ~24 months, stale entries deleted ~12 months after flagging, backups 90 days. EU representative (Art. 27): Kevin Viotti, 20 Rue de Belleville, 75020 Paris, France, privacy@prospeo.io. No DPO. Verifies 'typically via a professional/business email'.
+
+**Sources:** <https://prospeo.io/privacy-policy>
 
 <a id="apollo"></a>
 ## Apollo.io
@@ -1874,21 +1906,6 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 **Notes:** Supplier to Pipecorn. Its policy for people in its database gives support@contactout.com for all rights requests and promises an answer within one month; no DPO or EU representative.
 
 **Sources:** <https://contactout.com/privacy_data_subjects>
-
-<a id="datagma"></a>
-## Datagma
-
-- **Country:** FR
-- **Address:** 3 bd de Sébastopol, 75001 Paris, France
-- **Privacy e-mail:** gdpr@datagma.com
-- **Web form:** https://tally.so/r/2EZ84A
-- **Letter language:** English
-
-**How to proceed:** Send the access request by e-mail (`python3 -m whmd draft datagma`), from the address the company is likely to know you by.
-
-**Notes:** Supplier to Pipecorn. Says it is not a contact database and does not store data commercially; ask anyway where Pipecorn's copy came from.
-
-**Sources:** <https://datagma.com/privacy-policy>
 
 <a id="dropcontact"></a>
 ## Dropcontact
