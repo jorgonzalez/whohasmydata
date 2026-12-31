@@ -12,6 +12,7 @@ live privacy page before sending**: the *Contact from* column says where each ad
 | 1 | [Lusha](#lusha) | privacy@lusha.com | datarequests.org (verified) |
 | 1 | [Pipecorn](#pipecorn) | contact@pipecorn.com · [web form](https://forms.gle/1SygJvUpHmL8LRu17) | company page |
 | 1 | [Prospeo](#prospeo) | privacy@prospeo.io | company page |
+| 1 | [RampedUp](#rampedup) | legal@rampedup.io · [web form](https://basic.rampedup.io/app/donotsell) | company page |
 | 2 | [Apollo.io](#apollo) | privacy@apollo.io · [web form](https://www.apollo.io/privacy-center) | company page |
 | 2 | [Cognism](#cognism) | privacy@cognism.com | company page |
 | 2 | [Dealfront (now Leadfeeder; formerly Echobot)](#dealfront) | privacy@leadfeeder.com | company page |
@@ -70,6 +71,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 
 - 2026-11: erasure request by e-mail answered after 21 days (deletion started, identifiers kept on a suppression list, customers to be notified); deletion confirmed 5 days later.
 - 2026-12: follow-up asking for the recipients (Art. 19), the source and the suppression list sent; waiting.
+- 2026-12: after a follow-up, the access answer listed every recipient of one address (customer domain, date of each reveal, whether the customer was told of the erasure) and named the sources (a data supplier, RampedUp, and Lusha's Community Program). It covered only that address, not the other identifiers.
 
 **Sources:** <https://docs.lusha.com/user-guide/privacy-and-compliance/what-are-my-rights-as-a-data-subject>, <https://www.datarequests.org/company/lusha/>
 
@@ -108,6 +110,21 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 **Notes:** Supplier to Pipecorn (named as the source of an e-mail address in an access answer, 2026-12). Controller of its own B2B dataset (name, title, employer, business e-mail/phone, profiles). Sources: public web, licensed partners and customer uploads, which it keeps under a perpetual licence; vendor names not published. Legal basis: legitimate interests; relies on Art. 14(5)(b). Discloses data to customers as 'Output Data'. Retention: re-verify within ~24 months, stale entries deleted ~12 months after flagging, backups 90 days. EU representative (Art. 27): Kevin Viotti, 20 Rue de Belleville, 75020 Paris, France, privacy@prospeo.io. No DPO. Verifies 'typically via a professional/business email'.
 
 **Sources:** <https://prospeo.io/privacy-policy>
+
+<a id="rampedup"></a>
+## RampedUp
+
+- **Legal entity:** RampedUp, LLC
+- **Country:** US
+- **Privacy e-mail:** legal@rampedup.io
+- **Web form:** https://basic.rampedup.io/app/donotsell
+- **Letter language:** English
+
+**How to proceed:** E-mail legal@rampedup.io (the address its policy names for EU individuals). If it insists on the Do Not Sell portal, use it only for opt-out/erasure, not for access. Ask for the source on the contact record and the customers it was shared with.
+
+**Notes:** Supplier to Lusha (named as a source in a Lusha access answer, 2026-12). Registered data broker in California (Atlanta, Georgia). Sells B2B contact data (employer, title, phone, e-mail) to marketers, other data providers, non-profits and recruiters; sources: own research of public web, user contributions, licensed data. Says it keeps the source on each contact record 'when available', removes data after 2 years and keeps files shared with customers for 2 years. Claims EU-U.S. DPF certification; names legal@rampedup.io for EU/UK/Swiss inquiries and complaints; contact@rampedup.io for account questions. Its US-law section requires written requests through the online form with e-mail confirmation and limits disclosures to 12 months: GDPR access has no such limit.
+
+**Sources:** <https://rampedup.io/privacy-policy-1>, <https://oag.ca.gov/data-broker/registration/538248>
 
 <a id="apollo"></a>
 ## Apollo.io
