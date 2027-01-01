@@ -10,6 +10,7 @@ live privacy page before sending**: the *Contact from* column says where each ad
 |---|---|---|---|
 | 1 | [Datagma](#datagma) | gdpr@datagma.com · [web form](https://tally.so/r/2EZ84A) | company page |
 | 1 | [Lusha](#lusha) | privacy@lusha.com | datarequests.org (verified) |
+| 1 | [Opsima](#opsima) | contact@opsima.ai | company page |
 | 1 | [Pipecorn](#pipecorn) | contact@pipecorn.com · [web form](https://forms.gle/1SygJvUpHmL8LRu17) | company page |
 | 1 | [Prospeo](#prospeo) | privacy@prospeo.io | company page |
 | 1 | [RampedUp](#rampedup) | legal@rampedup.io · [web form](https://basic.rampedup.io/app/donotsell) | company page |
@@ -75,6 +76,21 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 
 **Sources:** <https://docs.lusha.com/user-guide/privacy-and-compliance/what-are-my-rights-as-a-data-subject>, <https://www.datarequests.org/company/lusha/>
 
+<a id="opsima"></a>
+## Opsima
+
+- **Legal entity:** OPSIMA SAS (RCS Paris 933 936 288)
+- **Country:** FR
+- **Address:** 231 rue Saint-Honoré, 75001 Paris, France
+- **Privacy e-mail:** contact@opsima.ai
+- **Letter language:** English
+
+**How to proceed:** E-mail contact@opsima.ai: access request plus objection to direct marketing (Art. 21(2)-(3) GDPR: no balancing, they must stop). Ask whether the data was exported to a CRM or outreach tool, and which.
+
+**Notes:** Not a data broker: an AWS cost-optimisation vendor that buys contact data for sales outreach. A Pipecorn access answer (2026-12) named it as the only customer that received a profile, with phone numbers, in a bulk search for 'Head of' roles. Its terms of service say it is controller under the GDPR and point to a privacy policy that is not published (404 on /privacy-policy, no link); contact@opsima.ai is the only published e-mail.
+
+**Sources:** <https://www.opsima.ai/terms-of-service>, <https://opsima.ai>
+
 <a id="pipecorn"></a>
 ## Pipecorn
 
@@ -93,6 +109,7 @@ Priority: 1 = confirmed to hold and sell private contact data; 2 = large databas
 
 - 2026-12: access request sent through the Google Form; waiting.
 - 2026-12: answered the access request within 9 days with the data held and its source and date per item (Prospeo, Datagma); gave no recipients, legal basis or retention; offered removal by reply. The answer did not come from a pipecorn.com address.
+- 2026-12: after a follow-up, answered in full within about two weeks: the single record, the one customer that received it with a timeline of each step, the provider and time for each item, 90-day retention, and an offer to erase and notify the customer and providers.
 
 **Sources:** <https://pipecorn.com/privacy-policy>, <https://pipecorn.com/terms-of-service>, <https://pipecorn.com/about>
 
